@@ -59,7 +59,7 @@ jobs:
         run: |
           python studio/server.py 8321 >server.log 2>&1 &
           SRV=$!
-          trap 'kill $SRV 2>/dev/null; wait $SRV 2>/dev/null; cat server.log' EXIT
+          trap 'kill $SRV 2>/dev/null; wait $SRV 2>/dev/null || true; cat server.log 2>/dev/null || true' EXIT
           ok=""
           for i in $(seq 1 15); do
             kill -0 $SRV 2>/dev/null || { echo "server died early"; exit 1; }
