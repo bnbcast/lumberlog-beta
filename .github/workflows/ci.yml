@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: JS syntax
+        run: |
+          node --check studio/engine.js
+          node --check studio/timeline.js
+          node --check studio/analysis.js
+
+      - name: Python compile
+        run: |
+          python -m py_compile studio/server.py studio/build_data.py studio/build_diff.py studio/verify_vs_ref.py
+          python -m py_compile traced/render_video.py traced/verify_all.py traced/hq_trace.py traced/densify_gate.py traced/densify.py traced/batch_trace.py
+
+      - name: Gate CSV + studio data integrity
+        run: |
+          python - <<'PY'
+          import csv, json
+          rows = list(csv.DictReader(open('traced/anchors/verify_all_v9.csv')))
+          assert len(rows) == 5390, len(rows)
+          assert [int(r['frame']) for r in rows] == list(range(5390))
+          m = [float(r['mae_half']) for r in rows]
+          mean = sum(m) / len(m)
+          assert abs(mean - 7.6729) < 0.01, mean
+          assert max(m) == 12.32, max(m)
+          assert sum(1 for x in m if x > 12) == 5
+          assert sum(1 for x in m if x > 15) == 0
+          assert sum(1 for x in m if x > 20) == 0
+          ep = json.load(open('studio/data/episode.json'))
+          assert ep['meta']['gate']['version'] == 'v9'
+          assert ep['meta']['gate']['over12'] == 5
+          assert ep['meta']['anchors'] == 3802
+          assert len(ep['shots']) == 111
+          frames = json.load(open('studio/data/frames.json'))
+          assert len(frames['mae']) == 5390
+          anchors = json.load(open('studio/data/anchors.json'))
+          assert len(anchors) == 3802
+          print('gate+data OK mean=%.4f max=%.2f' % (mean, max(m)))
+          PY
+
+      - name: Server smoke test (health + Range)
+        run: |
+          python studio/server.py 8321 &
+          SRV=$!
+          sleep 2
+          curl -sf http://127.0.0.1:8321/api/health
+          code=$(curl -s -o /dev/null -w '%{http_code}' -H 'Range: bytes=500-400' http://127.0.0.1:8321/studio/index.html)
+          echo "reversed range -> $code (expect 416)"
+          test "$code" = "416"
+          code2=$(curl -s -o /dev/null -w '%{http_code}' -H 'Range: bytes=0-99' http://127.0.0.1:8321/studio/index.html)
+          echo "normal range -> $code2 (expect 206)"
+          test "$code2" = "206"
+          kill $SRV

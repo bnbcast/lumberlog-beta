@@ -1,0 +1,31 @@
+# Media deliverables are local artifacts (multi-hundred-MB / multi-GB).
+# Fidelity is versioned by the gate CSVs + studio data JSON instead.
+*.mp4
+*.mov
+*.wav
+
+# Generated frame stores / render intermediates
+traced/frames_all/
+traced/out_frames/
+traced/out_frames_v*/
+
+# Traced plate payloads (~1.2 GB); provenance CSVs alongside them are kept
+traced/anchors/*.json
+traced/anchors/r*.jpg
+
+# Nested foreign project (own upstream: dimasma0305/blockrig)
+blockrig/
+
+# One-off local backups/scratch
+studio/_k128_backup_v6/
+studio/_k128_test2/
+*.tmp
+
+__pycache__/
+*.pyc
+.DS_Store
+
+# build_data.py worst-composite intermediates (regenerated each run;
+# the worst_XX.jpg composites themselves are kept)
+studio/worst/ref_*.jpg
+studio/worst/traced_*.jpg

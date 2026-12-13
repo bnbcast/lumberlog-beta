@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deep Analysis · Captain Instant · Traced Studio</title>
+<meta name="description" content="Deep frame-level analysis of the Captain Instant traced recreation: MAE timeline, shot explorer, worst frames, palette, plate coverage and findings.">
+<link rel="icon" href="data:,">
+<style>
+/* ============================================================
+   TRACED STUDIO — Analysis page
+   Tokens and visual language mirror studio.css.
+   ============================================================ */
+:root{
+  --bg:#08080b;
+  --stage-bg:#0a0a0e;
+  --panel:rgba(24,24,28,.92);
+  --panel-solid:#18181c;
+  --surface:rgba(255,255,255,.055);
+  --surface-hover:rgba(255,255,255,.085);
+  --hairline:rgba(255,255,255,.09);
+  --hairline-soft:rgba(255,255,255,.055);
+  --track:rgba(118,118,128,.24);
+  --txt:#f5f5f7;
+  --dim:rgba(235,235,245,.64);
+  --dim2:rgba(235,235,245,.38);
+  --acc:#0a84ff;
+  --acc-hi:#63b3ff;
+  --acc-tint:rgba(10,132,255,.17);
+  --green:#30d158;
+  --amber:#ffd60a;
+  --red:#ff453a;
+  --radius:10px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;
+  --pad:26px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0}
+body{
+  background:var(--bg);color:var(--txt);min-height:100vh;
+  font:13px/1.45 var(--font);-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 16% -10%,rgba(10,132,255,.13),transparent 62%),
+    radial-gradient(760px 420px at 94% 3%,rgba(94,52,255,.075),transparent 66%),
+    linear-gradient(180deg,#08080b 0%,#09090d 54%,#08080b 100%);
+}
+::selection{background:rgba(10,132,255,.34)}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:99px;border:2px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.28);background-clip:content-box}
+::-webkit-scrollbar-track{background:transparent}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.srOnly{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+.skip{
+  position:fixed;left:14px;top:-60px;z-index:100;padding:8px 13px;border-radius:8px;
+  background:var(--acc);color:#fff;font-size:12px;font-weight:600;transition:top .18s var(--ease);
+}
+.skip:focus{top:12px}
+a:focus-visible,button:focus-visible,input:focus-visible,canvas:focus-visible,tr:focus-visible{
+  outline:2px solid var(--acc);outline-offset:2px;
+}
+button:focus-visible{outline-offset:2px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:40;border-bottom:.5px solid var(--hairline);
+  background:rgba(18,18,22,.82);backdrop-filter:blur(26px) saturate(160%);
+}
+.topInner{
+  max-width:1460px;margin:0 auto;height:56px;padding:0 var(--pad);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.topLeft,.topRight{display:flex;align-items:center;gap:9px;min-width:0}
+.brandMark{
+  width:28px;height:28px;border-radius:7px;flex:none;color:#fff;
+  background:linear-gradient(160deg,#389bff 0%,#0a84ff 55%,#0059d6 100%);
+  box-shadow:inset 0 .5px 0 rgba(255,255,255,.45),0 2px 8px rgba(0,80,220,.35);
+  display:flex;align-items:center;justify-content:center;
+}
+.brandMark svg{width:16px;height:16px}
+.brandText{line-height:1.16;white-space:nowrap;min-width:0}
+.brandText b{display:block;font-size:13px;font-weight:650;letter-spacing:.01em}
+.brandText span{display:block;font-size:10.5px;color:var(--dim);letter-spacing:.01em}
+.specChip{
+  font-size:11px;color:var(--dim);padding:4px 9px;border-radius:99px;
+  background:var(--surface);border:.5px solid var(--hairline-soft);
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:30px;padding:6px 11px;border-radius:8px;
+  border:.5px solid var(--hairline);background:rgba(255,255,255,.07);
+  color:var(--txt);font-size:12px;font-weight:550;white-space:nowrap;
+  transition:background .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease),transform .12s var(--ease);
+}
+.btn:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.16)}
+.btn:active{transform:scale(.975)}
+.btn svg{width:14px;height:14px;flex:none}
+.btn.ghost{background:var(--surface);border-color:var(--hairline);color:var(--dim);font-weight:500}
+.btn.ghost:hover{color:var(--txt);background:var(--surface-hover)}
+.btn.primary{background:var(--acc);border-color:transparent;color:#fff;font-weight:600}
+.btn.primary:hover{background:#2a92ff}
+
+/* ---------- page / hero ---------- */
+.page{max-width:1460px;margin:0 auto;padding:0 var(--pad) 66px}
+.hero{
+  display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:36px;
+  align-items:end;padding:54px 0 32px;
+}
+.heroCopy{min-width:0}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;font-size:10px;font-weight:650;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--dim);
+}
+.eyebrow .dot{
+  width:6px;height:6px;border-radius:50%;background:var(--acc);
+  box-shadow:0 0 0 4px rgba(10,132,255,.12);
+}
+.eyebrow b{color:var(--txt);font-weight:600;letter-spacing:.04em}
+.hero h1{
+  margin:12px 0 14px;max-width:860px;
+  font-size:clamp(38px,5.3vw,66px);line-height:1.01;letter-spacing:-.05em;font-weight:650;
+}
+.hero h1 em{font-style:normal;color:var(--acc-hi)}
+.hero p.lede{
+  max-width:660px;margin:0;font-size:14px;line-height:1.62;color:var(--dim);
+}
+.hero p.lede b{color:var(--txt);font-weight:600;font-variant-numeric:tabular-nums}
+.heroMeta{
+  display:flex;flex-wrap:wrap;align-items:center;gap:0;margin-top:19px;
+  font-size:10.5px;color:var(--dim2);font-variant-numeric:tabular-nums;
+}
+.heroMeta span{white-space:nowrap}
+.heroMeta i{width:1px;height:10px;background:var(--hairline);margin:0 11px}
+.heroAside{
+  position:relative;overflow:hidden;padding:16px 17px 15px;border-radius:14px;
+  background:linear-gradient(165deg,rgba(255,69,58,.10),rgba(255,255,255,.032) 55%,rgba(255,255,255,.018));
+  border:.5px solid rgba(255,255,255,.1);
+  box-shadow:inset 0 .5px 0 rgba(255,255,255,.12),0 14px 40px rgba(0,0,0,.24);
+}
+.heroAside::after{
+  content:"";position:absolute;width:150px;height:150px;right:-50px;top:-65px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,69,58,.25),transparent 70%);pointer-events:none;
+}
+.asideKicker{
+  position:relative;z-index:1;display:flex;align-items:center;gap:7px;
+  font-size:9px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;color:var(--dim2);
+}
+.asideKicker i{width:5px;height:5px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px rgba(255,69,58,.12)}
+.asideBig{
+  position:relative;z-index:1;margin:10px 0 3px;
+  font-size:56px;line-height:.95;font-weight:650;letter-spacing:-.05em;font-variant-numeric:tabular-nums;
+}
+.asideBig .unit{font-size:13px;font-weight:500;letter-spacing:0;color:var(--dim);margin-left:5px}
+.asideSub{position:relative;z-index:1;font-size:11px;color:var(--dim)}
+.asideStats{
+  position:relative;z-index:1;display:flex;gap:16px;
+  margin:14px 0 11px;padding:10px 0;
+  border-top:.5px solid var(--hairline-soft);border-bottom:.5px solid var(--hairline-soft);
+}
+.asideStats b{display:block;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.asideStats span{display:block;font-size:8px;letter-spacing:.065em;text-transform:uppercase;color:var(--dim2);margin-top:2px}
+.asideNote{position:relative;z-index:1;margin:0;font-size:10.5px;line-height:1.5;color:var(--dim2)}
+
+/* ---------- summary cards ---------- */
+.summaryGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.statCard{
+  min-width:0;padding:13px 14px 12px;border-radius:12px;
+  background:linear-gradient(180deg,rgba(255,255,255,.048),rgba(255,255,255,.019));
+  border:.5px solid var(--hairline-soft);
+  box-shadow:inset 0 .5px 0 rgba(255,255,255,.055);
+}
+.statLabel{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:9px;font-weight:600;letter-spacing:.075em;text-transform:uppercase;color:var(--dim2);
+}
+.statValue{
+  margin:9px 0 4px;font-size:29px;line-height:1.04;font-weight:650;
+  letter-spacing:-.035em;font-variant-numeric:tabular-nums;
+}
+.statValue .unit{font-size:13px;font-weight:500;color:var(--dim);letter-spacing:0;margin-left:2px}
+.statSub{font-size:10px;color:var(--dim2);line-height:1.4;font-variant-numeric:tabular-nums}
+.gateCard{
+  grid-column:span 2;overflow:hidden;position:relative;
+  background:linear-gradient(155deg,rgba(10,132,255,.105),rgba(255,255,255,.024) 56%);
+  border-color:rgba(10,132,255,.19);
+}
+.gateCard::after{
+  content:"";position:absolute;width:160px;height:160px;right:-70px;bottom:-85px;border-radius:50%;
+  background:radial-gradient(circle,rgba(10,132,255,.16),transparent 70%);pointer-events:none;
+}
+.gateBody{display:flex;align-items:flex-end;gap:24px;margin-top:5px;position:relative;z-index:1}
+.gateBig{
+  font-size:46px;line-height:.92;font-weight:650;letter-spacing:-.05em;
+  font-variant-numeric:tabular-nums;color:var(--acc-hi);
+}
+.gateBig .unit{font-size:12px;font-weight:500;letter-spacing:0;color:var(--dim);margin-left:3px}
+.gateMini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;flex:1;padding-bottom:4px}
+.gateMini span{display:block;font-size:8px;letter-spacing:.065em;text-transform:uppercase;color:var(--dim2);margin-bottom:2px}
+.gateMini b{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.statCard .tier{margin-left:auto}
+.tier{
+  display:inline-flex;align-items:center;font-size:8.5px;font-weight:700;letter-spacing:.055em;
+  text-transform:uppercase;padding:2px 5px;border-radius:4px;white-space:nowrap;
+}
+.tier.good{background:rgba(48,209,88,.13);color:#4ade80}
+.tier.mid{background:rgba(255,214,10,.12);color:#facc15}
+.tier.bad{background:rgba(255,69,58,.14);color:#ff6b63}
+.tailGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:10px}
+.tailGrid>div{background:rgba(0,0,0,.18);border:.5px solid var(--hairline-soft);border-radius:7px;padding:6px 7px}
+.tailGrid b{display:block;font-size:20px;line-height:1;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tailGrid span{display:block;margin-top:3px;font-size:8px;letter-spacing:.055em;text-transform:uppercase;color:var(--dim2)}
+.tailGrid .ok{color:var(--green)}
+.tailGrid .mid{color:var(--amber)}
+.tailGrid .bad{color:var(--red)}
+.deliverValue{margin-top:11px;font-size:20px;line-height:1.1;font-weight:650;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.deliverSub{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:10px;color:var(--dim2)}
+.chipVideo{
+  font-size:8.5px;font-weight:700;letter-spacing:.055em;text-transform:uppercase;
+  padding:2px 5px;border-radius:4px;background:rgba(48,209,88,.11);color:#4ade80;
+}
+
+/* ---------- sections / cards ---------- */
+.section{padding-top:40px;scroll-margin-top:76px}
+.secHead{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:18px;
+  margin:0 0 13px;
+}
+.secTitle{display:flex;gap:12px;align-items:flex-start;min-width:0}
+.secNo{
+  flex:none;padding-top:5px;font:600 10px/1 var(--mono);letter-spacing:.07em;color:var(--acc);
+  font-variant-numeric:tabular-nums;
+}
+.secHead h2{margin:0;font-size:20px;line-height:1.2;font-weight:650;letter-spacing:-.022em}
+.secSub{margin:4px 0 0;font-size:11.5px;line-height:1.5;color:var(--dim2);max-width:760px}
+.secMeta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.card{
+  background:linear-gradient(180deg,rgba(25,25,30,.94),rgba(18,18,22,.96));
+  border:.5px solid var(--hairline-soft);border-radius:14px;
+  box-shadow:inset 0 .5px 0 rgba(255,255,255,.035),0 10px 30px rgba(0,0,0,.1);
+}
+.legend{display:flex;align-items:center;gap:11px;flex-wrap:wrap;font-size:9.5px;color:var(--dim2)}
+.legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.sw{width:7px;height:7px;border-radius:2px;display:inline-block;flex:none}
+.sw.good{background:var(--green)}
+.sw.mid{background:var(--amber)}
+.sw.bad{background:var(--red)}
+.sw.cut{background:rgba(255,255,255,.32)}
+.sw.worst{background:#fff;box-shadow:0 0 0 2px rgba(255,69,58,.3)}
+
+/* ---------- timeline ---------- */
+.timelineCard{padding:14px 15px 10px}
+.chartLead{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:9px;flex-wrap:wrap}
+.leadTitle{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.leadTitle b{font-size:12px;font-weight:600;letter-spacing:-.01em}
+.leadTitle span{font-size:9.5px;color:var(--dim2);font-variant-numeric:tabular-nums}
+.leadDot{
+  align-self:center;width:6px;height:6px;border-radius:50%;background:var(--acc);
+  box-shadow:0 0 0 3px rgba(10,132,255,.12);flex:none;
+}
+.timelineWrap{position:relative;height:312px;min-width:0}
+#maeTimeline{
+  width:100%;height:100%;display:block;border-radius:8px;cursor:crosshair;
+  background:rgba(0,0,0,.22);touch-action:pan-y;
+}
+.tlTip{
+  position:absolute;z-index:6;min-width:178px;max-width:238px;padding:9px 10px;
+  background:rgba(19,19,24,.98);border:.5px solid rgba(255,255,255,.16);border-radius:9px;
+  box-shadow:0 14px 34px rgba(0,0,0,.55);pointer-events:none;backdrop-filter:blur(14px);
+}
+.tipTop{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.tipTop b{font:600 11px/1.2 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.tipTop span{font-size:9px;color:var(--dim2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tipMae{display:flex;align-items:baseline;gap:6px;margin-top:7px}
+.tipMae span{font-size:8px;letter-spacing:.075em;text-transform:uppercase;color:var(--dim2)}
+.tipMae b{font-size:20px;line-height:1;font-weight:650;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.tipMae .tier{margin-left:2px}
+.tipShot{margin-top:6px;font-size:9.5px;color:var(--dim2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tipGo{margin-top:7px;padding-top:6px;border-top:.5px solid var(--hairline-soft);font-size:9.5px;font-weight:600;color:var(--acc-hi)}
+.chartFoot{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-top:8px;font-size:9.5px;color:var(--dim2);font-variant-numeric:tabular-nums;
+}
+.chartFoot .hint{color:var(--dim2)}
+.chartFoot kbd{
+  font:500 9px var(--mono);padding:1px 4px;border-radius:3px;
+  background:var(--surface);border:.5px solid var(--hairline-soft);color:var(--dim);
+}
+
+/* ---------- chart grid ---------- */
+.chartGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.chartCard{padding:14px 15px 12px;min-width:0;display:flex;flex-direction:column}
+.chartCard.span2{grid-column:span 2}
+.chartHead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px}
+.chartHead h3{margin:0;font-size:12.5px;font-weight:650;letter-spacing:-.012em}
+.chartHead span{font-size:9px;letter-spacing:.055em;text-transform:uppercase;color:var(--dim2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.canvasWrap{position:relative;height:196px;min-width:0}
+.canvasWrap.tall{height:228px}
+.canvasWrap canvas{display:block;width:100%;height:100%}
+.chartNote{margin:8px 0 0;font-size:10px;line-height:1.5;color:var(--dim2);font-variant-numeric:tabular-nums}
+.chartNote b{color:var(--dim);font-weight:600}
+
+/* correlation bars */
+.corrCard{padding:14px 15px}
+.corrList{display:flex;flex-direction:column;gap:7px;flex:1;justify-content:center;margin-top:2px}
+.corrRow{display:grid;grid-template-columns:112px minmax(0,1fr) 42px;gap:9px;align-items:center;min-width:0}
+.corrName{
+  font-size:10px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.corrName .keyTag{
+  display:inline-block;margin-left:4px;padding:1px 4px;border-radius:3px;
+  background:rgba(10,132,255,.17);color:var(--acc-hi);font-size:7px;font-weight:700;
+  letter-spacing:.05em;vertical-align:1px;
+}
+.corrTrack{position:relative;height:15px;border-radius:4px;background:rgba(255,255,255,.032);overflow:hidden}
+.corrAxis{position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(255,255,255,.15)}
+.corrBar{position:absolute;top:3px;bottom:3px;border-radius:3px;min-width:1px}
+.corrBar.pos{left:50%;background:rgba(10,132,255,.66)}
+.corrBar.neg{right:50%;background:rgba(191,90,242,.48)}
+.corrRow.key .corrName{color:var(--txt);font-weight:600}
+.corrRow.key .corrBar.pos{background:linear-gradient(90deg,#0a84ff,#63b3ff);box-shadow:0 0 12px rgba(10,132,255,.42)}
+.corrVal{text-align:right;font:600 10.5px/1 var(--mono);letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--dim)}
+.corrRow.key .corrVal{color:var(--acc-hi)}
+.corrFoot{display:flex;justify-content:space-between;gap:8px;margin-top:9px;font-size:8.5px;color:var(--dim2)}
+.corrFoot b{color:var(--dim);font-weight:600}
+.corrKeyNote{
+  display:flex;align-items:center;gap:8px;margin:0 0 9px;padding:7px 9px;border-radius:7px;
+  background:rgba(10,132,255,.08);border:.5px solid rgba(10,132,255,.15);
+  font-size:10px;color:var(--dim);
+}
+.corrKeyNote b{color:var(--acc-hi);font-weight:650;font-variant-numeric:tabular-nums}
+
+/* ---------- table ---------- */
+.tableCard{overflow:hidden}
+.tableToolbar{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:11px 13px;border-bottom:.5px solid var(--hairline-soft);
+}
+.searchBox{
+  flex:0 1 276px;display:flex;align-items:center;gap:7px;height:30px;padding:0 9px;
+  background:rgba(0,0,0,.26);border:.5px solid var(--hairline-soft);border-radius:7px;
+}
+.searchBox svg{width:13px;height:13px;color:var(--dim2);flex:none}
+.searchBox input{
+  flex:1;min-width:0;background:transparent;border:0;outline:none;padding:0;
+  font-size:11.5px;color:var(--txt);
+}
+.searchBox input::placeholder{color:var(--dim2)}
+.filterCount{font-size:10.5px;color:var(--dim2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.toolbarHint{margin-left:auto;font-size:9.5px;color:var(--dim2);white-space:nowrap}
+.tblWrap{max-height:616px;overflow:auto;overscroll-behavior:contain}
+table{width:100%;min-width:980px;border-collapse:collapse;font-size:11px}
+thead th{
+  position:sticky;top:0;z-index:3;padding:0;background:#15151a;
+  border-bottom:.5px solid var(--hairline);text-align:right;
+}
+thead th:first-child,thead th.textCol{text-align:left}
+thead th button{
+  width:100%;display:flex;align-items:center;justify-content:flex-end;gap:4px;
+  min-height:0;padding:9px 9px 8px;border:0;background:transparent;
+  color:var(--dim2);font-size:8.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  white-space:nowrap;transition:color .15s var(--ease),background .15s var(--ease);
+}
+thead th:first-child button,thead th.textCol button{justify-content:flex-start}
+thead th button:hover{color:var(--txt);background:rgba(255,255,255,.035)}
+thead th[aria-sort] button{color:var(--txt)}
+.sortGlyph{font-size:8px;color:var(--acc);min-width:7px;text-align:center;font-family:var(--mono)}
+tbody td{
+  padding:7px 9px;border-bottom:.5px solid rgba(255,255,255,.04);
+  text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--dim);
+}
+tbody td:first-child,tbody td.textCol{text-align:left}
+tbody tr{cursor:pointer;transition:background .12s var(--ease)}
+tbody tr:hover{background:rgba(10,132,255,.075)}
+tbody tr:hover .rowGo{opacity:1;transform:translateX(0)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.shotCell{display:flex;align-items:center;gap:7px;min-width:0}
+.shotNum{font-weight:650;color:var(--txt);font-size:11px}
+.scenePill{
+  font-size:7.5px;font-weight:650;letter-spacing:.04em;color:var(--dim2);
+  background:rgba(255,255,255,.045);border:.5px solid var(--hairline-soft);
+  border-radius:3px;padding:1px 3px;
+}
+.rowGo{display:inline-block;margin-left:3px;color:var(--acc-hi);opacity:0;transform:translateX(-3px);transition:opacity .15s var(--ease),transform .15s var(--ease)}
+.timeCell{font-family:var(--mono);font-size:10px;letter-spacing:-.02em;color:var(--dim)}
+.durCell,.numCell{color:var(--dim)}
+.maeCell{font-weight:600;color:var(--dim)}
+.maeCell.good{color:#4ade80}
+.maeCell.mid{color:#facc15}
+.maeCell.bad{color:#ff6b63}
+.plateCell{color:var(--txt);font-weight:550}
+.gapCell{color:var(--dim2)}
+.emptyRow td{padding:28px 10px;text-align:center;color:var(--dim2);cursor:default}
+.emptyRow:hover{background:transparent}
+
+/* ---------- worst grid ---------- */
+.worstGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.worstCard{
+  display:block;min-width:0;overflow:hidden;border-radius:11px;
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.017));
+  border:.5px solid var(--hairline-soft);
+  transition:border-color .18s var(--ease),transform .18s var(--ease),background .18s var(--ease);
+}
+.worstCard:hover{
+  transform:translateY(-2px);border-color:rgba(10,132,255,.38);
+  background:linear-gradient(180deg,rgba(10,132,255,.075),rgba(255,255,255,.02));
+}
+.worstMedia{position:relative;aspect-ratio:680/424;background:#000;overflow:hidden}
+.worstMedia img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s var(--ease);filter:saturate(.96)}
+.worstCard:hover .worstMedia img{transform:scale(1.022)}
+.worstMedia::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,transparent 26%,transparent 70%,rgba(0,0,0,.32) 100%);
+}
+.rankBadge,.maeBadge{
+  position:absolute;z-index:2;top:7px;padding:2px 5px;border-radius:4px;
+  font-size:8px;font-weight:700;letter-spacing:.05em;font-variant-numeric:tabular-nums;
+  background:rgba(0,0,0,.52);border:.5px solid rgba(255,255,255,.16);
+  backdrop-filter:blur(8px);color:rgba(255,255,255,.86);
+}
+.rankBadge{left:7px}
+.maeBadge{right:7px;background:rgba(255,69,58,.78);border-color:rgba(255,120,112,.4);color:#fff}
+.worstInfo{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 9px 9px}
+.worstFrame{font:600 10px/1.2 var(--mono);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.worstMeta{display:block;margin-top:2px;font-size:8.5px;color:var(--dim2);font-variant-numeric:tabular-nums}
+.worstOpen{color:var(--dim2);font-size:9px;white-space:nowrap;transition:color .15s var(--ease),transform .15s var(--ease)}
+.worstCard:hover .worstOpen{color:var(--acc-hi);transform:translateX(2px)}
+
+/* ---------- palette / anchors ---------- */
+.paletteGrid{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(0,1fr);gap:11px}
+.paletteCard,.anchorCard{padding:15px 16px}
+.cardTop{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.cardKicker{font-size:8.5px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--dim2)}
+.cardTop h3,.paletteCard h3,.anchorCard h3{margin:4px 0 0;font-size:14px;font-weight:650;letter-spacing:-.015em}
+.miniMeta{font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.paletteBar{
+  display:flex;height:38px;margin:13px 0 14px;border-radius:8px;overflow:hidden;
+  border:.5px solid rgba(255,255,255,.09);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 4px 12px rgba(0,0,0,.18);
+}
+.paletteBar i{height:100%;min-width:2px;display:block;position:relative}
+.paletteBar i:hover{filter:brightness(1.12)}
+.paletteList{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.paletteSwatch{
+  display:flex;align-items:center;gap:7px;min-width:0;padding:6px 7px;border-radius:7px;
+  background:var(--surface);border:.5px solid var(--hairline-soft);
+}
+.paletteSwatch i{width:22px;height:22px;border-radius:5px;flex:none;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.16)}
+.paletteSwatch span{display:block;min-width:0;font:600 9px/1.25 var(--mono);color:var(--dim);letter-spacing:-.02em}
+.paletteSwatch small{display:block;font:500 8px/1.2 var(--font);color:var(--dim2);letter-spacing:0;margin-top:1px}
+.anchorBig{
+  margin-top:12px;font-size:42px;line-height:.95;font-weight:650;letter-spacing:-.045em;
+  font-variant-numeric:tabular-nums;
+}
+.anchorBig .unit{font-size:12px;font-weight:500;letter-spacing:0;color:var(--dim);margin-left:5px}
+.anchorSub{margin-top:4px;font-size:10.5px;color:var(--dim2);font-variant-numeric:tabular-nums}
+.anchorStats{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;
+  margin-top:14px;padding-top:12px;border-top:.5px solid var(--hairline-soft);
+}
+.anchorStats div{min-width:0}
+.anchorStats span{display:block;font-size:8px;letter-spacing:.055em;text-transform:uppercase;color:var(--dim2);margin-bottom:2px}
+.anchorStats b{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.coverage{margin-top:13px}
+.coverageTop{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:9px;color:var(--dim2)}
+.coverageTop b{font-size:10px;font-weight:600;color:var(--dim);font-variant-numeric:tabular-nums}
+.coverageBar{height:5px;margin-top:6px;border-radius:99px;background:rgba(255,255,255,.075);overflow:hidden}
+.coverageBar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc-hi));box-shadow:0 0 10px rgba(10,132,255,.3)}
+.coverageNote{margin:6px 0 0;font-size:9px;line-height:1.45;color:var(--dim2);font-variant-numeric:tabular-nums}
+
+/* ---------- findings ---------- */
+.findingsGrid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:11px}
+.findingsMain{padding:20px 21px 18px}
+.findingsMain h3{margin:0 0 11px;font-size:19px;line-height:1.25;font-weight:650;letter-spacing:-.025em}
+.findingsMain p{margin:0 0 11px;font-size:12.5px;line-height:1.65;color:var(--dim)}
+.findingsMain p:last-child{margin-bottom:0}
+.findingsMain b{color:var(--txt);font-weight:600;font-variant-numeric:tabular-nums}
+.findingStats{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}
+.fChip{
+  display:inline-flex;align-items:baseline;gap:5px;padding:4px 7px;border-radius:5px;
+  background:var(--surface);border:.5px solid var(--hairline-soft);
+  font-size:9px;color:var(--dim2);font-variant-numeric:tabular-nums;
+}
+.fChip b{color:var(--txt);font-size:10px;font-weight:600}
+.fChip.acc{background:rgba(10,132,255,.1);border-color:rgba(10,132,255,.18);color:var(--acc-hi)}
+.fChip.acc b{color:var(--acc-hi)}
+.leverCard{
+  position:relative;overflow:hidden;padding:19px 20px 18px;
+  background:linear-gradient(160deg,rgba(10,132,255,.13),rgba(255,255,255,.025) 60%);
+  border-color:rgba(10,132,255,.2);
+}
+.leverCard::after{
+  content:"";position:absolute;width:170px;height:170px;right:-75px;bottom:-90px;border-radius:50%;
+  background:radial-gradient(circle,rgba(10,132,255,.2),transparent 70%);pointer-events:none;
+}
+.leverCard h3{margin:5px 0 0;font-size:17px;font-weight:650;letter-spacing:-.02em}
+.leverBig{
+  margin-top:10px;font-size:48px;line-height:.95;font-weight:650;letter-spacing:-.045em;
+  font-variant-numeric:tabular-nums;color:var(--acc-hi);
+}
+.leverBig .unit{font-size:11px;font-weight:500;letter-spacing:0;color:var(--dim);margin-left:4px}
+.leverCard p{position:relative;z-index:1;margin:9px 0 0;font-size:11px;line-height:1.55;color:var(--dim)}
+.leverRows{
+  position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+  margin:13px 0 14px;padding:9px 0;border-top:.5px solid rgba(255,255,255,.075);border-bottom:.5px solid rgba(255,255,255,.075);
+}
+.leverRows div{padding-left:9px;border-left:.5px solid var(--hairline-soft)}
+.leverRows div:first-child{padding-left:0;border-left:0}
+.leverRows span{display:block;font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim2)}
+.leverRows b{display:block;margin-top:2px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.leverCard .btn{position:relative;z-index:1;width:100%;font-size:10.5px;min-height:29px}
+.caveatCard{
+  display:flex;align-items:flex-start;gap:13px;margin-top:11px;padding:14px 16px 14px 15px;
+  border-radius:12px;border:.5px solid rgba(255,214,10,.16);
+  background:linear-gradient(120deg,rgba(255,214,10,.055),rgba(255,255,255,.015));
+}
+.caveatIcon{
+  flex:none;width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,214,10,.1);border:.5px solid rgba(255,214,10,.18);color:var(--amber);
+}
+.caveatIcon svg{width:14px;height:14px}
+.caveatBody{min-width:0}
+.caveatKicker{display:block;font-size:8.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#facc15;margin-bottom:3px}
+.caveatBody p{margin:0;font-size:11px;line-height:1.6;color:var(--dim)}
+.caveatBody b{color:var(--txt);font-weight:600}
+.caveatBody span{color:var(--dim2)}
+
+/* ---------- footer ---------- */
+.foot{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  margin-top:46px;padding-top:16px;border-top:.5px solid var(--hairline-soft);
+  font-size:9.5px;color:var(--dim2);font-variant-numeric:tabular-nums;
+}
+.foot .footBrand{display:flex;align-items:center;gap:7px;color:var(--dim)}
+.foot .footBrand i{width:5px;height:5px;border-radius:50%;background:var(--acc)}
+.foot a{color:var(--dim);transition:color .15s var(--ease)}
+.foot a:hover{color:var(--txt)}
+.footRight{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+
+/* ---------- loading / error ---------- */
+.loadBar{
+  position:fixed;left:0;top:0;height:2px;width:100%;z-index:80;
+  background:linear-gradient(90deg,transparent,var(--acc),var(--acc-hi),transparent);
+  background-size:45% 100%;background-repeat:no-repeat;
+  animation:loadSlide 1.1s ease-in-out infinite;
+  transition:opacity .35s var(--ease);
+}
+.loadBar.done{opacity:0;pointer-events:none}
+@keyframes loadSlide{0%{background-position:-50% 0}100%{background-position:150% 0}}
+.bootError{
+  position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:90;
+  width:min(480px,90vw);padding:20px;border-radius:14px;
+  background:var(--panel-solid);border:.5px solid rgba(255,69,58,.3);
+  box-shadow:0 24px 80px rgba(0,0,0,.65);
+}
+.bootError h2{margin:0 0 6px;font-size:15px;color:#ff6b63}
+.bootError p{margin:0;font-size:11.5px;line-height:1.55;color:var(--dim)}
+.bootError code{font-family:var(--mono);font-size:10.5px;color:var(--acc-hi)}
+
+/* ---------- responsive ---------- */
+@media(max-width:1180px){
+  .hero{grid-template-columns:minmax(0,1fr) 280px;gap:28px}
+  .gateBody{gap:18px}
+  .gateMini{gap:10px}
+  .worstGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:980px){
+  .hero{grid-template-columns:1fr;align-items:start;gap:22px;padding-top:42px}
+  .heroAside{max-width:430px}
+  .summaryGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gateCard{grid-column:span 2}
+  .chartGrid{grid-template-columns:1fr}
+  .chartCard.span2{grid-column:span 1}
+  .paletteGrid{grid-template-columns:1fr}
+  .findingsGrid{grid-template-columns:1fr}
+  .leverCard{max-width:none}
+  .topRight .specChip{display:none}
+}
+@media(max-width:760px){
+  :root{--pad:18px}
+  .topInner{height:52px}
+  .brandText span{display:none}
+  .hero{padding-top:36px}
+  .hero h1{font-size:clamp(34px,9vw,48px)}
+  .hero p.lede{font-size:13px}
+  .summaryGrid{gap:8px}
+  .statValue{font-size:25px}
+  .gateBody{display:block}
+  .gateMini{grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+  .gateBig{font-size:40px}
+  .tailGrid b{font-size:18px}
+  .secHead{align-items:flex-start}
+  .secMeta{display:none}
+  .timelineWrap{height:260px}
+  .worstGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .paletteList{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chartHead span{display:none}
+  .corrRow{grid-template-columns:100px minmax(0,1fr) 38px;gap:7px}
+  .toolbarHint{display:none}
+  .searchBox{flex:1 1 100%}
+  .foot{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:520px){
+  :root{--pad:14px}
+  .topRight{gap:6px}
+  .heroMeta{font-size:9.5px}
+  .heroMeta i{margin:0 7px}
+  .summaryGrid{grid-template-columns:1fr}
+  .gateCard{grid-column:span 1}
+  .statCard{min-height:0}
+  .gateMini{grid-template-columns:repeat(2,1fr);row-gap:7px}
+  .asideBig{font-size:48px}
+  .timelineCard{padding:11px 10px 9px}
+  .timelineWrap{height:224px}
+  .chartFoot{font-size:8.5px}
+  .chartFoot .hint{display:none}
+  .canvasWrap{height:180px}
+  .canvasWrap.tall{height:200px}
+  .corrRow{grid-template-columns:86px minmax(0,1fr) 36px}
+  .corrName{font-size:9px}
+  .corrName .keyTag{display:none}
+  .worstGrid{gap:8px}
+  .worstInfo{padding:6px 7px 7px}
+  .worstOpen{display:none}
+  .paletteCard,.anchorCard{padding:13px}
+  .findingsMain{padding:16px}
+  .findingsMain h3{font-size:17px}
+  .caveatCard{padding:12px}
+  .secHead h2{font-size:18px}
+  .tableToolbar{padding:9px 10px}
+  .filterCount{font-size:9.5px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to analysis</a>
+<div class="loadBar" id="loadBar" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topInner">
+    <div class="topLeft">
+      <div class="brandMark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M9 7.4v9.2c0 .8.9 1.3 1.6.9l7.2-4.6c.6-.4.6-1.4 0-1.8L10.6 6.5C9.9 6.1 9 6.6 9 7.4Z" fill="currentColor"/></svg>
+      </div>
+      <div class="brandText">
+        <b>TRACED STUDIO</b>
+        <span>Captain Instant · Deep Analysis</span>
+      </div>
+    </div>
+    <div class="topRight">
+      <span class="specChip" id="specChip">1080×1920 · 30 fps · video-only</span>
+      <a class="btn ghost" href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 6l-6 6 6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Back to studio
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="page" id="main">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="heroCopy">
+      <div class="eyebrow"><span class="dot"></span>Episode deep analysis · Gate <b id="gateVersion">v9</b></div>
+      <h1 id="heroTitle">Detail is the<br><em>residual.</em></h1>
+      <p class="lede">Across <b id="heroShots">111</b> shots and <b id="heroFrames">5,390</b> frames, the traced cut holds a <b id="heroMean">7.68</b> mean gate MAE. Edge density explains almost all of what is left.</p>
+      <div class="heroMeta">
+        <span><b id="heroDuration">179.67 s</b></span><i></i>
+        <span>17 colour-similarity runs</span><i></i>
+        <span><b id="heroPlates">3,802</b> traced plates</span><i></i>
+        <span>1080×1920 · 30 fps</span><i></i>
+        <span>video-only</span>
+      </div>
+    </div>
+    <aside class="heroAside" aria-label="Retrace queue">
+      <div class="asideKicker"><i></i>Remaining tail</div>
+      <div class="asideBig"><span id="heroQueue">5</span><span class="unit">frames</span></div>
+      <div class="asideSub">above 12 MAE · <span id="heroQueuePct">0.1%</span> of the cut</div>
+      <div class="asideStats">
+        <div><b id="heroOver20">0</b><span>&gt;20</span></div>
+        <div><b id="heroOver15">0</b><span>&gt;15</span></div>
+        <div><b id="heroOver12">5</b><span>&gt;12</span></div>
+      </div>
+      <p class="asideNote">A small, high-detail queue — not a systemic miss. Selective K128+ retrace is the remaining lever.</p>
+    </aside>
+  </section>
+
+  <section class="summaryGrid" aria-label="Episode summary">
+    <div class="statCard">
+      <div class="statLabel"><span>Runtime</span><span class="miniMeta">TRACED FINAL</span></div>
+      <div class="statValue"><span id="sumRuntime">179.67</span><span class="unit">s</span></div>
+      <div class="statSub" id="sumRuntimeSub">02:59.670 · 5,390 frames @ 30 fps</div>
+    </div>
+    <div class="statCard">
+      <div class="statLabel"><span>Shots</span><span class="miniMeta">17 COLOUR RUNS</span></div>
+      <div class="statValue" id="sumShots">111</div>
+      <div class="statSub" id="sumShotsSub">median 1.43 s · mean 1.62 s</div>
+    </div>
+    <div class="statCard">
+      <div class="statLabel"><span>Frames</span><span class="miniMeta">30 FPS</span></div>
+      <div class="statValue" id="sumFrames">5,390</div>
+      <div class="statSub" id="sumFramesSub">179.67 s · every frame gated</div>
+    </div>
+    <div class="statCard">
+      <div class="statLabel"><span>Traced plates</span><span class="miniMeta">ANCHORS</span></div>
+      <div class="statValue" id="sumPlates">3,802</div>
+      <div class="statSub" id="sumPlatesSub">34.2 avg / shot · 21.2 per sec</div>
+    </div>
+
+    <div class="statCard gateCard">
+      <div class="statLabel"><span>Official gate MAE</span><span class="tier good">excellent · half-res</span></div>
+      <div class="gateBody">
+        <div class="gateBig"><span id="sumGateMean">7.68</span><span class="unit">mean</span></div>
+        <div class="gateMini">
+          <div><span>Median</span><b id="sumGateMedian">7.57</b></div>
+          <div><span>p90</span><b id="sumGateP90">10.81</b></div>
+          <div><span>p99</span><b id="sumGateP99">11.87</b></div>
+          <div><span>Max</span><b id="sumGateMax">12.32</b></div>
+        </div>
+      </div>
+      <div class="statSub" id="sumGateSub">Official exhaustive gate v9 · 360×640 half-res · all 5,390 frames</div>
+    </div>
+
+    <div class="statCard">
+      <div class="statLabel"><span>Tail frames</span><span class="miniMeta">GATE LIMITS</span></div>
+      <div class="tailGrid">
+        <div><b class="ok" id="sumOver20">0</b><span>&gt;20</span></div>
+        <div><b class="mid" id="sumOver15">0</b><span>&gt;15</span></div>
+        <div><b class="bad" id="sumOver12">5</b><span>&gt;12</span></div>
+      </div>
+      <div class="statSub" id="sumTailSub">5 / 5,390 above 12 · 0.1% of frames</div>
+    </div>
+
+    <div class="statCard">
+      <div class="statLabel"><span>Deliverable</span><span class="chipVideo">Video-only</span></div>
+      <div class="deliverValue" id="sumDeliver">1080×1920</div>
+      <div class="deliverSub">30 fps · no audio track · 9:16</div>
+      <div class="statSub" style="margin-top:6px">TRACED FINAL · v9</div>
+    </div>
+  </section>
+
+  <section class="section" id="timeline" aria-labelledby="timelineTitle">
+    <div class="secHead">
+      <div class="secTitle">
+        <span class="secNo">01</span>
+        <div>
+          <h2 id="timelineTitle">Frame-level MAE timeline</h2>
+          <p class="secSub">The official gate across all 5,390 frames. Cut ticks mark every shot; red dots mark the 24 worst frames. Hover to inspect, click to open the diff.</p>
+        </div>
+      </div>
+      <div class="legend" aria-label="Legend">
+        <span><i class="sw good"></i>under 8</span>
+        <span><i class="sw mid"></i>8–12</span>
+        <span><i class="sw bad"></i>12+</span>
+        <span><i class="sw cut"></i>shot cut</span>
+        <span><i class="sw worst"></i>worst frame</span>
+      </div>
+    </div>
+    <div class="card timelineCard">
+      <div class="chartLead">
+        <div class="leadTitle"><span class="leadDot"></span><b>Official gate MAE</b><span>360×640 half-res · mean 7.67 / max 12.32</span></div>
+        <div class="legend"><span>area = peak in each pixel column</span><span>line = mean in each pixel column</span></div>
+      </div>
+      <div class="timelineWrap">
+        <canvas id="maeTimeline" tabindex="0" role="img" aria-label="MAE timeline across 5,390 frames. Use left and right arrow keys to inspect frames, Enter to open the diff."></canvas>
+        <div class="tlTip" id="tlTip" hidden aria-hidden="true"></div>
+      </div>
+      <div class="chartFoot">
+        <span class="hint">Hover or use <kbd>←</kbd> <kbd>→</kbd> to inspect · <kbd>Enter</kbd> opens diff</span>
+        <span id="tlRange">0.000 – 179.667 s · 5,390 frames</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="charts" aria-labelledby="chartsTitle">
+    <div class="secHead">
+      <div class="secTitle">
+        <span class="secNo">02</span>
+        <div>
+          <h2 id="chartsTitle">Distribution &amp; drivers</h2>
+          <p class="secSub">Where the error sits, how shot length behaves, and which visual signals actually track the miss.</p>
+        </div>
+      </div>
+      <div class="secMeta"><span class="specChip">Gate v9 · per-shot Pearson r</span></div>
+    </div>
+
+    <div class="chartGrid">
+      <article class="card chartCard">
+        <div class="chartHead"><h3>MAE distribution</h3><span>5,390 frames · 8 bins</span></div>
+        <div class="canvasWrap"><canvas id="distChart" role="img" aria-label="Histogram of frame MAE across eight bins."></canvas></div>
+        <p class="chartNote" id="distNote">99.9% of frames sit at or below 12; 5 pass 12 and 0 pass 20.</p>
+      </article>
+
+      <article class="card chartCard">
+        <div class="chartHead"><h3>Shot-duration histogram</h3><span>111 shots · 6 bins</span></div>
+        <div class="canvasWrap"><canvas id="durChart" role="img" aria-label="Histogram of shot durations across six bins."></canvas></div>
+        <p class="chartNote" id="durNote">The cut is edited fast: 61 of 111 shots land between 1 and 2 seconds.</p>
+      </article>
+
+      <article class="card chartCard span2">
+        <div class="chartHead"><h3>Per-shot mean MAE</h3><span>SHOT 001–111 · gate mean 7.68</span></div>
+        <div class="canvasWrap tall"><canvas id="shotMaeChart" role="img" aria-label="Line chart of mean MAE for each shot."></canvas></div>
+        <p class="chartNote" id="shotMaeNote">Peak shot 72 at 11.31 mean. No shot mean crosses 12; the tail is frame-level, not shot-level.</p>
+      </article>
+
+      <article class="card chartCard">
+        <div class="chartHead"><h3>Brightness &amp; motion</h3><span>PER-SHOT VISUAL SIGNAL</span></div>
+        <div class="canvasWrap"><canvas id="visChart" role="img" aria-label="Per-shot brightness and motion curves."></canvas></div>
+        <p class="chartNote" id="visNote">Brightness correlates 0.37 with error; motion 0.35. Both are secondary to detail.</p>
+      </article>
+
+      <article class="card chartCard corrCard">
+        <div class="chartHead"><h3>Correlation with gate MAE</h3><span>PEARSON R · 111 SHOTS</span></div>
+        <div class="corrKeyNote"><span>Key finding</span><b>edge density r = 0.83</b><span>— roughly 1.5× the next signal.</span></div>
+        <div class="corrList" id="corrList" role="list"></div>
+        <div class="corrFoot"><span><b>Positive</b> r raises error · <b>negative</b> r lowers it</span><span>n = 111</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="shots" aria-labelledby="shotsTitle">
+    <div class="secHead">
+      <div class="secTitle">
+        <span class="secNo">03</span>
+        <div>
+          <h2 id="shotsTitle">Shot explorer</h2>
+          <p class="secSub">All 111 shots, straight from episode.json. Sort any column, filter the list, or click a row to open that shot in the studio.</p>
+        </div>
+      </div>
+      <div class="secMeta"><span class="specChip">Click a row → index.html?shot=N</span></div>
+    </div>
+    <div class="card tableCard">
+      <div class="tableToolbar">
+        <label class="searchBox">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.2" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input id="shotFilter" type="text" placeholder="Filter shot, time, block or MAE…" autocomplete="off" spellcheck="false" aria-label="Filter shots">
+        </label>
+        <span class="filterCount" id="shotCount">111 of 111 shots</span>
+        <span class="toolbarHint">Click any row to open in studio →</span>
+      </div>
+      <div class="tblWrap" id="tblWrap">
+        <table id="shotTable">
+          <caption class="srOnly">All 111 shots with timing, frame count, error, plate, brightness, motion and edge metrics. Click a row to open the shot in the studio.</caption>
+          <thead>
+            <tr>
+              <th scope="col" aria-sort="ascending"><button type="button" data-sort="i">Shot <span class="sortGlyph">↑</span></button></th>
+              <th scope="col"><button type="button" data-sort="start">Start–end</button></th>
+              <th scope="col"><button type="button" data-sort="duration">Duration</button></th>
+              <th scope="col"><button type="button" data-sort="frames">Frames</button></th>
+              <th scope="col"><button type="button" data-sort="maeMean">MAE mean</button></th>
+              <th scope="col"><button type="button" data-sort="maeMax">MAE max</button></th>
+              <th scope="col"><button type="button" data-sort="plates">Plates</button></th>
+              <th scope="col"><button type="button" data-sort="gap">Max gap</button></th>
+              <th scope="col"><button type="button" data-sort="brightness">Brightness</button></th>
+              <th scope="col"><button type="button" data-sort="motion">Motion</button></th>
+              <th scope="col"><button type="button" data-sort="edge">Edge</button></th>
+            </tr>
+          </thead>
+          <tbody id="shotBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="worst" aria-labelledby="worstTitle">
+    <div class="secHead">
+      <div class="secTitle">
+        <span class="secNo">04</span>
+        <div>
+          <h2 id="worstTitle">Worst frames</h2>
+          <p class="secSub">The 24 highest-MAE frames in the gate, ranked. Each links directly to the frame in diff mode at ×3 amplification.</p>
+        </div>
+      </div>
+      <div class="secMeta"><span class="specChip">Top 24 · 11.97–12.32 MAE</span></div>
+    </div>
+    <div class="worstGrid" id="worstGrid"></div>
+  </section>
+
+  <section class="section" id="palette" aria-labelledby="paletteTitle">
+    <div class="secHead">
+      <div class="secTitle">
+        <span class="secNo">05</span>
+        <div>
+          <h2 id="paletteTitle">Palette &amp; plate coverage</h2>
+          <p class="secSub">The episode-wide palette by share, and how the 3,802 traced plates distribute across the cut.</p>
+        </div>
+      </div>
+      <div class="secMeta"><span class="specChip">Episode palette · anchor coverage</span></div>
+    </div>
+    <div class="paletteGrid">
+      <article class="card paletteCard">
+        <div class="cardTop">
+          <div>
+            <span class="cardKicker">Episode palette</span>
+            <h3>Warm fallout, cold concrete.</h3>
+          </div>
+          <span class="miniMeta">8 COLORS · Σ 100%</span>
+        </div>
+        <div class="paletteBar" id="paletteBar" role="img" aria-label="Stacked bar of the episode palette shares."></div>
+        <div class="paletteList" id="paletteList"></div>
+      </article>
+
+      <article class="card anchorCard">
+        <div class="cardTop">
+          <div>
+            <span class="cardKicker">Anchor coverage</span>
+            <h3>3,802 plates for 5,390 frames.</h3>
+          </div>
+          <span class="miniMeta">TRACED PLATES</span>
+        </div>
+        <div class="anchorBig"><span id="anchorTotal">3,802</span><span class="unit">plates</span></div>
+        <div class="anchorSub"><b id="anchorAvg">34.2</b> avg per shot · <b id="anchorRate">21.2</b> plates per second</div>
+        <div class="anchorStats">
+          <div><span>Median gap</span><b id="anchorMedianGap">4f</b></div>
+          <div><span>Mean max gap</span><b id="anchorMeanGap">4.3f</b></div>
+          <div><span>Unique frames</span><b id="anchorUnique">3,604</b></div>
+        </div>
+        <div class="coverage">
+          <div class="coverageTop"><span>Frame coverage · ≥1 plate</span><b id="anchorCoverage">66.9%</b></div>
+          <div class="coverageBar"><i id="anchorCoverageBar" style="width:66.9%"></i></div>
+          <p class="coverageNote" id="anchorCoverageNote">One plate every 1.50 frames on average. 3,469 frame anchors + 333 batch plates.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="findings" aria-labelledby="findingsTitle">
+    <div class="secHead">
+      <div class="secTitle">
+        <span class="secNo">06</span>
+        <div>
+          <h2 id="findingsTitle">Findings</h2>
+          <p class="secSub">What the numbers actually say, and what to do next.</p>
+        </div>
+      </div>
+      <div class="secMeta"><span class="specChip">Read the caveat</span></div>
+    </div>
+
+    <div class="findingsGrid">
+      <article class="card findingsMain" id="findingsBody">
+        <h3>Dense detail is the residual driver.</h3>
+        <p>Edge density is the strongest signal in the cut: <b>r = 0.83</b> against shot MAE. The next-best predictors are much weaker — anchors per second at <b>0.57</b>, brightness at <b>0.37</b>, and motion at <b>0.35</b>. The trace is not failing because the camera moves or the grade shifts; it is losing detail where the frame is busiest.</p>
+        <p>The distribution is tight overall. <b>99.9% of frames sit at or below 12 MAE</b>, <b>0 frames pass 20</b>, and <b>0</b> pass 15. The 5,390-frame mean is <b>7.67</b> with a <b>7.57</b> median; the tail is a small, high-edge queue, not a systemic miss.</p>
+        <p>The remaining lever is targeted: <b>higher-K retrace of the 5 frames above 12</b>. Those frames account for 0.1% of the cut and are exact-frame posterization-bound; edge-dense shots are the first candidates.</p>
+        <div class="findingStats">
+          <span class="fChip acc">edge density <b>r 0.83</b></span>
+          <span class="fChip">anchors/sec <b>0.57</b></span>
+          <span class="fChip">motion <b>0.35</b></span>
+          <span class="fChip">&gt;12 <b>5</b></span>
+          <span class="fChip">&gt;20 <b>0</b></span>
+        </div>
+      </article>
+
+      <aside class="card leverCard" aria-label="Remaining lever">
+        <span class="cardKicker">Remaining lever</span>
+        <h3>K128+ retrace</h3>
+        <div class="leverBig"><span id="leverCount">5</span><span class="unit">frames &gt; 12</span></div>
+        <p>A selective, high-capacity pass over the tail. The rest of the cut already clears 12; this is a finish, not a rebuild.</p>
+        <div class="leverRows">
+          <div><span>&gt; 20</span><b>0</b></div>
+          <div><span>&gt; 15</span><b>0</b></div>
+          <div><span>&gt; 12</span><b>5</b></div>
+        </div>
+        <a class="btn primary" id="leverLink" href="index.html?frame=187&amp;mode=diff">
+          Open worst frame in diff
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </aside>
+    </div>
+
+    <div class="caveatCard" role="note">
+      <span class="caveatIcon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 8.2v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1" fill="currentColor"/><path d="M10.4 4.3 3.2 17a2 2 0 0 0 1.7 3h14.2a2 2 0 0 0 1.7-3L13.6 4.3a1.9 1.9 0 0 0-3.2 0Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </span>
+      <div class="caveatBody">
+        <span class="caveatKicker">Read this first</span>
+        <p><b>This is a posterized traced recreation, not a pixel-exact encode.</b> The gate measures deviation from the 720×1280 reference at half-res; it rewards structural fidelity and palette discipline, not photographic sameness. A non-zero MAE floor is expected. The practical health line is 0 frames above 20 — and the cut clears it. <span>MAE is the official exhaustive gate v9, measured on all 5,390 frames at 360×640.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="footBrand"><i></i>TRACED STUDIO · Captain Instant · Roblox Shorts #1</div>
+    <div class="footRight">
+      <span>Gate v9 · 5,390 frames · generated 2026-12-13</span>
+      <a href="index.html">Studio</a>
+      <a href="index.html?frame=187&amp;mode=diff">Worst frame</a>
+    </div>
+  </footer>
+</main>
+
+<div class="bootError" id="bootError" hidden>
+  <h2>Analysis data unavailable</h2>
+  <p>Serve this page through <code>python studio/server.py</code> so <code>data/episode.json</code> and <code>data/frames.json</code> can load. <span id="bootErrorMsg"></span></p>
+</div>
+
+<script src="analysis.js" defer></script>
+</body>
+</html>
