@@ -7,6 +7,8 @@ from densify import trace_job
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 ANCH = os.path.join(ROOT, 'anchors')
+FPS = float(os.environ.get('EP_FPS', '30'))
+DURATION = float(os.environ.get('EP_DURATION', '179.67'))
 
 def depicted_frames(shot, a, b):
     out = set()
@@ -15,11 +17,11 @@ def depicted_frames(shot, a, b):
         if not m: continue
         suf = m.group(1).lstrip('_')
         tnom = int(suf[1:]) / 1000 if suf.startswith('t') else a + (b - a) * int(suf) / 100
-        out.add(round(tnom * 30))
+        out.add(round(tnom * FPS))
     return out
 
 def main():
-    cuts = [0.0] + [float(x) for x in open(os.path.join(ROOT, 'cuts.txt')).read().split()] + [179.67]
+    cuts = [0.0] + [float(x) for x in open(os.path.join(ROOT, 'cuts.txt')).read().split()] + [DURATION]
     rows = list(csv.DictReader(open(os.path.join(ANCH, 'sim2.csv'))))
     bad = [(float(r['t']), int(r['shot']), float(r['mae_half'])) for r in rows if float(r['mae_half']) > 20]
     wins = {}
@@ -33,9 +35,9 @@ def main():
     for s, ws in sorted(wins.items()):
         have = depicted_frames(s, cuts[s], cuts[s+1])
         for a, bb in ws:
-            for f in range(int(np.ceil(a * 30)), int(np.floor(bb * 30)) + 1):
+            for f in range(int(np.ceil(a * FPS)), int(np.floor(bb * FPS)) + 1):
                 if f not in have:
-                    jobs.append((s, round(f / 30, 4)))
+                    jobs.append((s, round(f / FPS, 4)))
     jobs = sorted(set(jobs))
     print(f'bad samples={len(bad)} shots={len(wins)} missing-frame jobs={len(jobs)}', flush=True)
     rows3 = []

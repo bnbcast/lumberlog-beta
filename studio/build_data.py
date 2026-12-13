@@ -27,8 +27,10 @@ AN = os.path.join(TR, 'anchors')
 ST = os.path.join(BASE, 'studio')
 REF = os.path.join(BASE, 'videoplayback.mp4')
 FIN = os.path.join(TR, 'captain_traced.mp4')
-FPS = 30.0
-W, H = 1080, 1920
+FPS = float(os.environ.get('EP_FPS', '30'))
+EP_DURATION = float(os.environ.get('EP_DURATION', '179.67'))
+W = int(os.environ.get('EP_W', '1080'))
+H = int(os.environ.get('EP_H', '1920'))
 WORST_N = 24
 cv2.setRNGSeed(1234)
 
@@ -36,7 +38,7 @@ os.makedirs(os.path.join(ST, 'data'), exist_ok=True)
 os.makedirs(os.path.join(ST, 'thumbs'), exist_ok=True)
 os.makedirs(os.path.join(ST, 'worst'), exist_ok=True)
 
-cuts = [0.0] + [float(x) for x in open(os.path.join(TR, 'cuts.txt')).read().split()] + [179.67]
+cuts = [0.0] + [float(x) for x in open(os.path.join(TR, 'cuts.txt')).read().split()] + [EP_DURATION]
 cutf = [int(x) for x in open(os.path.join(TR, 'cuts_frames.txt')).read().split()]
 nshots = len(cuts) - 1
 assert len(cutf) == nshots + 1, (len(cutf), nshots)
@@ -83,7 +85,7 @@ for name in sorted(os.listdir(AN)):
     else:
         print('skip unparsed anchor', name)
         continue
-    frame = int(round(tnom * 30))
+    frame = int(round(tnom * FPS))
     frame = max(0, min(NFRAMES - 1, frame))
     stem = name[:-5]
     jp = os.path.join(AN, 'r' + stem[1:] + '.jpg')
@@ -351,7 +353,7 @@ for rank, r in enumerate(worst):
     cv2.imwrite(os.path.join(ST, name), canvas, [cv2.IMWRITE_JPEG_QUALITY, 86])
     cv2.imwrite(os.path.join(ST, 'worst', f'traced_{f:05d}.jpg'), fin,
                 [cv2.IMWRITE_JPEG_QUALITY, 90])
-    worst_meta.append({'rank': rank + 1, 'frame': f, 't': round(f / 30, 3), 'shot': r['shot'],
+    worst_meta.append({'rank': rank + 1, 'frame': f, 't': round(f / FPS, 3), 'shot': r['shot'],
                        'mae': r['mae'], 'image': name})
 capf.release()
 print('worst plates done', len(worst_meta), flush=True)
@@ -372,7 +374,7 @@ episode = {
     'meta': {
         'title': 'Captain Instant', 'creator': 'rinslystories', 'episode': 'Roblox Shorts #1',
         'source': '/videoplayback.mp4', 'final': '/traced/captain_traced.mp4',
-        'width': W, 'height': H, 'fps': FPS, 'duration': 179.67, 'frames': NFRAMES,
+        'width': W, 'height': H, 'fps': FPS, 'duration': EP_DURATION, 'frames': NFRAMES,
         'shots': nshots, 'audio': False, 'aspect': '9:16',
         'gate': {'version': GATE_VER, 'mean': round(float(maes.mean()), 2),
                  'median': round(float(np.median(maes)), 2),

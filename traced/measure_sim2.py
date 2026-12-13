@@ -5,7 +5,10 @@ import cv2, numpy as np
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 ANCH = os.path.join(ROOT, 'anchors'); FRAMES = os.path.join(ROOT, 'frames_all')
-cuts = [0.0] + [float(x) for x in open(os.path.join(ROOT, 'cuts.txt')).read().split()] + [179.67]
+FPS = float(os.environ.get('EP_FPS', '30'))
+DURATION = float(os.environ.get('EP_DURATION', '179.67'))
+NFRAMES = round(DURATION * FPS)
+cuts = [0.0] + [float(x) for x in open(os.path.join(ROOT, 'cuts.txt')).read().split()] + [DURATION]
 anchors = {}
 for i in range(len(cuts) - 1):
     a, b = cuts[i], cuts[i+1]; d = b - a; lst = []
@@ -14,13 +17,13 @@ for i in range(len(cuts) - 1):
         if not m: continue
         suf = m.group(1).lstrip('_')
         tnom = int(suf[1:]) / 1000 if suf.startswith('t') else a + d * int(suf) / 100
-        t = round(tnom * 30) / 30  # depicted frame time (anchors traced from round(t*30)+1)
+        t = round(tnom * FPS) / FPS  # depicted frame time (anchors traced from round(t*FPS)+1)
         lst.append((t, p))
     anchors[i] = sorted(lst)
 
 rows = []
-for f in range(7, 5390, 15):
-    t = f / 30
+for f in range(7, NFRAMES, 15):
+    t = f / FPS
     shot = next(i for i in range(len(cuts)-1) if cuts[i] <= t < cuts[i+1])
     cands = anchors.get(shot) or []
     if not cands: continue

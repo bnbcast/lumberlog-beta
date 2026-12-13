@@ -7,6 +7,9 @@ on:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
 
@@ -16,18 +19,15 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
 
       - name: JS syntax
         run: |
-          node --check studio/engine.js
-          node --check studio/timeline.js
-          node --check studio/analysis.js
+          for f in $(git ls-files '*.js'); do echo "check $f"; node --check "$f"; done
 
       - name: Python compile
         run: |
-          python -m py_compile studio/server.py studio/build_data.py studio/build_diff.py studio/verify_vs_ref.py
-          python -m py_compile traced/render_video.py traced/verify_all.py traced/hq_trace.py traced/densify_gate.py traced/densify.py traced/batch_trace.py
+          python -m py_compile $(git ls-files '*.py')
 
       - name: Gate CSV + studio data integrity
         run: |
@@ -39,7 +39,7 @@ jobs:
           m = [float(r['mae_half']) for r in rows]
           mean = sum(m) / len(m)
           assert abs(mean - 7.6729) < 0.01, mean
-          assert max(m) == 12.32, max(m)
+          assert abs(max(m) - 12.32) < 0.005, max(m)
           assert sum(1 for x in m if x > 12) == 5
           assert sum(1 for x in m if x > 15) == 0
           assert sum(1 for x in m if x > 20) == 0
@@ -57,14 +57,20 @@ jobs:
 
       - name: Server smoke test (health + Range)
         run: |
-          python studio/server.py 8321 &
+          python studio/server.py 8321 >server.log 2>&1 &
           SRV=$!
-          sleep 2
-          curl -sf http://127.0.0.1:8321/api/health
-          code=$(curl -s -o /dev/null -w '%{http_code}' -H 'Range: bytes=500-400' http://127.0.0.1:8321/studio/index.html)
+          trap 'kill $SRV 2>/dev/null; wait $SRV 2>/dev/null; cat server.log' EXIT
+          ok=""
+          for i in $(seq 1 15); do
+            kill -0 $SRV 2>/dev/null || { echo "server died early"; exit 1; }
+            if curl -sf --connect-timeout 2 --max-time 5 http://127.0.0.1:8321/api/health >/dev/null; then ok=1; break; fi
+            sleep 1
+          done
+          test -n "$ok" || { echo "server never became healthy"; exit 1; }
+          curl -sf --max-time 5 http://127.0.0.1:8321/api/health
+          code=$(curl -s --connect-timeout 2 --max-time 5 -o /dev/null -w '%{http_code}' -H 'Range: bytes=500-400' http://127.0.0.1:8321/studio/index.html)
           echo "reversed range -> $code (expect 416)"
           test "$code" = "416"
-          code2=$(curl -s -o /dev/null -w '%{http_code}' -H 'Range: bytes=0-99' http://127.0.0.1:8321/studio/index.html)
-          echo "normal range -> $code2 (expect 206)"
-          test "$code2" = "206"
-          kill $SRV
+          hdrs=$(curl -s --connect-timeout 2 --max-time 5 -D - -o /dev/null -H 'Range: bytes=0-99' http://127.0.0.1:8321/studio/index.html)
+          echo "$hdrs" | grep -q "Content-Range: bytes 0-99/" || { echo "bad/missing Content-Range"; exit 1; }
+          echo "normal range 206 + Content-Range OK"

@@ -4,7 +4,7 @@ from densify4 import load_cutf, depicted_frames
 import os
 ROOT = r'traced'
 cuts, cutf = load_cutf()
-rows = list(csv.DictReader(open(os.path.join(ROOT, 'anchors', 'verify_all.csv'))))
+rows = list(csv.DictReader(open(os.path.join(ROOT, 'anchors', os.environ.get('GATE_CSV', 'verify_all_v9.csv')))))
 have = {s: depicted_frames(s, cuts[s], cuts[s+1]) for s in range(len(cutf)-1)}
 def shot_of(f):
     for s in range(len(cutf)-1):

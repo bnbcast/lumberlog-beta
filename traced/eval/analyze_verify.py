@@ -1,8 +1,9 @@
-import csv, numpy as np
+import csv, os, numpy as np
 from collections import Counter
-cuts = [0.0] + [float(x) for x in open(r'traced/cuts.txt').read().split()] + [179.67]
-cutf = [round(c * 30) for c in cuts]
-rows = list(csv.DictReader(open(r'traced/anchors/verify_all.csv')))
+FPS = float(os.environ.get('EP_FPS', '30'))
+cuts = [0.0] + [float(x) for x in open(r'traced/cuts.txt').read().split()] + [float(os.environ.get('EP_DURATION', '179.67'))]
+cutf = [round(c * FPS) for c in cuts]
+rows = list(csv.DictReader(open(os.path.join(r'traced/anchors', os.environ.get('GATE_CSV', 'verify_all_v9.csv')))))
 for r in rows:
     r['frame'] = int(r['frame']); r['mae'] = float(r['mae_half']); r['shot'] = int(r['shot'])
 bad = [r for r in rows if r['mae'] > 20]

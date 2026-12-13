@@ -7,9 +7,11 @@ from multiprocessing import Pool
 from densify import trace_job
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+FPS = float(os.environ.get('EP_FPS', '30'))
+DURATION = float(os.environ.get('EP_DURATION', '179.67'))
 
 def main():
-    cuts = [0.0] + [float(x) for x in open(os.path.join(ROOT, 'cuts.txt')).read().split()] + [179.67]
+    cuts = [0.0] + [float(x) for x in open(os.path.join(ROOT, 'cuts.txt')).read().split()] + [DURATION]
     rows = list(csv.DictReader(open(os.path.join(ROOT, 'anchors', 'sim.csv'))))
 
     def dist_cut(t): return min(abs(t - c) for c in cuts)
@@ -28,10 +30,10 @@ def main():
     jobs = []
     for s, ws in sorted(wins.items()):
         for a, b, per in ws:
-            f0, f1 = int(np.ceil(a * 30)), int(np.floor(b * 30))
+            f0, f1 = int(np.ceil(a * FPS)), int(np.floor(b * FPS))
             step = 1 if per else 2
             for f in range(f0, f1 + 1, step):
-                jobs.append((s, round(f / 30, 4)))
+                jobs.append((s, round(f / FPS, 4)))
     jobs = sorted(set(jobs))
     print(f'windows={sum(len(v) for v in wins.values())} shots={len(wins)} jobs={len(jobs)}', flush=True)
 

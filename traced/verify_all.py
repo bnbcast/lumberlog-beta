@@ -4,9 +4,11 @@ import os, sys, csv
 import cv2, numpy as np
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+FPS = float(os.environ.get('EP_FPS', '30'))
+DURATION = float(os.environ.get('EP_DURATION', '179.67'))
 mp4 = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'captain_traced.mp4')
 out_csv = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, 'anchors', 'verify_all.csv')
-cuts = [0.0] + [float(x) for x in open(os.path.join(ROOT, 'cuts.txt')).read().split()] + [179.67]
+cuts = [0.0] + [float(x) for x in open(os.path.join(ROOT, 'cuts.txt')).read().split()] + [DURATION]
 
 cap = cv2.VideoCapture(mp4)
 rows = []
@@ -19,7 +21,7 @@ while True:
         a = cv2.resize(ren, (360, 640)).astype(np.float32)
         b = cv2.resize(src, (360, 640)).astype(np.float32)
         mae = float(np.abs(a - b).mean())
-        t = f / 30
+        t = f / FPS
         shot = next(i for i in range(len(cuts)-1) if cuts[i] <= t < cuts[i+1])
         rows.append((f, round(t, 3), shot, round(mae, 2)))
     f += 1

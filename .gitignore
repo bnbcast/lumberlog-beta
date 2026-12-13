@@ -3,15 +3,27 @@
 *.mp4
 *.mov
 *.wav
+*.webm
+*.mkv
+*.avi
+*.m4v
+*.mp3
+*.m4a
+*.aac
+*.flac
+*.ogg
+*.opus
+.env.*
+!.env.example
+originals/
 
 # Generated frame stores / render intermediates
-traced/frames_all/
-traced/out_frames/
-traced/out_frames_v*/
+traced/frames_*/
+traced/out_frames*/
 
 # Traced plate payloads (~1.2 GB); provenance CSVs alongside them are kept
 traced/anchors/*.json
-traced/anchors/r*.jpg
+traced/anchors/*.jpg
 
 # Nested foreign project (own upstream: dimasma0305/blockrig)
 blockrig/

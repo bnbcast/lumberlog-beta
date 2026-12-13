@@ -1,3 +1,5 @@
+# DEPRECATED: reads traced/scdet.log (lost in cleanup). Use traced/detect_cuts.py
+# instead (ffmpeg scene detection + cuts_frames generation in one step).
 import re, json, statistics
 log = open(r'traced\scdet.log', encoding='utf-16', errors='replace').read()
 times = [float(x) for x in re.findall(r'pts_time:([\d.]+)', log)]

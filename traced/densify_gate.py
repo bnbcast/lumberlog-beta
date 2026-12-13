@@ -15,10 +15,12 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 ANCH = os.path.join(ROOT, 'anchors')
 FRAMES = os.path.join(ROOT, 'frames_all')
 REF = os.path.join(os.path.dirname(ROOT), 'originals', 'captain_instant_original.mp4')
+FPS = float(os.environ.get('EP_FPS', '30'))
+DURATION = float(os.environ.get('EP_DURATION', '179.67'))
 
 
 def load_cutf():
-    cuts = [0.0] + [float(x) for x in open(os.path.join(ROOT, 'cuts.txt')).read().split()] + [179.67]
+    cuts = [0.0] + [float(x) for x in open(os.path.join(ROOT, 'cuts.txt')).read().split()] + [DURATION]
     cutf = [int(x) for x in open(os.path.join(ROOT, 'cuts_frames.txt')).read().split()]
     cutf[0] = 0
     return cuts, cutf
@@ -28,13 +30,13 @@ def anchor_frame(path, a, b):
     import re
     suf = re.search(r'_(\w+)\.json$', path).group(1).lstrip('_')
     tnom = int(suf[1:]) / 1000 if suf.startswith('t') else a + (b - a) * int(suf) / 100
-    return round(tnom * 30)
+    return round(tnom * FPS)
 
 
 def plan(threshold):
     cuts, cutf = load_cutf()
     bad = []
-    gate_csv = os.environ.get('GATE_CSV', 'verify_all_v5.csv')
+    gate_csv = os.environ.get('GATE_CSV', 'verify_all_v9.csv')
     with open(os.path.join(ANCH, gate_csv), newline='') as f:
         for r in csv.DictReader(f):
             m = float(r['mae_half'])
@@ -46,7 +48,7 @@ def plan(threshold):
         a, b = cuts[shot], cuts[shot + 1]
         have = {anchor_frame(p, a, b) for p in __import__('glob').glob(
             os.path.join(ANCH, f'a{shot:03d}_*.json'))}
-        t = round(f / 30, 4)
+        t = round(f / FPS, 4)
         if f in have:
             exact.append((f, m, shot))
         else:
@@ -84,7 +86,7 @@ def main():
     if not jobs:
         print('nothing to trace')
         return
-    extract([round(t * 30) for _, t in jobs])
+    extract([round(t * FPS) for _, t in jobs])
     rows = []
     with Pool(7) as pool:
         for n, r in enumerate(pool.imap_unordered(trace_job, jobs), 1):

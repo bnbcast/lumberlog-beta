@@ -5,7 +5,10 @@ import cv2, numpy as np
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 ANCH = os.path.join(ROOT, 'anchors'); FRAMES = os.path.join(ROOT, 'frames_all')
-cuts = [0.0] + [float(x) for x in open(os.path.join(ROOT, 'cuts.txt')).read().split()] + [179.67]
+FPS = float(os.environ.get('EP_FPS', '30'))
+DURATION = float(os.environ.get('EP_DURATION', '179.67'))
+NFRAMES = round(DURATION * FPS)
+cuts = [0.0] + [float(x) for x in open(os.path.join(ROOT, 'cuts.txt')).read().split()] + [DURATION]
 import glob, re
 anchors = {}
 for i in range(len(cuts) - 1):
@@ -20,13 +23,13 @@ for i in range(len(cuts) - 1):
 
 rows = []
 t = 0.25
-while t < 179.67:
+while t < DURATION:
     shot = next(i for i in range(len(cuts)-1) if cuts[i] <= t < cuts[i+1])
     cands = anchors.get(shot) or []
     if cands:
         path = min(cands, key=lambda c: abs(c[0] - t))[1]
         ren = cv2.imread(path)
-        src = cv2.imread(os.path.join(FRAMES, f'{max(1, min(5390, round(t*30)+1)):05d}.jpg'))
+        src = cv2.imread(os.path.join(FRAMES, f'{max(1, min(NFRAMES, round(t*FPS)+1)):05d}.jpg'))
         if ren is not None and src is not None:
             ra = cv2.resize(ren, (360, 640)).astype(np.float32); rb = cv2.resize(src, (360, 640)).astype(np.float32)
             rows.append((round(t, 2), shot, round(float(np.abs(ra-rb).mean()), 2)))

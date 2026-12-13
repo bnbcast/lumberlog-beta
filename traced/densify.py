@@ -7,6 +7,9 @@ from batch_trace import quantize_layers, base_grid, WS, K, EPS, MINAREA, CELL
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 FRAMES = os.path.join(ROOT, 'frames_all'); ANCH = os.path.join(ROOT, 'anchors')
+FPS = float(os.environ.get('EP_FPS', '30'))
+DURATION = float(os.environ.get('EP_DURATION', '179.67'))
+NFRAMES = round(DURATION * FPS)
 
 def trace_job(job):
     shot, t = job
@@ -14,7 +17,7 @@ def trace_job(job):
     jf = os.path.join(ANCH, f'a{shot:03d}__t{ms}.json')
     rf = os.path.join(ANCH, f'r{shot:03d}__t{ms}.jpg')
     if os.path.exists(jf): return (shot, t, -2, 'skip')
-    src = os.path.join(FRAMES, f'{max(1, min(5390, round(t*30)+1)):05d}.jpg')
+    src = os.path.join(FRAMES, f'{max(1, min(NFRAMES, round(t*FPS)+1)):05d}.jpg')
     img = cv2.imread(src)
     if img is None: return (shot, t, -1, 'noframe')
     H, W = img.shape[:2]
@@ -38,7 +41,7 @@ def trace_job(job):
     return (shot, round(t, 3), round(float(np.abs(ra-rb).mean()), 2), 'ok')
 
 def main():
-    cuts = [0.0] + [float(x) for x in open(os.path.join(ROOT, 'cuts.txt')).read().split()] + [179.67]
+    cuts = [0.0] + [float(x) for x in open(os.path.join(ROOT, 'cuts.txt')).read().split()] + [DURATION]
     worst = {}
     with open(os.path.join(ANCH, 'sim.csv')) as f:
         for r in csv.DictReader(f):

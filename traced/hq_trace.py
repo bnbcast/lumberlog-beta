@@ -10,6 +10,8 @@ FRAMES = os.path.join(ROOT, 'frames_all'); ANCH = os.path.join(ROOT, 'anchors')
 YUNET = r'C:\Users\User\Documents\OpenCode\PohonCerita\analysis\face_detection_yunet_2023mar.onnx'
 K = int(os.environ.get('HQK', 48)); EPS = float(os.environ.get('HQEPS', 1.2))
 MINAREA = float(os.environ.get('HQMINAREA', 14)); FACEK = int(os.environ.get('HQFACEK', 16)); CELL = int(os.environ.get('HQCELL', 48))
+FPS = float(os.environ.get('EP_FPS', '30'))
+DURATION = float(os.environ.get('EP_DURATION', '179.67'))
 _det = None
 
 def get_det(W, H):
@@ -50,12 +52,12 @@ def base_grid(img, cell):
 
 def depicted_frame_of(json_path):
     """frame index (0-based) this anchor depicts, from filename."""
-    cuts = [0.0] + [float(x) for x in open(os.path.join(ROOT, 'cuts.txt')).read().split()] + [179.67]
+    cuts = [0.0] + [float(x) for x in open(os.path.join(ROOT, 'cuts.txt')).read().split()] + [DURATION]
     m = re.search(r'a(\d+)_(.+)\.json$', os.path.basename(json_path))
     shot = int(m.group(1)); suf = m.group(2).lstrip('_')
     a, b = cuts[shot], cuts[shot+1]
     tnom = int(suf[1:]) / 1000 if suf.startswith('t') else a + (b - a) * int(suf) / 100
-    return shot, round(tnom * 30)
+    return shot, round(tnom * FPS)
 
 def hq_job(json_path):
     shot, f = depicted_frame_of(json_path)

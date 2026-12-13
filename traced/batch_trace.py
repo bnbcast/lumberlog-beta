@@ -10,6 +10,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 FRAMES = os.path.join(ROOT, 'frames_all')
 ANCH = os.path.join(ROOT, 'anchors')
 os.makedirs(ANCH, exist_ok=True)
+FPS = float(os.environ.get('EP_FPS', '30'))
+DURATION = float(os.environ.get('EP_DURATION', '179.67'))
+NFRAMES = round(DURATION * FPS)
 
 def quantize_layers(small, Kk, eps, min_area, offset=(0, 0), scale=1.0):
     data = small.reshape((-1, 3)).astype(np.float32)
@@ -72,13 +75,13 @@ def trace_one(job):
     return (shot, pct, round(t, 3), round(mae, 2), 'ok')
 
 def main():
-    cuts = [0.0] + [float(x) for x in open(os.path.join(ROOT, 'cuts.txt')).read().split()] + [179.67]
+    cuts = [0.0] + [float(x) for x in open(os.path.join(ROOT, 'cuts.txt')).read().split()] + [DURATION]
     jobs = []
     for i in range(len(cuts) - 1):
         a, b = cuts[i], cuts[i+1]; d = b - a
         for pct, off in [(12, 0.12), (50, 0.5), (88, 0.88)]:
             t = a + d * off
-            jobs.append((i, pct, t, max(1, min(5390, round(t * 30) + 1))))
+            jobs.append((i, pct, t, max(1, min(NFRAMES, round(t * FPS) + 1))))
     print(f'anchors: {len(jobs)}', flush=True)
     rows = []
     with Pool(7) as pool:

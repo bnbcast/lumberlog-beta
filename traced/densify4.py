@@ -1,7 +1,8 @@
 """Round-4 densify (exhaustive-driven): per-frame anchors for depicted frames
 missing in ranges where verify_all MAE > 15 (dilated +-3 frames, same shot by
 frame boundaries), plus first/last depicted frame of every shot.
-Shot assignment uses frame boundaries cutf[i]=round(cut[i]*30)."""
+Shot assignment uses frame boundaries cutf[i]=round(cut[i]*fps).
+Env: GATE_CSV (default verify_all_v9.csv), EP_FPS (30), EP_DURATION (179.67)."""
 import os, csv, glob, re
 import numpy as np
 from multiprocessing import Pool
@@ -9,11 +10,14 @@ from densify import trace_job
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 ANCH = os.path.join(ROOT, 'anchors')
+FPS = float(os.environ.get('EP_FPS', '30'))
+DURATION = float(os.environ.get('EP_DURATION', '179.67'))
+GATE_CSV = os.environ.get('GATE_CSV', 'verify_all_v9.csv')
 
 def load_cutf():
-    cuts = [0.0] + [float(x) for x in open(os.path.join(ROOT, 'cuts.txt')).read().split()] + [179.67]
-    cutf = [round(c * 30) for c in cuts]
-    cutf[0] = 0; cutf[-1] = 5390
+    cuts = [0.0] + [float(x) for x in open(os.path.join(ROOT, 'cuts.txt')).read().split()] + [DURATION]
+    cutf = [round(c * FPS) for c in cuts]
+    cutf[0] = 0; cutf[-1] = round(DURATION * FPS)
     return cuts, cutf
 
 def depicted_frames(shot, a, b):
@@ -23,12 +27,12 @@ def depicted_frames(shot, a, b):
         if not m: continue
         suf = m.group(1).lstrip('_')
         tnom = int(suf[1:]) / 1000 if suf.startswith('t') else a + (b - a) * int(suf) / 100
-        out.add(round(tnom * 30))
+        out.add(round(tnom * FPS))
     return out
 
 def build_jobs():
     cuts, cutf = load_cutf()
-    rows = list(csv.DictReader(open(os.path.join(ANCH, 'verify_all.csv'))))
+    rows = list(csv.DictReader(open(os.path.join(ANCH, GATE_CSV))))
     badf = set()
     for r in rows:
         if float(r['mae_half']) > 18:
@@ -42,7 +46,7 @@ def build_jobs():
             if cutf[s] <= f < cutf[s+1]: want.append(f)
         for f in sorted(set(want)):
             if f not in have:
-                jobs.add((s, round(f / 30, 4)))
+                jobs.add((s, round(f / FPS, 4)))
     return sorted(jobs)
 
 def main():
