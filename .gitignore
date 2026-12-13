@@ -15,7 +15,6 @@
 *.opus
 .env.*
 !.env.example
-originals/
 
 # Generated frame stores / render intermediates
 traced/frames_*/
@@ -41,3 +40,8 @@ __pycache__/
 # the worst_XX.jpg composites themselves are kept)
 studio/worst/ref_*.jpg
 studio/worst/traced_*.jpg
+
+# Source videos ARE tracked (both under GitHub's 100 MB/file limit);
+# all other mp4s above stay ignored.
+!videoplayback.mp4
+!originals/captain_instant_original.mp4
