@@ -18,6 +18,8 @@ const Timeline = (() => {
     return m + ':' + s.toFixed(2).padStart(5, '0');
   };
   const nframes = () => S.data.meta.frames;
+  const getFps = () => S.data.meta.fps || 30;
+  const getDuration = () => S.data.meta.duration || (nframes() / getFps());
   const maeAt = f => S.frames.mae[Math.max(0, Math.min(nframes() - 1, f))];
 
   function badgeClass(v) { return v >= 12 ? 'bad' : v >= 8 ? 'mid' : 'good'; }
@@ -62,6 +64,7 @@ const Timeline = (() => {
         fmtShort(s.start), fmtShort(s.end), fmtTime(s.start), fmtTime(s.end),
         'block ' + (Math.floor(s.i / 12) + 1), 'run ' + (s.scene + 1), 'shot ' + (s.i + 1),
         s.mae.mean.toFixed(2), 'plate', s.anchorCount + ' plates', anchorIds,
+        s.captions || '', s.setup || '',
       ].join(' ').toLowerCase();
       b.dataset.search = search;
       b.innerHTML =
@@ -74,10 +77,13 @@ const Timeline = (() => {
       group.appendChild(b);
       rows.set(s.i, b);
     }
-    list.addEventListener('click', e => {
-      const row = e.target.closest('.shotRow');
-      if (row) API.seekShot(parseInt(row.dataset.shot, 10));
-    });
+    if (!list.dataset.bound) {
+      list.dataset.bound = '1';
+      list.addEventListener('click', e => {
+        const row = e.target.closest('.shotRow');
+        if (row) API.seekShot(parseInt(row.dataset.shot, 10));
+      });
+    }
   }
 
   function applyFilter() {
@@ -143,12 +149,14 @@ const Timeline = (() => {
       ctx.fillStyle = 'rgba(255,255,255,.85)';
       ctx.fillRect(x, 1, 1, 3);
     }
-    // 30-second labels
+    // adaptive second labels
+    const dur = getDuration();
+    const step = dur <= 65 ? 10 : 30;
     ctx.font = '500 9px -apple-system,Segoe UI,sans-serif';
     ctx.fillStyle = 'rgba(235,235,245,.35)';
     ctx.textBaseline = 'bottom';
-    for (let t = 0; t <= 180; t += 30) {
-      const x = Math.min(w - 2, t / 179.67 * w);
+    for (let t = 0; t <= Math.ceil(dur); t += step) {
+      const x = Math.min(w - 22, (t / Math.max(1, dur)) * w);
       ctx.fillText(t + 's', x + 2, h - 1);
     }
     heatBase = base;
@@ -183,7 +191,7 @@ const Timeline = (() => {
 
     if (hoverFrame >= 0) {
       const v = maeAt(hoverFrame);
-      const label = (hoverFrame / 30).toFixed(2) + 's · f' + hoverFrame + ' · MAE ' + v.toFixed(2);
+      const label = (hoverFrame / getFps()).toFixed(2) + 's · f' + hoverFrame + ' · MAE ' + v.toFixed(2);
       ctx.font = '600 10px -apple-system,Segoe UI,sans-serif';
       const tw = ctx.measureText(label).width;
       let bx = hx + 8;
@@ -204,7 +212,7 @@ const Timeline = (() => {
     S = state;
     const f = S.cur, s = S.shot;
     $('scrub').value = String(f);
-    $('tlTime').textContent = fmtTime(f / 30);
+    $('tlTime').textContent = fmtTime(f / getFps());
     $('tlFrame').textContent = 'f' + String(f).padStart(4, '0');
     if (s.i !== lastShot) {
       const prev = rows.get(lastShot);
@@ -224,22 +232,28 @@ const Timeline = (() => {
     API = studio;
     S = studio.state;
     lastShot = -1; lastCur = -1;
+    heatBase = null;
     buildList();
-    $('filter').addEventListener('input', applyFilter);
-    $('scrub').addEventListener('input', e => API.seekTo(parseInt(e.target.value, 10)));
+    const filterEl = $('filter');
+    const scrubEl = $('scrub');
     const heat = $('heat');
-    const toFrame = e => {
-      const r = heat.getBoundingClientRect();
-      const x = Math.max(0, Math.min(r.width, e.clientX - r.left));
-      return Math.round(x / r.width * (nframes() - 1));
-    };
-    heat.addEventListener('click', e => API.seekTo(toFrame(e)));
-    heat.addEventListener('mousemove', e => {
-      const f = toFrame(e);
-      if (f !== hoverFrame) { hoverFrame = f; drawHeat(); }
-    });
-    heat.addEventListener('mouseleave', () => { hoverFrame = -1; drawHeat(); });
-    window.addEventListener('resize', () => { heatBase = null; drawHeat(); });
+    if (!heat.dataset.bound) {
+      heat.dataset.bound = '1';
+      filterEl.addEventListener('input', applyFilter);
+      scrubEl.addEventListener('input', e => API.seekTo(parseInt(e.target.value, 10)));
+      const toFrame = e => {
+        const r = heat.getBoundingClientRect();
+        const x = Math.max(0, Math.min(r.width, e.clientX - r.left));
+        return Math.round(x / r.width * (nframes() - 1));
+      };
+      heat.addEventListener('click', e => API.seekTo(toFrame(e)));
+      heat.addEventListener('mousemove', e => {
+        const f = toFrame(e);
+        if (f !== hoverFrame) { hoverFrame = f; drawHeat(); }
+      });
+      heat.addEventListener('mouseleave', () => { hoverFrame = -1; drawHeat(); });
+      window.addEventListener('resize', () => { heatBase = null; drawHeat(); });
+    }
     update(S);
     requestAnimationFrame(drawHeat);
   }

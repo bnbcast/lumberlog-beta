@@ -1,0 +1,29 @@
+{
+  "default": "captain-instant-ep1",
+  "episodes": [
+    {
+      "id": "captain-instant-ep1",
+      "title": "Captain Instant · Ep. 1",
+      "subtitle": "Ep. 1: The Copycat · 1:1 3D Engine",
+      "badge": "EP 1 · 3D LIVE",
+      "renderer": "3d-live",
+      "dataDir": "/studio/episodes/captain-instant-ep1"
+    },
+    {
+      "id": "captain-instant-ep2",
+      "title": "Captain Instant · Ep. 2",
+      "subtitle": "Ep. 2: The Ash Files · 1:1 3D Engine",
+      "badge": "EP 2 · 3D LIVE",
+      "renderer": "3d-live",
+      "dataDir": "/studio/episodes/captain-instant-ep2"
+    },
+    {
+      "id": "captain-instant",
+      "title": "Captain Instant",
+      "subtitle": "Captain Instant · Original Reference Archive",
+      "badge": "ARCHIVE",
+      "renderer": "video",
+      "dataDir": "/studio/data"
+    }
+  ]
+}

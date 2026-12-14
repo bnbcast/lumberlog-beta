@@ -1,0 +1,18 @@
+{
+  "name": "traced-studio-captain-instant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Frame-accurate review studio and deep analysis dashboard for the Captain Instant traced-vector recreation.",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js && node --check server-utils.js && node --check studio/ci-episode-schema.js && node --check studio/ci-world-3d.js && node --check studio/build_episodes.js && node --check studio/engine.js && node --check studio/timeline.js && node --check studio/analysis.js",
+    "lint": "node --check server.js && node --check server-utils.js && node --check studio/ci-episode-schema.js && node --check studio/ci-world-3d.js && node --check studio/build_episodes.js && node --check studio/engine.js && node --check studio/timeline.js && node --check studio/analysis.js",
+    "test": "node --test server.test.js episode.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "three": "^0.187.0"
+  }
+}

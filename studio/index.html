@@ -4,8 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TRACED STUDIO — Captain Instant</title>
-<meta name="description" content="Frame-accurate studio for the Captain Instant traced recreation: reference, final MP4, traced plates, split and interpreted diff.">
+<meta name="description" content="Frame-accurate review studio and deep analysis dashboard for the Captain Instant traced-vector recreation.">
+<meta property="og:title" content="TRACED STUDIO — Captain Instant">
+<meta property="og:description" content="Frame-accurate review studio and deep analysis dashboard for the Captain Instant traced-vector recreation.">
 <link rel="stylesheet" href="studio.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "/vendor/three/build/three.module.js",
+    "three/addons/": "/vendor/three/examples/jsm/"
+  }
+}
+</script>
 </head>
 <body class="mode-final">
 
@@ -16,8 +26,9 @@
     </div>
     <div class="brandText">
       <b>TRACED STUDIO</b>
-      <span>Captain Instant · Roblox Shorts</span>
+      <span id="brandSub">Captain Instant · Ep. 1: The Copycat</span>
     </div>
+    <select id="epSelect" class="epSelect" aria-label="Select episode"></select>
   </div>
 
   <div class="topCenter">
@@ -32,7 +43,8 @@
 
   <div class="topRight">
     <span class="specChip" id="specChip">9:16 · 30 fps · no audio</span>
-    <a class="btn ghost" href="analysis.html">Analysis</a>
+    <button class="btn ghost" id="newEpBtn" title="Create or edit a reusable Captain Instant 3D Episode Blueprint">+ New Episode</button>
+    <a class="btn ghost" id="analysisLink" href="analysis.html">Analysis</a>
     <button class="btn" id="exportBtn">
       <svg viewBox="0 0 24 24" fill="none"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 17v2a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Export PNG
@@ -44,11 +56,11 @@
   <aside class="leftPanel">
     <div class="panelHead">
       <span>Shots</span>
-      <span class="sub" id="shotCount">111</span>
+      <span class="sub" id="shotCount">24</span>
     </div>
     <div class="filterWrap">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.2" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      <input id="filter" type="text" placeholder="Filter shot, time or block…" autocomplete="off" spellcheck="false">
+      <input id="filter" type="text" placeholder="Filter shot, dialogue or time…" autocomplete="off" spellcheck="false">
     </div>
     <div id="shotList" class="shotList" role="listbox" aria-label="Shots"></div>
   </aside>
@@ -56,12 +68,14 @@
   <main id="stageWrap">
     <div id="stage">
       <div class="pane pane-ref" data-pane="ref">
-        <video id="refVid" src="/videoplayback.mp4" muted playsinline preload="auto"></video>
+        <video id="refVid" data-src="/videoplayback.mp4" muted playsinline preload="none"></video>
+        <canvas id="refCanvas" class="procCanvas" width="540" height="960" hidden></canvas>
         <span class="paneTag">REFERENCE · 1080×1920</span>
       </div>
       <div class="pane pane-final" data-pane="final">
-        <video id="finVid" src="/traced/captain_traced.mp4" muted playsinline preload="auto"></video>
-        <span class="paneTag">TRACED FINAL · v5</span>
+        <video id="finVid" data-src="/traced/captain_traced.mp4" muted playsinline preload="none"></video>
+        <canvas id="finCanvas" class="procCanvas" width="540" height="960" hidden></canvas>
+        <span class="paneTag">TRACED FINAL · v1-3d</span>
       </div>
       <div class="pane pane-plate" data-pane="plate">
         <img id="plateImg" alt="nearest traced plate">
@@ -69,7 +83,8 @@
         <span class="vectorBadge" id="vectorBadge" hidden>VECTOR</span>
       </div>
       <div class="pane pane-diff" data-pane="diff">
-        <video id="diffVid" src="/studio/data/diff.mp4" muted playsinline preload="auto"></video>
+        <video id="diffVid" data-src="/studio/data/diff.mp4" muted playsinline preload="none"></video>
+        <canvas id="diffCanvas" class="procCanvas" width="540" height="960" hidden></canvas>
         <span class="paneTag" id="diffTag">DIFF ×3</span>
       </div>
     </div>
@@ -95,11 +110,11 @@
       </div>
       <div class="readout">
         <b id="timeLbl">00:00.000</b>
-        <span id="shotLbl">SHOT 001 · 0.000–1.433</span>
+        <span id="shotLbl">SHOT 001 · 0.000–1.800</span>
       </div>
       <div class="modeMeta">
         <span id="modeLbl">FINAL MP4</span>
-        <span id="frameLbl">frame 0 / 5390</span>
+        <span id="frameLbl">frame 0 / 1295</span>
       </div>
     </div>
   </main>
@@ -149,7 +164,7 @@
 
       <div class="sectionTitle"><span>Deliverable</span></div>
       <div class="gateList">
-        <div><span>Gate</span><b id="gateVer">v5</b></div>
+        <div><span>Gate</span><b id="gateVer">v1-3d</b></div>
         <div><span>Mean / max</span><b id="gateStats">—</b></div>
         <div><span>Frames &gt; 15</span><b id="gateOver">—</b></div>
         <div><span>Video</span><b>1080×1920 · 30fps</b></div>
@@ -167,7 +182,7 @@
 <div class="timelineBar">
   <canvas id="heat" height="52" aria-label="MAE timeline"></canvas>
   <div class="timelineRow">
-    <input id="scrub" type="range" min="0" max="5389" step="1" value="0" aria-label="Timeline">
+    <input id="scrub" type="range" min="0" max="1295" step="1" value="0" aria-label="Timeline">
     <div class="tlRead"><b id="tlTime">00:00.000</b><span id="tlFrame">f0000</span></div>
     <div class="tlLegend" aria-hidden="true"><i class="lg good"></i>&lt;8 <i class="lg warn"></i>8–12 <i class="lg bad"></i>12+</div>
   </div>
@@ -187,10 +202,39 @@
       <span>Jump 1 s</span><kbd>J / L</kbd>
       <span>Still URL</span><kbd>?t=45&amp;mode=diff&amp;still=1</kbd>
     </div>
-    <p class="helpNote">Every MAE in this studio is the official exhaustive gate against the 720×1280 master, measured at half-res (360×640) on all 5,390 frames.</p>
+    <p class="helpNote" id="helpNote">Every MAE in this studio is the official exhaustive gate against the 720×1280 master, measured at half-res (360×640) on every frame.</p>
   </div>
 </div>
 
+<div id="blueprintOverlay" hidden role="dialog" aria-modal="true" aria-label="Episode Blueprint Studio">
+  <div class="bpCard">
+    <div class="helpHead">
+      <div>
+        <b>Captain Instant 3D Episode Blueprint</b>
+        <div class="bpSub">Reproduce any new episode using the exact 1:1 3D cast, rigs, props &amp; city sets.</div>
+      </div>
+      <button id="bpClose" class="iconBtn" aria-label="Close blueprint editor">✕</button>
+    </div>
+    <div class="bpPresets">
+      <button class="btn subtle" id="bpPresetEp1" type="button">Ep. 1: The Copycat</button>
+      <button class="btn subtle" id="bpPresetEp2" type="button">Ep. 2: The Ash Files</button>
+      <button class="btn subtle" id="bpPresetEp3" type="button">Ep. 3: Downtown Blackout (New)</button>
+    </div>
+    <div class="bpRefBar">
+      <span><b>Sets:</b> plaza_dusk, avenue_crowd, intersection_golden, league_stage, rooftop_sunset, hq_interior</span>
+      <span><b>Cast:</b> captain, volt, emerald, fan, mech · <b>Props:</b> gold_car, merch_table, ash_pile, office_chair, energy_cube, shockwave</span>
+    </div>
+    <textarea id="bpEditor" class="bpEditor" spellcheck="false" aria-label="Episode Blueprint JSON"></textarea>
+    <div id="bpError" class="bpError" hidden></div>
+    <div class="bpActions">
+      <button class="btn ghost" id="bpDownloadBtn" type="button">Download JSON</button>
+      <button class="btn" id="bpRunBtn" type="button">Render Live in 3D</button>
+    </div>
+  </div>
+</div>
+
+<script src="ci-episode-schema.js"></script>
+<script type="module" src="ci-world-3d.js"></script>
 <script src="engine.js"></script>
 <script src="timeline.js"></script>
 </body>

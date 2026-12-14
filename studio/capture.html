@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Captain Instant 3D Asset Capture</title>
+<script type="importmap">
+{
+  "imports": {
+    "three": "/vendor/three/build/three.module.js",
+    "three/addons/": "/vendor/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body style="background:#000;color:#fff;font-family:monospace;">
+<div id="status">Loading 3D engine…</div>
+<script src="ci-episode-schema.js"></script>
+<script type="module" src="ci-world-3d.js"></script>
+<script>
+window.addEventListener('ci-world-3d-ready', () => {
+  document.getElementById('status').textContent = 'READY';
+  window.__CI_CAPTURE_READY = true;
+});
+
+window.captureThumbJpeg = function(epId, shotIdx) {
+  const bp = window.CIEpisodes.getBlueprint(epId);
+  const compiled = window.CIEpisodes.normalizeBlueprint(bp);
+  const shot = compiled.shots[shotIdx];
+  const midFrame = Math.floor((shot.f0 + shot.f1) / 2);
+  const c = document.createElement('canvas');
+  c.width = 180;
+  c.height = 320;
+  window.CIWorld3D.renderFrame(c, compiled, midFrame, 'ref');
+  return c.toDataURL('image/jpeg', 0.88);
+};
+
+window.captureWorstJpeg = function(epId, rankIdx) {
+  const bp = window.CIEpisodes.getBlueprint(epId);
+  const { compiled, episode } = window.CIEpisodes.compileEpisodeDataset(bp, '/studio/episodes/' + epId, 'jpg');
+  const w = episode.worst[rankIdx];
+  const c = document.createElement('canvas');
+  window.CIWorld3D.renderWorstComposite(c, compiled, w);
+  return c.toDataURL('image/jpeg', 0.88);
+};
+</script>
+</body>
+</html>

@@ -23,6 +23,9 @@
   };
 
   const state = {
+    episodes: [],
+    episodeCfg: null,
+    episodeId: 'captain-instant-ep1',
     episode: null,
     frames: null,
     anchors: null,
@@ -32,6 +35,10 @@
     tipVisible: false,
     hoverFrame: -1
   };
+  function studioHref(query) {
+    const base = 'index.html?ep=' + encodeURIComponent(state.episodeId);
+    return query ? base + '&' + query : base;
+  }
 
   /* ---------- formatting ---------- */
   const nf = new Intl.NumberFormat('en-US');
@@ -111,10 +118,36 @@
   }
 
   async function loadData() {
-    const anchorsPromise = loadJSON('data/anchors.json').catch(() => null);
+    const params = new URLSearchParams(location.search);
+    const registry = await loadJSON('/studio/episodes.json').catch(() => ({
+      default: 'captain-instant',
+      episodes: [{ id: 'captain-instant', title: 'Captain Instant', subtitle: 'Captain Instant · Roblox Shorts', dataDir: '/studio/data' }],
+    }));
+    state.episodes = registry.episodes || [];
+    const req = params.get('ep') || registry.default || 'captain-instant-ep1';
+    state.episodeCfg = state.episodes.find(e => e.id === req) || state.episodes[0];
+    state.episodeId = state.episodeCfg.id;
+
+    const sel = $('epSelect');
+    if (sel) {
+      sel.innerHTML = '';
+      for (const ep of state.episodes) {
+        const opt = document.createElement('option');
+        opt.value = ep.id;
+        opt.textContent = ep.badge ? ep.title + ' (' + ep.badge + ')' : ep.title;
+        if (ep.id === state.episodeId) opt.selected = true;
+        sel.appendChild(opt);
+      }
+      sel.addEventListener('change', e => {
+        location.href = 'analysis.html?ep=' + encodeURIComponent(e.target.value);
+      });
+    }
+
+    const dir = state.episodeCfg.dataDir;
+    const anchorsPromise = loadJSON(dir + '/anchors.json').catch(() => null);
     const [episode, frames] = await Promise.all([
-      loadJSON('data/episode.json'),
-      loadJSON('data/frames.json')
+      loadJSON(dir + '/episode.json'),
+      loadJSON(dir + '/frames.json')
     ]);
     state.episode = episode;
     state.frames = frames;
@@ -173,6 +206,45 @@
       gateTier.className = 'tier ' + tier;
       gateTier.textContent = tierLabel(g.mean) + ' · half-res';
     }
+    setText('brandSub', m.title + ' · Deep Analysis');
+    setText('heroRuns', ep.scenes.length + ' colour-similarity runs');
+    const back = $('backStudioLink');
+    if (back) back.href = studioHref();
+    const footStudio = $('footStudioLink');
+    if (footStudio) footStudio.href = studioHref();
+    const footBrand = $('footBrand');
+    if (footBrand) footBrand.innerHTML = '<i></i>TRACED STUDIO · ' + (state.episodeCfg.subtitle || m.title);
+    setText('footMeta', 'Gate ' + g.version + ' · ' + int(m.frames) + ' frames · generated ' + (m.generated || '2026-12-13'));
+    const shotRunsMini = document.querySelector('.summaryGrid .statCard:nth-child(2) .miniMeta');
+    if (shotRunsMini) shotRunsMini.textContent = ep.scenes.length + ' COLOUR RUNS';
+    const deliverVer = document.querySelector('.summaryGrid .statCard:nth-child(7) .statSub');
+    if (deliverVer) deliverVer.textContent = 'TRACED FINAL · ' + g.version;
+    const tlLead = document.querySelector('.timelineCard .leadTitle span:last-child');
+    if (tlLead) tlLead.textContent = '360×640 half-res · mean ' + fmt2(g.mean) + ' / max ' + fmt2(g.max);
+    const distHead = document.querySelector('#distChart') && document.querySelector('#distChart').closest('.chartCard').querySelector('.chartHead span');
+    if (distHead) distHead.textContent = int(m.frames) + ' frames · ' + ep.analysis.maeHistogram.length + ' bins';
+    const durHead = document.querySelector('#durChart') && document.querySelector('#durChart').closest('.chartCard').querySelector('.chartHead span');
+    if (durHead) durHead.textContent = int(m.shots) + ' shots · ' + ep.analysis.durationHistogram.length + ' bins';
+    const shotMaeHead = document.querySelector('#shotMaeChart') && document.querySelector('#shotMaeChart').closest('.chartCard').querySelector('.chartHead span');
+    if (shotMaeHead) shotMaeHead.textContent = 'SHOT 001–' + pad3(m.shots) + ' · gate mean ' + fmt2(g.mean);
+    const corrHead = document.querySelector('.corrCard .chartHead span');
+    if (corrHead) corrHead.textContent = 'PEARSON R · ' + int(m.shots) + ' SHOTS';
+    const corrN = document.querySelector('.corrFoot span:last-child');
+    if (corrN) corrN.textContent = 'n = ' + int(m.shots);
+    const leverNums = document.querySelectorAll('.leverRows b');
+    if (leverNums.length === 3) {
+      leverNums[0].textContent = int(g.over20);
+      leverNums[1].textContent = int(g.over15);
+      leverNums[2].textContent = int(g.over12);
+    }
+    const secSubTl = document.querySelector('#timeline .secSub');
+    if (secSubTl) secSubTl.textContent = 'The official gate across all ' + int(m.frames) + ' frames. Cut ticks mark every shot; red dots mark the ' + ep.worst.length + ' worst frames. Hover to inspect, click to open the diff.';
+    const secSubShots = document.querySelector('#shots .secSub');
+    if (secSubShots) secSubShots.textContent = 'All ' + int(m.shots) + ' shots, straight from episode.json. Sort any column, filter the list, or click a row to open that shot in the studio.';
+    const secSubWorst = document.querySelector('#worst .secSub');
+    if (secSubWorst) secSubWorst.textContent = 'The ' + ep.worst.length + ' highest-MAE frames in the gate, ranked. Each links directly to the frame in diff mode at ×3 amplification.';
+    const secSubPal = document.querySelector('#palette .secSub');
+    if (secSubPal) secSubPal.textContent = 'The episode-wide palette by share, and how the ' + int(m.anchors) + ' traced plates distribute across the cut.';
     document.title = 'Deep Analysis · ' + m.title + ' · Traced Studio';
   }
 
@@ -299,7 +371,7 @@
     worst.forEach(w => {
       const card = document.createElement('a');
       card.className = 'worstCard';
-      card.href = 'index.html?frame=' + w.frame + '&mode=diff';
+      card.href = studioHref('frame=' + w.frame + '&mode=diff');
       card.setAttribute('aria-label', 'Rank ' + w.rank + ': frame ' + w.frame +
         ', ' + fmtTime(w.t) + ', shot ' + (w.shot + 1) + ', MAE ' + fmt2(w.mae) + '. Open in diff mode.');
       card.innerHTML =
@@ -321,8 +393,11 @@
 
     const first = worst[0];
     if (first) {
+      const href = studioHref('frame=' + first.frame + '&mode=diff');
       const link = $('leverLink');
-      if (link) link.href = 'index.html?frame=' + first.frame + '&mode=diff';
+      if (link) link.href = href;
+      const footWorst = $('footWorstLink');
+      if (footWorst) footWorst.href = href;
     }
     const meta = document.querySelector('#worst .secMeta .specChip');
     if (meta && worst.length) {
@@ -527,7 +602,7 @@
   }
 
   function openShot(n) {
-    window.location.href = 'index.html?shot=' + n;
+    window.location.href = studioHref('shot=' + n);
   }
 
   function initTable() {
@@ -894,7 +969,11 @@
     ctx.fillStyle = COL.dim2;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
-    [1, 20, 40, 60, 80, 100, 111].forEach(t => {
+    const shotStep = n <= 40 ? 5 : 20;
+    const shotTicks = [1];
+    for (let t = shotStep; t < n; t += shotStep) shotTicks.push(t);
+    if (shotTicks[shotTicks.length - 1] !== n) shotTicks.push(n);
+    shotTicks.forEach(t => {
       const x = xOf(t - 1);
       ctx.fillText(String(t), clamp(x, m.l + 7, m.l + pw - 7), base + 7);
     });
@@ -985,7 +1064,11 @@
     ctx.fillStyle = COL.dim2;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
-    [1, 20, 40, 60, 80, 100, 111].forEach(t => {
+    const visStep = n <= 40 ? 5 : 20;
+    const visTicks = [1];
+    for (let t = visStep; t < n; t += visStep) visTicks.push(t);
+    if (visTicks[visTicks.length - 1] !== n) visTicks.push(n);
+    visTicks.forEach(t => {
       const x = xOf(t - 1);
       ctx.fillText(String(t), clamp(x, m.l + 7, m.l + pw - 7), base + 7);
     });
@@ -1142,11 +1225,13 @@
     ctx.font = '500 8.5px ' + FONT;
     ctx.fillStyle = COL.dim2;
     ctx.textBaseline = 'top';
-    for (let t = 0; t <= 180; t += 30) {
+    const tStep = duration <= 65 ? 10 : 30;
+    const tMax = Math.ceil(duration);
+    for (let t = 0; t <= tMax; t += tStep) {
       const x = g.xOfTime(Math.min(t, duration));
       let align = 'center';
       if (t === 0) align = 'left';
-      if (t === 180) align = 'right';
+      if (t + tStep > tMax) align = 'right';
       ctx.textAlign = align;
       ctx.fillText(t + 's', clamp(x, g.l, g.l + g.pw), base + 7);
     }
@@ -1251,7 +1336,7 @@
     };
     const openDiff = f => {
       if (f < 0) return;
-      window.location.href = 'index.html?frame=' + f + '&mode=diff';
+      window.location.href = studioHref('frame=' + f + '&mode=diff');
     };
 
     cv.addEventListener('mousemove', e => show(frameAt(e.clientX)));

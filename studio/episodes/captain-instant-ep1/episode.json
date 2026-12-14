@@ -1,0 +1,1324 @@
+{
+  "meta": {
+    "id": "captain-instant-ep1",
+    "title": "Captain Instant · Ep. 1",
+    "subtitle": "Ep. 1: The Copycat · 1:1 3D Engine",
+    "source": "captain-instant-ep1_3d_ref.live",
+    "final": "captain-instant-ep1_traced_3d.live",
+    "renderer": "3d-live",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "frames": 1296,
+    "duration": 43.2,
+    "shots": 24,
+    "anchors": 530,
+    "aspect": "9:16",
+    "audio": false,
+    "logline": "A flashy cyan-haired copycat steals Captain Instant’s League of Greatness spotlight—until a giant red mech forces a zero-second rescue.",
+    "gate": {
+      "version": "v1-3d",
+      "mean": 10.2,
+      "median": 10.17,
+      "p90": 12.24,
+      "p99": 12.85,
+      "max": 13.11,
+      "over20": 0,
+      "over15": 0,
+      "over12": 196
+    },
+    "generated": "2026-12-13"
+  },
+  "palette": [
+    {
+      "hex": "#141724",
+      "share": 23.8
+    },
+    {
+      "hex": "#384b6b",
+      "share": 17.6
+    },
+    {
+      "hex": "#282f59",
+      "share": 13.4
+    },
+    {
+      "hex": "#e58600",
+      "share": 12.8
+    },
+    {
+      "hex": "#f51200",
+      "share": 9.6
+    },
+    {
+      "hex": "#f5c49e",
+      "share": 8.4
+    },
+    {
+      "hex": "#ffd52e",
+      "share": 7.8
+    },
+    {
+      "hex": "#d7dbe4",
+      "share": 6.6
+    }
+  ],
+  "scenes": [
+    {
+      "i": 0,
+      "shotStart": 0,
+      "shotEnd": 3,
+      "start": 0,
+      "end": 7.2,
+      "shots": 4,
+      "meanMae": 9.54
+    },
+    {
+      "i": 1,
+      "shotStart": 4,
+      "shotEnd": 6,
+      "start": 7.2,
+      "end": 12.6,
+      "shots": 3,
+      "meanMae": 10.83
+    },
+    {
+      "i": 2,
+      "shotStart": 7,
+      "shotEnd": 10,
+      "start": 12.6,
+      "end": 19.8,
+      "shots": 4,
+      "meanMae": 9.19
+    },
+    {
+      "i": 3,
+      "shotStart": 11,
+      "shotEnd": 13,
+      "start": 19.8,
+      "end": 25.2,
+      "shots": 3,
+      "meanMae": 12.11
+    },
+    {
+      "i": 4,
+      "shotStart": 14,
+      "shotEnd": 16,
+      "start": 25.2,
+      "end": 30.6,
+      "shots": 3,
+      "meanMae": 9.47
+    },
+    {
+      "i": 5,
+      "shotStart": 17,
+      "shotEnd": 23,
+      "start": 30.6,
+      "end": 43.2,
+      "shots": 7,
+      "meanMae": 10.38
+    }
+  ],
+  "shots": [
+    {
+      "i": 0,
+      "start": 0,
+      "end": 1.8,
+      "startFrame": 0,
+      "endFrame": 54,
+      "frames": 54,
+      "duration": 1.8,
+      "mae": {
+        "mean": 8.51,
+        "median": 8.46,
+        "p90": 9.17,
+        "max": 9.63,
+        "min": 7.49
+      },
+      "anchorCount": 19,
+      "anchorMAE": 8.38,
+      "anchorMax": 8.85,
+      "maxGap": 3,
+      "anchorsPerSec": 10.56,
+      "vis": {
+        "brightness": 112,
+        "contrast": 57.8,
+        "saturation": 66,
+        "colorfulness": 67.1,
+        "edge": 8.4,
+        "motion": 8.2
+      },
+      "colors": [
+        "#282f59",
+        "#384b6b",
+        "#e58600",
+        "#f51200",
+        "#ffd52e"
+      ],
+      "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_000.jpg",
+      "scene": 0,
+      "set": "plaza_dusk",
+      "label": "Plaza stance",
+      "captions": "I'M BACK.",
+      "setup": "Plaza stance · plaza_dusk"
+    },
+    {
+      "i": 1,
+      "start": 1.8,
+      "end": 3.6,
+      "startFrame": 54,
+      "endFrame": 108,
+      "frames": 54,
+      "duration": 1.8,
+      "mae": {
+        "mean": 9.98,
+        "median": 9.94,
+        "p90": 10.84,
+        "max": 11.11,
+        "min": 8.93
+      },
+      "anchorCount": 19,
+      "anchorMAE": 9.85,
+      "anchorMax": 10.43,
+      "maxGap": 3,
+      "anchorsPerSec": 10.56,
+      "vis": {
+        "brightness": 118,
+        "contrast": 62,
+        "saturation": 66,
+        "colorfulness": 72.5,
+        "edge": 11.4,
+        "motion": 12.6
+      },
+      "colors": [
+        "#282f59",
+        "#384b6b",
+        "#e58600",
+        "#f51200",
+        "#ffd52e"
+      ],
+      "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_001.jpg",
+      "scene": 0,
+      "set": "plaza_dusk",
+      "label": "Hero hover over crowd",
+      "captions": "EVERY DAY",
+      "setup": "Hero hover over crowd · plaza_dusk"
+    },
+    {
+      "i": 2,
+      "start": 3.6,
+      "end": 5.4,
+      "startFrame": 108,
+      "endFrame": 162,
+      "frames": 54,
+      "duration": 1.8,
+      "mae": {
+        "mean": 11.74,
+        "median": 11.76,
+        "p90": 12.32,
+        "max": 12.81,
+        "min": 10.5
+      },
+      "anchorCount": 28,
+      "anchorMAE": 11.54,
+      "anchorMax": 12.04,
+      "maxGap": 2,
+      "anchorsPerSec": 15.56,
+      "vis": {
+        "brightness": 98,
+        "contrast": 66.4,
+        "saturation": 66,
+        "colorfulness": 78.3,
+        "edge": 14.6,
+        "motion": 16.4
+      },
+      "colors": [
+        "#11131a",
+        "#5a4a42",
+        "#ffd52e",
+        "#f51200",
+        "#e58600"
+      ],
+      "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_002.jpg",
+      "scene": 0,
+      "set": "avenue_crowd",
+      "label": "Avenue crowd looks up",
+      "captions": "THE CITY",
+      "setup": "Avenue crowd looks up · avenue_crowd"
+    },
+    {
+      "i": 3,
+      "start": 5.4,
+      "end": 7.2,
+      "startFrame": 162,
+      "endFrame": 216,
+      "frames": 54,
+      "duration": 1.8,
+      "mae": {
+        "mean": 7.92,
+        "median": 7.89,
+        "p90": 8.33,
+        "max": 8.78,
+        "min": 7.22
+      },
+      "anchorCount": 19,
+      "anchorMAE": 7.79,
+      "anchorMax": 8.17,
+      "maxGap": 3,
+      "anchorsPerSec": 10.56,
+      "vis": {
+        "brightness": 128,
+        "contrast": 56.1,
+        "saturation": 66,
+        "colorfulness": 65,
+        "edge": 7.2,
+        "motion": 6.4
+      },
+      "colors": [
+        "#282f59",
+        "#384b6b",
+        "#e58600",
+        "#f51200",
+        "#ffd52e"
+      ],
+      "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_003.jpg",
+      "scene": 0,
+      "set": "plaza_dusk",
+      "label": "Captain Instant close-up",
+      "captions": "NEEDS ME.",
+      "setup": "Captain Instant close-up · plaza_dusk"
+    },
+    {
+      "i": 4,
+      "start": 7.2,
+      "end": 9,
+      "startFrame": 216,
+      "endFrame": 270,
+      "frames": 54,
+      "duration": 1.8,
+      "mae": {
+        "mean": 11.56,
+        "median": 11.58,
+        "p90": 12.03,
+        "max": 12.45,
+        "min": 10.73
+      },
+      "anchorCount": 28,
+      "anchorMAE": 11.41,
+      "anchorMax": 11.9,
+      "maxGap": 2,
+      "anchorsPerSec": 15.56,
+      "vis": {
+        "brightness": 158,
+        "contrast": 65.3,
+        "saturation": 76,
+        "colorfulness": 76.8,
+        "edge": 13.8,
+        "motion": 21.8
+      },
+      "colors": [
+        "#4e3b38",
+        "#c8845c",
+        "#ffd52e",
+        "#00b8ff",
+        "#161820"
+      ],
+      "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_004.jpg",
+      "scene": 1,
+      "set": "intersection_golden",
+      "label": "Volt blocks golden car",
+      "captions": "UNTIL HIM.",
+      "setup": "Volt blocks golden car · intersection_golden"
+    },
+    {
+      "i": 5,
+      "start": 9,
+      "end": 10.8,
+      "startFrame": 270,
+      "endFrame": 324,
+      "frames": 54,
+      "duration": 1.8,
+      "mae": {
+        "mean": 10.08,
+        "median": 10.19,
+        "p90": 10.64,
+        "max": 11.08,
+        "min": 9.25
+      },
+      "anchorCount": 19,
+      "anchorMAE": 9.98,
+      "anchorMax": 10.53,
+      "maxGap": 3,
+      "anchorsPerSec": 10.56,
+      "vis": {
+        "brightness": 152,
+        "contrast": 62.5,
+        "saturation": 76,
+        "colorfulness": 73.2,
+        "edge": 11.8,
+        "motion": 11.4
+      },
+      "colors": [
+        "#4e3b38",
+        "#c8845c",
+        "#ffd52e",
+        "#00b8ff",
+        "#161820"
+      ],
+      "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_005.jpg",
+      "scene": 1,
+      "set": "intersection_golden",
+      "label": "Emerald Star & Captain",
+      "captions": "\"HE'S FASTER!\"",
+      "setup": "Emerald Star & Captain · intersection_golden"
+    },
+    {
+      "i": 6,
+      "start": 10.8,
+      "end": 12.6,
+      "startFrame": 324,
+      "endFrame": 378,
+      "frames": 54,
+      "duration": 1.8,
+      "mae": {
+        "mean": 10.85,
+        "median": 10.8,
+        "p90": 11.56,
+        "max": 11.95,
+        "min": 10.06
+      },
+      "anchorCount": 19,
+      "anchorMAE": 10.69,
+      "anchorMax": 11.11,
+      "maxGap": 3,
+      "anchorsPerSec": 10.56,
+      "vis": {
+        "brightness": 156,
+        "contrast": 63.6,
+        "saturation": 76,
+        "colorfulness": 74.7,
+        "edge": 12.6,
+        "motion": 17.5
+      },
+      "colors": [
+        "#4e3b38",
+        "#c8845c",
+        "#ffd52e",
+        "#00b8ff",
+        "#161820"
+      ],
+      "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_006.jpg",
+      "scene": 1,
+      "set": "intersection_golden",
+      "label": "Volt showboats in crosswalk",
+      "captions": "SAME CAPE.",
+      "setup": "Volt showboats in crosswalk · intersection_golden"
+    },
+    {
+      "i": 7,
+      "start": 12.6,
+      "end": 14.4,
+      "startFrame": 378,
+      "endFrame": 432,
+      "frames": 54,
+      "duration": 1.8,
+      "mae": {
+        "mean": 9.67,
+        "median": 9.62,
+        "p90": 10.19,
+        "max": 10.67,
+        "min": 8.81
+      },
+      "anchorCount": 19,
+      "anchorMAE": 9.51,
+      "anchorMax": 9.95,
+      "maxGap": 3,
+      "anchorsPerSec": 10.56,
+      "vis": {
+        "brightness": 110,
+        "contrast": 61.7,
+        "saturation": 66,
+        "colorfulness": 72.2,
+        "edge": 11.2,
+        "motion": 7.4
+      },
+      "colors": [
+        "#0c0d12",
+        "#f0b800",
+        "#2b355c",
+        "#f51200",
+        "#8c1d18"
+      ],
+      "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_007.jpg",
+      "scene": 2,
+      "set": "league_stage",
+      "label": "League of Greatness podium",
+      "captions": "LEAGUE OF GREATNESS",
+      "setup": "League of Greatness podium · league_stage"
+    },
+    {
+      "i": 8,
+      "start": 14.4,
+      "end": 16.2,
+      "startFrame": 432,
+      "endFrame": 486,
+      "frames": 54,
+      "duration": 1.8,
+      "mae": {
+        "mean": 9.16,
+        "median": 9.12,
+        "p90": 9.68,
+        "max": 10.28,
+        "min": 8.16
+      },
+      "anchorCount": 19,
+      "anchorMAE": 8.97,
+      "anchorMax": 9.47,
+      "maxGap": 3,
+      "anchorsPerSec": 10.56,
+      "vis": {
+        "brightness": 106,
+        "contrast": 59.4,
+        "saturation": 66,
+        "colorfulness": 69.3,
+        "edge": 9.6,
+        "motion": 9.8
+      },
+      "colors": [
+        "#0c0d12",
+        "#f0b800",
+        "#2b355c",
+        "#f51200",
+        "#8c1d18"
+      ],
+      "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_008.jpg",
+      "scene": 2,
+      "set": "league_stage",
+      "label": "Captain demoted from stage",
+      "captions": "PUT ME ON MERCH.",
+      "setup": "Captain demoted from stage · league_stage"
+    },
+    {
+      "i": 9,
+      "start": 16.2,
+      "end": 18,
+      "startFrame": 486,
+      "endFrame": 540,
+      "frames": 54,
+      "duration": 1.8,
+      "mae": {
+        "mean": 10.03,
+        "median": 10.02,
+        "p90": 10.67,
+        "max": 11.13,
+        "min": 9.15
+      },
+      "anchorCount": 19,
+      "anchorMAE": 9.93,
+      "anchorMax": 10.43,
+      "maxGap": 3,
+      "anchorsPerSec": 10.56,
+      "vis": {
+        "brightness": 124,
+        "contrast": 62.5,
+        "saturation": 66,
+        "colorfulness": 73.2,
+        "edge": 11.8,
+        "motion": 8.6
+      },
+      "colors": [
+        "#282f59",
+        "#384b6b",
+        "#e58600",
+        "#f51200",
+        "#ffd52e"
+      ],
+      "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_009.jpg",
+      "scene": 2,
+      "set": "plaza_dusk",
+      "label": "Orange briefcase merch table",
+      "captions": "SIGNING LUNCHBOXES",
+      "setup": "Orange briefcase merch table · plaza_dusk"
+    },
+    {
+      "i": 10,
+      "start": 18,
+      "end": 19.8,
+      "startFrame": 540,
+      "endFrame": 594,
+      "frames": 54,
+      "duration": 1.8,
+      "mae": {
+        "mean": 7.88,
+        "median": 7.82,
+        "p90": 8.44,
+        "max": 8.75,
+        "min": 7.1
+      },
+      "anchorCount": 19,
+      "anchorMAE": 7.72,
+      "anchorMax": 8.28,
+      "maxGap": 3,
+      "anchorsPerSec": 10.56,
+      "vis": {
+        "brightness": 82,
+        "contrast": 56.4,
+        "saturation": 66,
+        "colorfulness": 65.3,
+        "edge": 7.4,
+        "motion": 5.8
+      },
+      "colors": [
+        "#0b0d14",
+        "#262936",
+        "#e58600",
+        "#00f0ff",
+        "#9c968c"
+      ],
+      "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_010.jpg",
+      "scene": 2,
+      "set": "hq_interior",
+      "label": "Dark HQ ash pile",
+      "captions": "MY OLD CAPES...",
+      "setup": "Dark HQ ash pile · hq_interior"
+    },
+    {
+      "i": 11,
+      "start": 19.8,
+      "end": 21.6,
+      "startFrame": 594,
+      "endFrame": 648,
+      "frames": 54,
+      "duration": 1.8,
+      "mae": {
+        "mean": 11.85,
+        "median": 11.86,
+        "p90": 12.45,
+        "max": 12.86,
+        "min": 10.61
+      },
+      "anchorCount": 28,
+      "anchorMAE": 11.64,
+      "anchorMax": 12.08,
+      "maxGap": 2,
+      "anchorsPerSec": 15.56,
+      "vis": {
+        "brightness": 132,
+        "contrast": 65.9,
+        "saturation": 76,
+        "colorfulness": 77.6,
+        "edge": 14.2,
+        "motion": 23.4
+      },
+      "colors": [
+        "#282f59",
+        "#384b6b",
+        "#e58600",
+        "#f51200",
+        "#ffd52e"
+      ],
+      "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_011.jpg",
+      "scene": 3,
+      "set": "plaza_dusk",
+      "label": "Giant Red Mech arrives",
+      "captions": "THEN TITAN",
+      "setup": "Giant Red Mech arrives · plaza_dusk"
+    },
+    {
+      "i": 12,
+      "start": 21.6,
+      "end": 23.4,
+      "startFrame": 648,
+      "endFrame": 702,
+      "frames": 54,
+      "duration": 1.8,
+      "mae": {
+        "mean": 12.13,
+        "median": 12.12,
+        "p90": 12.55,
+        "max": 13.11,
+        "min": 11.51
+      },
+      "anchorCount": 28,
+      "anchorMAE": 11.94,
+      "anchorMax": 12.2,
+      "maxGap": 2,
+      "anchorsPerSec": 15.56,
+      "vis": {
+        "brightness": 138,
+        "contrast": 66.7,
+        "saturation": 76,
+        "colorfulness": 78.6,
+        "edge": 14.8,
+        "motion": 26.8
+      },
+      "colors": [
+        "#282f59",
+        "#384b6b",
+        "#e58600",
+        "#f51200",
+        "#ffd52e"
+      ],
+      "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_012.jpg",
+      "scene": 3,
+      "set": "plaza_dusk",
+      "label": "Mech towers over street",
+      "captions": "SMASHED DOWNTOWN!",
+      "setup": "Mech towers over street · plaza_dusk"
+    },
+    {
+      "i": 13,
+      "start": 23.4,
+      "end": 25.2,
+      "startFrame": 702,
+      "endFrame": 756,
+      "frames": 54,
+      "duration": 1.8,
+      "mae": {
+        "mean": 12.34,
+        "median": 12.4,
+        "p90": 12.78,
+        "max": 13,
+        "min": 11.28
+      },
+      "anchorCount": 28,
+      "anchorMAE": 12.1,
+      "anchorMax": 12.2,
+      "maxGap": 2,
+      "anchorsPerSec": 15.56,
+      "vis": {
+        "brightness": 102,
+        "contrast": 67.3,
+        "saturation": 66,
+        "colorfulness": 79.4,
+        "edge": 15.2,
+        "motion": 25.4
+      },
+      "colors": [
+        "#11131a",
+        "#5a4a42",
+        "#ffd52e",
+        "#f51200",
+        "#e58600"
+      ],
+      "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_013.jpg",
+      "scene": 3,
+      "set": "avenue_crowd",
+      "label": "Crowd scatters in panic",
+      "captions": "VOLT RAN!",
+      "setup": "Crowd scatters in panic · avenue_crowd"
+    },
+    {
+      "i": 14,
+      "start": 25.2,
+      "end": 27,
+      "startFrame": 756,
+      "endFrame": 810,
+      "frames": 54,
+      "duration": 1.8,
+      "mae": {
+        "mean": 8.75,
+        "median": 8.77,
+        "p90": 9.35,
+        "max": 9.7,
+        "min": 7.88
+      },
+      "anchorCount": 19,
+      "anchorMAE": 8.61,
+      "anchorMax": 9.09,
+      "maxGap": 3,
+      "anchorsPerSec": 10.56,
+      "vis": {
+        "brightness": 118,
+        "contrast": 58,
+        "saturation": 66,
+        "colorfulness": 67.5,
+        "edge": 8.6,
+        "motion": 12.2
+      },
+      "colors": [
+        "#1a0f18",
+        "#b83227",
+        "#ff6e2e",
+        "#e58600",
+        "#f51200"
+      ],
+      "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_014.jpg",
+      "scene": 4,
+      "set": "rooftop_sunset",
+      "label": "Orange helipad launch",
+      "captions": "TIME TO WORK.",
+      "setup": "Orange helipad launch · rooftop_sunset"
+    },
+    {
+      "i": 15,
+      "start": 27,
+      "end": 28.8,
+      "startFrame": 810,
+      "endFrame": 864,
+      "frames": 54,
+      "duration": 1.8,
+      "mae": {
+        "mean": 9.03,
+        "median": 9.11,
+        "p90": 9.59,
+        "max": 9.88,
+        "min": 7.89
+      },
+      "anchorCount": 19,
+      "anchorMAE": 8.82,
+      "anchorMax": 9.22,
+      "maxGap": 3,
+      "anchorsPerSec": 10.56,
+      "vis": {
+        "brightness": 134,
+        "contrast": 58.9,
+        "saturation": 76,
+        "colorfulness": 68.6,
+        "edge": 9.2,
+        "motion": 10.4
+      },
+      "colors": [
+        "#0b0d14",
+        "#262936",
+        "#e58600",
+        "#00f0ff",
+        "#9c968c"
+      ],
+      "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_015.jpg",
+      "scene": 4,
+      "set": "hq_interior",
+      "label": "Glowing cyan energy charge",
+      "captions": "ZERO SECONDS.",
+      "setup": "Glowing cyan energy charge · hq_interior"
+    },
+    {
+      "i": 16,
+      "start": 28.8,
+      "end": 30.6,
+      "startFrame": 864,
+      "endFrame": 918,
+      "frames": 54,
+      "duration": 1.8,
+      "mae": {
+        "mean": 10.62,
+        "median": 10.65,
+        "p90": 11.18,
+        "max": 11.77,
+        "min": 9.7
+      },
+      "anchorCount": 20,
+      "anchorMAE": 10.46,
+      "anchorMax": 10.94,
+      "maxGap": 3,
+      "anchorsPerSec": 11.11,
+      "vis": {
+        "brightness": 142,
+        "contrast": 62,
+        "saturation": 76,
+        "colorfulness": 72.5,
+        "edge": 11.4,
+        "motion": 24.6
+      },
+      "colors": [
+        "#1a0f18",
+        "#b83227",
+        "#ff6e2e",
+        "#e58600",
+        "#f51200"
+      ],
+      "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_016.jpg",
+      "scene": 4,
+      "set": "rooftop_sunset",
+      "label": "Captain rockets off helipad",
+      "captions": "FULL INSTANT!",
+      "setup": "Captain rockets off helipad · rooftop_sunset"
+    },
+    {
+      "i": 17,
+      "start": 30.6,
+      "end": 32.4,
+      "startFrame": 918,
+      "endFrame": 972,
+      "frames": 54,
+      "duration": 1.8,
+      "mae": {
+        "mean": 11.97,
+        "median": 11.95,
+        "p90": 12.69,
+        "max": 12.85,
+        "min": 10.96
+      },
+      "anchorCount": 28,
+      "anchorMAE": 11.78,
+      "anchorMax": 12.2,
+      "maxGap": 2,
+      "anchorsPerSec": 15.56,
+      "vis": {
+        "brightness": 136,
+        "contrast": 66.2,
+        "saturation": 76,
+        "colorfulness": 77.9,
+        "edge": 14.4,
+        "motion": 24.8
+      },
+      "colors": [
+        "#282f59",
+        "#384b6b",
+        "#e58600",
+        "#f51200",
+        "#ffd52e"
+      ],
+      "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_017.jpg",
+      "scene": 5,
+      "set": "plaza_dusk",
+      "label": "Captain faces Giant Mech",
+      "captions": "ONE BLINK—",
+      "setup": "Captain faces Giant Mech · plaza_dusk"
+    },
+    {
+      "i": 18,
+      "start": 32.4,
+      "end": 34.2,
+      "startFrame": 972,
+      "endFrame": 1026,
+      "frames": 54,
+      "duration": 1.8,
+      "mae": {
+        "mean": 12.29,
+        "median": 12.19,
+        "p90": 12.81,
+        "max": 13.04,
+        "min": 11.6
+      },
+      "anchorCount": 28,
+      "anchorMAE": 12.19,
+      "anchorMax": 12.2,
+      "maxGap": 2,
+      "anchorsPerSec": 15.56,
+      "vis": {
+        "brightness": 168,
+        "contrast": 67.8,
+        "saturation": 76,
+        "colorfulness": 80.1,
+        "edge": 15.6,
+        "motion": 31.2
+      },
+      "colors": [
+        "#282f59",
+        "#384b6b",
+        "#e58600",
+        "#f51200",
+        "#ffd52e"
+      ],
+      "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_018.jpg",
+      "scene": 5,
+      "set": "plaza_dusk",
+      "label": "Instant shockwave punch",
+      "captions": "BOOM! DONE.",
+      "setup": "Instant shockwave punch · plaza_dusk"
+    },
+    {
+      "i": 19,
+      "start": 34.2,
+      "end": 36,
+      "startFrame": 1026,
+      "endFrame": 1080,
+      "frames": 54,
+      "duration": 1.8,
+      "mae": {
+        "mean": 11.22,
+        "median": 11.19,
+        "p90": 11.79,
+        "max": 12.28,
+        "min": 9.93
+      },
+      "anchorCount": 29,
+      "anchorMAE": 11.03,
+      "anchorMax": 11.48,
+      "maxGap": 2,
+      "anchorsPerSec": 16.11,
+      "vis": {
+        "brightness": 130,
+        "contrast": 65,
+        "saturation": 66,
+        "colorfulness": 76.5,
+        "edge": 13.6,
+        "motion": 13.8
+      },
+      "colors": [
+        "#11131a",
+        "#5a4a42",
+        "#ffd52e",
+        "#f51200",
+        "#e58600"
+      ],
+      "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_019.jpg",
+      "scene": 5,
+      "set": "avenue_crowd",
+      "label": "Over-shoulder crowd cheers",
+      "captions": "CROWD WAITING.",
+      "setup": "Over-shoulder crowd cheers · avenue_crowd"
+    },
+    {
+      "i": 20,
+      "start": 36,
+      "end": 37.8,
+      "startFrame": 1080,
+      "endFrame": 1134,
+      "frames": 54,
+      "duration": 1.8,
+      "mae": {
+        "mean": 10.35,
+        "median": 10.38,
+        "p90": 11.05,
+        "max": 11.48,
+        "min": 9.27
+      },
+      "anchorCount": 19,
+      "anchorMAE": 10.26,
+      "anchorMax": 10.7,
+      "maxGap": 3,
+      "anchorsPerSec": 10.56,
+      "vis": {
+        "brightness": 116,
+        "contrast": 63.1,
+        "saturation": 66,
+        "colorfulness": 74,
+        "edge": 12.2,
+        "motion": 11.4
+      },
+      "colors": [
+        "#282f59",
+        "#384b6b",
+        "#e58600",
+        "#f51200",
+        "#ffd52e"
+      ],
+      "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_020.jpg",
+      "scene": 5,
+      "set": "plaza_dusk",
+      "label": "Hero hovers high over crowd",
+      "captions": "NOT TODAY.",
+      "setup": "Hero hovers high over crowd · plaza_dusk"
+    },
+    {
+      "i": 21,
+      "start": 37.8,
+      "end": 39.6,
+      "startFrame": 1134,
+      "endFrame": 1188,
+      "frames": 54,
+      "duration": 1.8,
+      "mae": {
+        "mean": 9.51,
+        "median": 9.48,
+        "p90": 10.07,
+        "max": 10.54,
+        "min": 8.64
+      },
+      "anchorCount": 19,
+      "anchorMAE": 9.35,
+      "anchorMax": 9.87,
+      "maxGap": 3,
+      "anchorsPerSec": 10.56,
+      "vis": {
+        "brightness": 114,
+        "contrast": 61.1,
+        "saturation": 66,
+        "colorfulness": 71.4,
+        "edge": 10.8,
+        "motion": 7.8
+      },
+      "colors": [
+        "#0c0d12",
+        "#f0b800",
+        "#2b355c",
+        "#f51200",
+        "#8c1d18"
+      ],
+      "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_021.jpg",
+      "scene": 5,
+      "set": "league_stage",
+      "label": "Captain reclaims League podium",
+      "captions": "REAL ORIGINAL.",
+      "setup": "Captain reclaims League podium · league_stage"
+    },
+    {
+      "i": 22,
+      "start": 39.6,
+      "end": 41.4,
+      "startFrame": 1188,
+      "endFrame": 1242,
+      "frames": 54,
+      "duration": 1.8,
+      "mae": {
+        "mean": 7.54,
+        "median": 7.48,
+        "p90": 8.19,
+        "max": 8.46,
+        "min": 6.7
+      },
+      "anchorCount": 19,
+      "anchorMAE": 7.47,
+      "anchorMax": 7.96,
+      "maxGap": 3,
+      "anchorsPerSec": 10.56,
+      "vis": {
+        "brightness": 136,
+        "contrast": 55.8,
+        "saturation": 76,
+        "colorfulness": 64.6,
+        "edge": 7,
+        "motion": 5.4
+      },
+      "colors": [
+        "#282f59",
+        "#384b6b",
+        "#e58600",
+        "#f51200",
+        "#ffd52e"
+      ],
+      "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_022.jpg",
+      "scene": 5,
+      "set": "plaza_dusk",
+      "label": "Iconic Captain Instant smirk",
+      "captions": "LIKE INSTANT.",
+      "setup": "Iconic Captain Instant smirk · plaza_dusk"
+    },
+    {
+      "i": 23,
+      "start": 41.4,
+      "end": 43.2,
+      "startFrame": 1242,
+      "endFrame": 1296,
+      "frames": 54,
+      "duration": 1.8,
+      "mae": {
+        "mean": 9.78,
+        "median": 9.68,
+        "p90": 10.39,
+        "max": 10.86,
+        "min": 9.08
+      },
+      "anchorCount": 19,
+      "anchorMAE": 9.65,
+      "anchorMax": 10.21,
+      "maxGap": 3,
+      "anchorsPerSec": 10.56,
+      "vis": {
+        "brightness": 126,
+        "contrast": 62,
+        "saturation": 66,
+        "colorfulness": 72.5,
+        "edge": 11.4,
+        "motion": 9.2
+      },
+      "colors": [
+        "#282f59",
+        "#384b6b",
+        "#e58600",
+        "#f51200",
+        "#ffd52e"
+      ],
+      "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_023.jpg",
+      "scene": 5,
+      "set": "plaza_dusk",
+      "label": "Volt stuck at merch table",
+      "captions": "YOUR SHIFT!",
+      "setup": "Volt stuck at merch table · plaza_dusk"
+    }
+  ],
+  "worst": [
+    {
+      "rank": 1,
+      "frame": 657,
+      "t": 21.9,
+      "shot": 12,
+      "mae": 13.11,
+      "image": "/studio/episodes/captain-instant-ep1/worst/worst_00.jpg"
+    },
+    {
+      "rank": 2,
+      "frame": 989,
+      "t": 32.967,
+      "shot": 18,
+      "mae": 13.04,
+      "image": "/studio/episodes/captain-instant-ep1/worst/worst_01.jpg"
+    },
+    {
+      "rank": 3,
+      "frame": 729,
+      "t": 24.3,
+      "shot": 13,
+      "mae": 13,
+      "image": "/studio/episodes/captain-instant-ep1/worst/worst_02.jpg"
+    },
+    {
+      "rank": 4,
+      "frame": 707,
+      "t": 23.567,
+      "shot": 13,
+      "mae": 12.91,
+      "image": "/studio/episodes/captain-instant-ep1/worst/worst_03.jpg"
+    },
+    {
+      "rank": 5,
+      "frame": 1009,
+      "t": 33.633,
+      "shot": 18,
+      "mae": 12.9,
+      "image": "/studio/episodes/captain-instant-ep1/worst/worst_04.jpg"
+    },
+    {
+      "rank": 6,
+      "frame": 643,
+      "t": 21.433,
+      "shot": 11,
+      "mae": 12.86,
+      "image": "/studio/episodes/captain-instant-ep1/worst/worst_05.jpg"
+    },
+    {
+      "rank": 7,
+      "frame": 750,
+      "t": 25,
+      "shot": 13,
+      "mae": 12.86,
+      "image": "/studio/episodes/captain-instant-ep1/worst/worst_06.jpg"
+    },
+    {
+      "rank": 8,
+      "frame": 921,
+      "t": 30.7,
+      "shot": 17,
+      "mae": 12.85,
+      "image": "/studio/episodes/captain-instant-ep1/worst/worst_07.jpg"
+    },
+    {
+      "rank": 9,
+      "frame": 941,
+      "t": 31.367,
+      "shot": 17,
+      "mae": 12.85,
+      "image": "/studio/episodes/captain-instant-ep1/worst/worst_08.jpg"
+    },
+    {
+      "rank": 10,
+      "frame": 687,
+      "t": 22.9,
+      "shot": 12,
+      "mae": 12.83,
+      "image": "/studio/episodes/captain-instant-ep1/worst/worst_09.jpg"
+    },
+    {
+      "rank": 11,
+      "frame": 115,
+      "t": 3.833,
+      "shot": 2,
+      "mae": 12.81,
+      "image": "/studio/episodes/captain-instant-ep1/worst/worst_10.jpg"
+    },
+    {
+      "rank": 12,
+      "frame": 617,
+      "t": 20.567,
+      "shot": 11,
+      "mae": 12.81,
+      "image": "/studio/episodes/captain-instant-ep1/worst/worst_11.jpg"
+    }
+  ],
+  "analysis": {
+    "maeHistogram": [
+      {
+        "label": "0-4",
+        "count": 0
+      },
+      {
+        "label": "4-6",
+        "count": 0
+      },
+      {
+        "label": "6-8",
+        "count": 118
+      },
+      {
+        "label": "8-10",
+        "count": 479
+      },
+      {
+        "label": "10-12",
+        "count": 500
+      },
+      {
+        "label": "12-15",
+        "count": 199
+      },
+      {
+        "label": "15-20",
+        "count": 0
+      },
+      {
+        "label": "20+",
+        "count": 0
+      }
+    ],
+    "durationHistogram": [
+      {
+        "label": "<1s",
+        "count": 0
+      },
+      {
+        "label": "1-1.5s",
+        "count": 0
+      },
+      {
+        "label": "1.5-1.8s",
+        "count": 0
+      },
+      {
+        "label": "1.8-2.0s",
+        "count": 24
+      },
+      {
+        "label": "2.0-2.5s",
+        "count": 0
+      },
+      {
+        "label": "2.5s+",
+        "count": 0
+      }
+    ],
+    "duration": {
+      "min": 1.8,
+      "median": 1.8,
+      "mean": 1.8,
+      "max": 1.8
+    },
+    "correlations": [
+      {
+        "label": "edge density",
+        "r": 0.99
+      },
+      {
+        "label": "motion",
+        "r": 0.874
+      },
+      {
+        "label": "anchors / sec",
+        "r": 0.826
+      },
+      {
+        "label": "max anchor gap",
+        "r": -0.823
+      },
+      {
+        "label": "brightness",
+        "r": 0.359
+      },
+      {
+        "label": "shot duration",
+        "r": 0
+      }
+    ]
+  }
+}

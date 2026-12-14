@@ -1,9 +1,9 @@
 /* TRACED STUDIO — engine
-   Data + synchronized video playback + precomputed diff video + plate loading
-   + inspector + export. */
+   Multi-episode registry + 1:1 Three.js 3D Captain Instant engine (Ep. 1, Ep. 2,
+   and live custom Blueprint episodes) + synchronized archive video playback
+   + live Diff x3 + vector plate JSON rendering + inspector + PNG export. */
 const Studio = (() => {
   'use strict';
-  const FPS = 30;
   const $ = id => document.getElementById(id);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const fmtTime = t => {
@@ -18,13 +18,43 @@ const Studio = (() => {
   };
 
   const state = {
+    episodes: [],
+    episodeCfg: null,
+    episodeId: 'captain-instant-ep1',
+    rawBlueprint: null,
+    compiledBlueprint: null,
+    fps: 30,
     data: null, frames: null, anchors: [], anchorsByShot: new Map(),
     cur: 0, shot: null, anchor: null, mode: 'final', playing: false, still: false,
     vector: false, ready: false, seekToken: 0, urlTimer: 0, shotRows: [],
+    missingMedia: { ref: false, final: false, diff: false },
   };
   const el = {};
   let refVid, finVid, diffVid;
+  let refCanvas, finCanvas, diffCanvas;
   let plateCanvas, plateCtx;
+  const fallbackEls = {};
+
+  function isProcedural() {
+    return Boolean(state.episodeCfg && state.episodeCfg.renderer === '3d-live' && state.compiledBlueprint && window.CIWorld3D);
+  }
+
+  function waitForWorld3D(ms) {
+    if (window.CIWorld3D) return Promise.resolve(true);
+    return new Promise(resolve => {
+      let done = false;
+      const finish = ok => {
+        if (done) return;
+        done = true;
+        clearTimeout(tim);
+        window.removeEventListener('ci-world-3d-ready', onReady);
+        resolve(ok);
+      };
+      const onReady = () => finish(true);
+      const tim = setTimeout(() => finish(Boolean(window.CIWorld3D)), ms || 8000);
+      window.addEventListener('ci-world-3d-ready', onReady, { once: true });
+    });
+  }
 
   /* ---------- data ---------- */
   async function loadJSON(url) {
@@ -60,6 +90,25 @@ const Studio = (() => {
     return best;
   }
 
+  /* ---------- 3D live stage rendering ---------- */
+  function renderProceduralFrame() {
+    if (!isProcedural()) return;
+    const f = state.cur;
+    const mode = state.mode;
+    const W3 = window.CIWorld3D;
+    const bp = state.compiledBlueprint;
+
+    if ((mode === 'ref' || mode === 'split') && refCanvas) {
+      W3.renderFrame(refCanvas, bp, f, 'ref');
+    }
+    if ((mode === 'final' || mode === 'split') && finCanvas) {
+      W3.renderFrame(finCanvas, bp, f, 'final');
+    }
+    if (mode === 'diff' && diffCanvas) {
+      W3.renderFrame(diffCanvas, bp, f, 'diff');
+    }
+  }
+
   /* ---------- video ---------- */
   function waitEvent(target, name, ms) {
     return new Promise(resolve => {
@@ -77,7 +126,7 @@ const Studio = (() => {
   }
 
   async function seekVid(v, t) {
-    if (!v || v.error) return false;
+    if (isProcedural() || !v || v.error) return false;
     if (!(await ensureMeta(v))) return false;
     if (v.error) return false;
     t = clamp(t, 0, Math.max(0, v.duration - 0.001));
@@ -100,8 +149,12 @@ const Studio = (() => {
   function needDiff() { return state.mode === 'diff'; }
 
   async function seekCurrent() {
+    if (isProcedural()) {
+      renderProceduralFrame();
+      return;
+    }
     const token = ++state.seekToken;
-    const t = state.cur / FPS;
+    const t = state.cur / state.fps;
     const jobs = [];
     if (needRef()) jobs.push(seekVid(refVid, t));
     if (needFin()) jobs.push(seekVid(finVid, t));
@@ -116,9 +169,14 @@ const Studio = (() => {
     f = clamp(Math.round(f), 0, state.data.meta.frames - 1);
     state.cur = f;
     state.shot = shotAtFrame(f);
+    state.anchor = nearestAnchor(f);
     updateUI();
     updatePlate();
-    if (opts.seek !== false) seekCurrent();
+    if (isProcedural()) {
+      renderProceduralFrame();
+    } else if (opts.seek !== false) {
+      seekCurrent();
+    }
     scheduleURL();
   }
 
@@ -157,10 +215,10 @@ const Studio = (() => {
   }
 
   function updateUI() {
-    const f = state.cur, s = state.shot;
+    const f = state.cur, s = state.shot, fps = state.fps;
     const mae = state.frames.mae[f];
-    el.timeLbl.textContent = fmtTime(f / FPS);
-    el.tlTime.textContent = fmtTime(f / FPS);
+    el.timeLbl.textContent = fmtTime(f / fps);
+    el.tlTime.textContent = fmtTime(f / fps);
     el.frameLbl.textContent = 'frame ' + f + ' / ' + (state.data.meta.frames - 1);
     el.tlFrame.textContent = 'f' + String(f).padStart(4, '0');
     el.shotLbl.textContent = 'SHOT ' + String(s.i + 1).padStart(3, '0') + ' · ' + fmtShort(s.start) + '–' + fmtShort(s.end);
@@ -171,7 +229,7 @@ const Studio = (() => {
     el.curMae.className = 'maeBig ' + cls;
     el.curTier.className = 'tier ' + cls;
     el.curTier.textContent = label;
-    el.curTime.textContent = (f / FPS).toFixed(3) + ' s';
+    el.curTime.textContent = (f / fps).toFixed(3) + ' s';
     el.diffTag.textContent = 'DIFF ×3 · MAE ' + mae.toFixed(2);
 
     el.shotMean.textContent = s.mae.mean.toFixed(2);
@@ -199,7 +257,44 @@ const Studio = (() => {
     }
 
     drawShotChart();
+    if (!isProcedural()) updateMediaFallbacks();
     if (window.Timeline && Timeline.update) Timeline.update(state);
+  }
+
+  function ensureFallbackEl(key, paneSelector, label) {
+    if (fallbackEls[key]) return fallbackEls[key];
+    const pane = document.querySelector(paneSelector);
+    if (!pane) return null;
+    const wrap = document.createElement('div');
+    wrap.className = 'paneFallback';
+    wrap.hidden = true;
+    const img = document.createElement('img');
+    img.alt = label;
+    const note = document.createElement('span');
+    note.className = 'paneFallbackNote';
+    note.textContent = label;
+    wrap.append(img, note);
+    pane.appendChild(wrap);
+    fallbackEls[key] = { wrap, img, note };
+    return fallbackEls[key];
+  }
+
+  function updateMediaFallbacks() {
+    if (!state.shot || isProcedural()) return;
+    const thumb = state.shot.thumb;
+    const defs = [
+      ['ref', '.pane-ref', 'Reference MP4 not in repo · shot thumbnail preview'],
+      ['final', '.pane-final', 'Traced MP4 not in repo · shot thumbnail preview'],
+      ['diff', '.pane-diff', 'Diff MP4 not in repo · shot thumbnail preview'],
+    ];
+    for (const [key, sel, msg] of defs) {
+      if (!state.missingMedia[key]) continue;
+      const fb = ensureFallbackEl(key, sel, msg);
+      if (fb) {
+        if (thumb && fb.img.getAttribute('src') !== thumb) fb.img.src = thumb;
+        fb.wrap.hidden = false;
+      }
+    }
   }
 
   function drawShotChart() {
@@ -263,6 +358,27 @@ const Studio = (() => {
   }
 
   /* ---------- plate ---------- */
+  let lastProcPlateKey = '';
+  function renderProceduralPlate(a) {
+    if (!isProcedural() || !plateCanvas) return;
+    if (state.vector) {
+      renderVector(a);
+      return;
+    }
+    const key = state.compiledBlueprint.id + ':' + a.frame;
+    const pw = window.CIWorld3D.RENDER_W || 540;
+    const ph = window.CIWorld3D.RENDER_H || 960;
+    if (lastProcPlateKey !== key || plateCanvas.width !== pw) {
+      plateCanvas.width = pw;
+      plateCanvas.height = ph;
+      window.CIWorld3D.renderFrame(plateCanvas, state.compiledBlueprint, a.frame, 'final');
+      lastProcPlateKey = key;
+    }
+    plateCanvas.style.display = 'block';
+    el.plateImg.style.display = 'none';
+    el.vectorBadge.hidden = true;
+  }
+
   function updatePlate() {
     const a = nearestAnchor(state.cur);
     state.anchor = a;
@@ -272,24 +388,34 @@ const Studio = (() => {
       el.anchorName.textContent = '—';
       return;
     }
-    el.plateImg.src = a.r;
-    el.plateImg.style.display = state.vector ? 'none' : 'block';
-    if (plateCanvas) plateCanvas.style.display = state.vector ? 'block' : 'none';
-    el.vectorBadge.hidden = !state.vector;
     el.plateTag.textContent = 'PLATE ' + a.id + ' · f' + a.frame + ' · Δ' + (a.frame - state.cur) + 'f';
     el.anchorName.textContent = a.id;
     el.anchorKind.textContent = (a.kind === 'frame' ? 'per-frame anchor' : 'batch ' + a.pct + '%') +
       ' · ' + fmtShort(a.t) + ' · ' + a.jsonKB + ' KB';
     el.anchorMae.textContent = a.mae == null ? 'MAE —' : 'plate MAE ' + a.mae.toFixed(2) + ' @ f' + a.frame;
-    el.anchorThumb.src = a.r;
+    el.anchorThumb.dataset.fallback = '0';
+    if (el.anchorThumb.getAttribute('src') !== a.r) el.anchorThumb.src = a.r;
     el.anchorGap.textContent = 'Δ ' + Math.abs(a.frame - state.cur) + 'f';
     el.curAnchorDelta.textContent = 'plate Δ ' + (a.frame - state.cur) + 'f';
+
+    if (isProcedural()) {
+      if (state.mode === 'plate') renderProceduralPlate(a);
+      return;
+    }
+
+    el.plateImg.dataset.fallback = '0';
+    el.plateImg.src = a.r;
+    el.plateImg.style.display = state.vector ? 'none' : 'block';
+    if (plateCanvas) plateCanvas.style.display = state.vector ? 'block' : 'none';
+    el.vectorBadge.hidden = !state.vector;
     if (state.vector && state.mode === 'plate' && state.vectorId !== a.id) renderVector(a);
   }
 
   async function renderVector(a) {
     try {
-      const d = await loadJSON(a.json);
+      const d = (isProcedural() && String(a.json || '').startsWith('procedural://'))
+        ? window.CIWorld3D.buildPlateVectorJSON(state.compiledBlueprint, a.frame)
+        : await loadJSON(a.json);
       if (state.anchor !== a || state.mode !== 'plate' || !state.vector) return;
       plateCanvas.width = d.w; plateCanvas.height = d.h;
       plateCtx.setTransform(1, 0, 0, 1, 0, 0);
@@ -298,7 +424,9 @@ const Studio = (() => {
       let polys = 0;
       for (const layer of d.layers) {
         if (!layer.p || !layer.p.length) continue;
-        plateCtx.fillStyle = layer.c;
+        plateCtx.fillStyle = Array.isArray(layer.c)
+          ? ('rgb(' + layer.c[0] + ',' + layer.c[1] + ',' + layer.c[2] + ')')
+          : layer.c;
         plateCtx.beginPath();
         for (const poly of layer.p) {
           if (!poly.length) continue;
@@ -310,6 +438,7 @@ const Studio = (() => {
         plateCtx.fill();
       }
       state.vectorId = a.id;
+      lastProcPlateKey = '';
       plateCanvas.style.display = 'block';
       el.plateImg.style.display = 'none';
       el.vectorBadge.hidden = false;
@@ -329,6 +458,8 @@ const Studio = (() => {
       renderVector(state.anchor);
       showToast('Rendering traced plate from vector JSON');
     } else {
+      state.vectorId = null;
+      lastProcPlateKey = '';
       updatePlate();
     }
   }
@@ -340,13 +471,14 @@ const Studio = (() => {
   async function play() {
     if (state.playing || state._playStarting) return;
     if (state.cur >= state.data.meta.frames - 1) state.cur = 0;
-    if (state.mode === 'plate') {
+    if (isProcedural() || state.mode === 'plate') {
       state.playing = true;
       updatePlayIcon();
       plateBase = state.cur; plateStart = performance.now();
+      const fps = state.fps;
       const tick = now => {
         if (!state.playing) return;
-        const f = Math.round(plateBase + (now - plateStart) / 1000 * FPS);
+        const f = Math.round(plateBase + (now - plateStart) / 1000 * fps);
         if (f >= state.data.meta.frames - 1) {
           setFrame(state.data.meta.frames - 1, { seek: true }); pause(); return;
         }
@@ -366,7 +498,7 @@ const Studio = (() => {
     const mode0 = state.mode;
     state._playStarting = true;
     try {
-      await Promise.all(vids.map(v => seekVid(v, state.cur / FPS)));
+      await Promise.all(vids.map(v => seekVid(v, state.cur / state.fps)));
     } finally {
       state._playStarting = false;
     }
@@ -379,7 +511,7 @@ const Studio = (() => {
     const tick = () => {
       if (!state.playing) return;
       const v = driver;
-      let f = Math.round(v.currentTime * FPS);
+      let f = Math.round(v.currentTime * state.fps);
       if (f >= state.data.meta.frames - 1 || v.ended) {
         setFrame(state.data.meta.frames - 1, { seek: true });
         pause(); return;
@@ -387,6 +519,7 @@ const Studio = (() => {
       if (f !== state.cur) {
         state.cur = f;
         state.shot = shotAtFrame(f);
+        state.anchor = nearestAnchor(f);
         updateUI();
         updatePlate();
         scheduleURL();
@@ -411,9 +544,9 @@ const Studio = (() => {
     state.playing = false;
     updatePlayIcon();
     cancelAnimationFrame(raf);
-    if (state.mode === 'plate') { setFrame(state.cur, { seek: false }); return; }
+    if (isProcedural() || state.mode === 'plate') { setFrame(state.cur, { seek: false }); return; }
     const driver = state.mode === 'ref' ? refVid : state.mode === 'diff' ? diffVid : finVid;
-    const f = clamp(Math.round(driver.currentTime * FPS), 0, state.data.meta.frames - 1);
+    const f = clamp(Math.round(driver.currentTime * state.fps), 0, state.data.meta.frames - 1);
     refVid.pause(); finVid.pause(); diffVid.pause();
     try { refVid.playbackRate = 1; } catch (e) {}
     setFrame(f, { seek: true });
@@ -441,10 +574,21 @@ const Studio = (() => {
     document.querySelectorAll('#modeSeg button').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
     el.modeLbl.textContent = MODE_LABEL[m];
     if (m === 'plate') updatePlate();
-    if (m === 'diff') seekVid(diffVid, state.cur / FPS);
-    if (m === 'ref' || m === 'split') seekVid(refVid, state.cur / FPS);
-    if (m === 'final' || m === 'split') seekVid(finVid, state.cur / FPS);
+    if (isProcedural()) {
+      renderProceduralFrame();
+    } else {
+      if (m === 'diff') seekVid(diffVid, state.cur / state.fps);
+      if (m === 'ref' || m === 'split') seekVid(refVid, state.cur / state.fps);
+      if (m === 'final' || m === 'split') seekVid(finVid, state.cur / state.fps);
+    }
     scheduleURL();
+  }
+
+  function switchEpisode(epId) {
+    const p = new URLSearchParams();
+    p.set('ep', epId);
+    if (state.mode && state.mode !== 'final') p.set('mode', state.mode);
+    location.href = location.pathname + '?' + p.toString();
   }
 
   /* ---------- URL / still / export ---------- */
@@ -453,7 +597,8 @@ const Studio = (() => {
     clearTimeout(state.urlTimer);
     state.urlTimer = setTimeout(() => {
       const p = new URLSearchParams(location.search);
-      p.set('t', (state.cur / FPS).toFixed(3));
+      p.set('ep', state.episodeId);
+      p.set('t', (state.cur / state.fps).toFixed(3));
       p.set('mode', state.mode);
       if (p.has('still')) p.delete('still');
       history.replaceState(null, '', location.pathname + '?' + p.toString());
@@ -462,7 +607,8 @@ const Studio = (() => {
 
   function stillURL() {
     const p = new URLSearchParams();
-    p.set('t', (state.cur / FPS).toFixed(3));
+    p.set('ep', state.episodeId);
+    p.set('t', (state.cur / state.fps).toFixed(3));
     p.set('mode', state.mode);
     p.set('still', '1');
     p.set('nosub', '1');
@@ -475,7 +621,7 @@ const Studio = (() => {
       await navigator.clipboard.writeText(url);
       showToast('Still URL copied');
     } catch (e) {
-      window.prompt('Still URL', url);
+      showToast('URL: ' + url);
     }
   }
 
@@ -491,7 +637,8 @@ const Studio = (() => {
   async function exportPNG() {
     if (state.playing) pause();
     const mode = state.mode;
-    const W = 1080, H = 1920;
+    const W = state.data.meta.width || 1080;
+    const H = state.data.meta.height || 1920;
     let cw = W, ch = H;
     if (mode === 'split') cw = W * 2;
     const out = document.createElement('canvas');
@@ -505,39 +652,75 @@ const Studio = (() => {
       ctx.drawImage(src, x + (w - dw) / 2, (h - dh) / 2, dw, dh);
     };
     try {
-      if (mode === 'ref') {
-        await seekVid(refVid, state.cur / FPS);
-        drawCover(refVid, 0, W, H);
-      } else if (mode === 'final') {
-        await seekVid(finVid, state.cur / FPS);
-        drawCover(finVid, 0, W, H);
-      } else if (mode === 'split') {
-        await Promise.all([seekVid(refVid, state.cur / FPS), seekVid(finVid, state.cur / FPS)]);
-        drawCover(refVid, 0, W, H);
-        drawCover(finVid, W, W, H);
-        ctx.fillStyle = 'rgba(255,255,255,.18)';
-        ctx.fillRect(W - 1, 0, 2, H);
-        ctx.font = '600 22px -apple-system,Segoe UI,sans-serif';
-        ctx.fillStyle = 'rgba(255,255,255,.72)';
-        ctx.fillText('REFERENCE', 20, 38);
-        ctx.fillText('TRACED FINAL', W + 20, 38);
-      } else if (mode === 'diff') {
-        await seekVid(diffVid, state.cur / FPS);
-        drawCover(diffVid, 0, W, H);
-      } else if (mode === 'plate') {
-        if (state.vector && plateCanvas) {
-          drawCover(plateCanvas, 0, W, H);
-        } else {
-          const a = nearestAnchor(state.cur);
-          if (!a) throw new Error('no plate');
-          const im = await loadImage(a.r);
-          drawCover(im, 0, W, H);
+      if (isProcedural()) {
+        const W3 = window.CIWorld3D;
+        const bp = state.compiledBlueprint;
+        const a = state.anchor || nearestAnchor(state.cur);
+        const af = a ? a.frame : state.cur;
+        const tmp = document.createElement('canvas');
+        tmp.width = W; tmp.height = H;
+        if (mode === 'ref') {
+          W3.renderFrame(out, bp, state.cur, 'ref');
+        } else if (mode === 'final') {
+          W3.renderFrame(out, bp, state.cur, 'final');
+        } else if (mode === 'split') {
+          const left = document.createElement('canvas'); left.width = W; left.height = H;
+          const right = document.createElement('canvas'); right.width = W; right.height = H;
+          W3.renderFrame(left, bp, state.cur, 'ref');
+          W3.renderFrame(right, bp, state.cur, 'final');
+          ctx.drawImage(left, 0, 0);
+          ctx.drawImage(right, W, 0);
+          ctx.fillStyle = 'rgba(255,255,255,.18)';
+          ctx.fillRect(W - 1, 0, 2, H);
+          ctx.font = '600 22px -apple-system,Segoe UI,sans-serif';
+          ctx.fillStyle = 'rgba(255,255,255,.72)';
+          ctx.fillText('REFERENCE', 20, 38);
+          ctx.fillText('TRACED FINAL', W + 20, 38);
+        } else if (mode === 'diff') {
+          W3.renderFrame(out, bp, state.cur, 'diff');
+        } else if (mode === 'plate') {
+          if (state.vector && plateCanvas) {
+            drawCover(plateCanvas, 0, W, H);
+          } else {
+            W3.renderFrame(tmp, bp, af, 'final');
+            ctx.drawImage(tmp, 0, 0);
+          }
+        }
+      } else {
+        if (mode === 'ref') {
+          await seekVid(refVid, state.cur / state.fps);
+          drawCover(refVid, 0, W, H);
+        } else if (mode === 'final') {
+          await seekVid(finVid, state.cur / state.fps);
+          drawCover(finVid, 0, W, H);
+        } else if (mode === 'split') {
+          await Promise.all([seekVid(refVid, state.cur / state.fps), seekVid(finVid, state.cur / state.fps)]);
+          drawCover(refVid, 0, W, H);
+          drawCover(finVid, W, W, H);
+          ctx.fillStyle = 'rgba(255,255,255,.18)';
+          ctx.fillRect(W - 1, 0, 2, H);
+          ctx.font = '600 22px -apple-system,Segoe UI,sans-serif';
+          ctx.fillStyle = 'rgba(255,255,255,.72)';
+          ctx.fillText('REFERENCE', 20, 38);
+          ctx.fillText('TRACED FINAL', W + 20, 38);
+        } else if (mode === 'diff') {
+          await seekVid(diffVid, state.cur / state.fps);
+          drawCover(diffVid, 0, W, H);
+        } else if (mode === 'plate') {
+          if (state.vector && plateCanvas) {
+            drawCover(plateCanvas, 0, W, H);
+          } else {
+            const a = nearestAnchor(state.cur);
+            if (!a) throw new Error('no plate');
+            const im = await loadImage(a.r);
+            drawCover(im, 0, W, H);
+          }
         }
       }
       out.toBlob(blob => {
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = 'captain_' + mode + '_f' + String(state.cur).padStart(5, '0') + '.png';
+        a.download = state.episodeId.replace(/-/g, '_') + '_' + mode + '_f' + String(state.cur).padStart(5, '0') + '.png';
         document.body.appendChild(a);
         a.click();
         setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800);
@@ -562,6 +745,125 @@ const Studio = (() => {
     $('helpOverlay').hidden = !open;
   }
 
+  function openBlueprintModal(open) {
+    const ov = $('blueprintOverlay');
+    if (!ov) return;
+    ov.hidden = !open;
+    if (open) {
+      const err = $('bpError');
+      if (err) err.hidden = true;
+      const editor = $('bpEditor');
+      if (editor && window.CIEpisodes) {
+        const src = state.rawBlueprint || window.CIEpisodes.getBlueprint(state.episodeId) || window.CIEpisodes.EPISODE_3_TEMPLATE;
+        editor.value = JSON.stringify(src, null, 2);
+      }
+    }
+  }
+
+  function refreshEpisodeChrome() {
+    const meta = state.data.meta;
+    if (el.brandSub) el.brandSub.textContent = (state.episodeCfg && state.episodeCfg.subtitle) || meta.subtitle || meta.title;
+    if (el.analysisLink) el.analysisLink.href = 'analysis.html?ep=' + encodeURIComponent(state.episodeId);
+    el.specChip.textContent = '9:16 · ' + Math.round(state.fps) + ' fps · no audio';
+    const finTag = document.querySelector('.pane-final .paneTag');
+    if (finTag) finTag.textContent = 'TRACED FINAL · ' + meta.gate.version;
+    document.getElementById('shotCount').textContent = state.data.shots.length;
+    $('gateVer').textContent = meta.gate.version;
+    $('gateStats').textContent = meta.gate.mean.toFixed(2) + ' / ' + meta.gate.max.toFixed(2);
+    $('gateOver').textContent = meta.gate.over15 + ' / ' + meta.frames;
+    document.getElementById('scrub').max = String(meta.frames - 1);
+    if (el.helpNote) {
+      el.helpNote.textContent = 'Every MAE in this studio is the official exhaustive gate against the 720×1280 master, measured at half-res (360×640) on all ' + meta.frames.toLocaleString() + ' frames.';
+    }
+    document.title = state.still
+      ? 'Still · ' + meta.title + ' · ' + (state.cur / state.fps).toFixed(2) + 's'
+      : 'TRACED STUDIO — ' + meta.title;
+  }
+
+  async function loadCustomBlueprint(rawBp) {
+    if (!window.CIEpisodes) throw new Error('Episode schema unavailable');
+    await waitForWorld3D();
+    if (!window.CIWorld3D) throw new Error('3D engine still loading');
+    if (state.playing || state._playStarting) pause();
+
+    const { compiled, episode, frames, anchors } = window.CIEpisodes.compileEpisodeDataset(rawBp, '', 'jpg');
+
+    // Generate live 3D JPEG thumbnails for each shot so shot list & inspector show real 3D frames
+    const thumbCv = document.createElement('canvas');
+    thumbCv.width = 120;
+    thumbCv.height = 214;
+    const shotThumbs = new Map();
+    for (const s of compiled.shots) {
+      const midF = Math.floor((s.f0 + s.f1) / 2);
+      window.CIWorld3D.renderFrame(thumbCv, compiled, midF, 'ref');
+      const dataUrl = thumbCv.toDataURL('image/jpeg', 0.84);
+      shotThumbs.set(s.i, dataUrl);
+      episode.shots[s.i].thumb = dataUrl;
+    }
+    for (const a of anchors) {
+      a.r = shotThumbs.get(a.shot) || '';
+    }
+
+    state.rawBlueprint = rawBp;
+    state.compiledBlueprint = compiled;
+    state.episodeId = compiled.id;
+    state.episodeCfg = {
+      id: compiled.id,
+      title: compiled.title,
+      subtitle: compiled.subtitle,
+      badge: compiled.badge || '3D LIVE',
+      renderer: '3d-live',
+      dataDir: ''
+    };
+    state.data = episode;
+    state.frames = frames;
+    state.anchors = anchors;
+    state.fps = episode.meta.fps || 30;
+    state.anchorsByShot = new Map();
+    for (const a of anchors) {
+      if (!state.anchorsByShot.has(a.shot)) state.anchorsByShot.set(a.shot, []);
+      state.anchorsByShot.get(a.shot).push(a);
+    }
+    for (const list of state.anchorsByShot.values()) list.sort((a, b) => a.frame - b.frame);
+    state.vectorId = null;
+    lastProcPlateKey = '';
+
+    // Ensure 3D canvases are active and videos/fallbacks hidden
+    refVid.hidden = true; finVid.hidden = true; diffVid.hidden = true;
+    for (const k of Object.keys(fallbackEls)) {
+      if (fallbackEls[k] && fallbackEls[k].wrap) fallbackEls[k].wrap.hidden = true;
+    }
+    if (refCanvas) refCanvas.hidden = false;
+    if (finCanvas) finCanvas.hidden = false;
+    if (diffCanvas) diffCanvas.hidden = false;
+    el.openPlate.textContent = 'Save PNG';
+
+    if (el.epSelect) {
+      let opt = Array.from(el.epSelect.options).find(o => o.value === compiled.id);
+      if (!opt) {
+        opt = document.createElement('option');
+        opt.value = compiled.id;
+        el.epSelect.appendChild(opt);
+      }
+      opt.textContent = compiled.title + ' (CUSTOM 3D)';
+      opt.selected = true;
+    }
+
+    refreshEpisodeChrome();
+    setFrame(0, { seek: true });
+    if (window.Timeline && Timeline.init) Timeline.init(Studio);
+    showToast('Loaded 3D Episode: ' + compiled.title + ' (' + compiled.shots.length + ' shots)');
+  }
+
+  function downloadBlob(blob, filename) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+  }
+
   /* ---------- init ---------- */
   function bind() {
     el.playBtn.addEventListener('click', togglePlay);
@@ -574,24 +876,100 @@ const Studio = (() => {
     el.helpBtn.addEventListener('click', () => openHelp(true));
     $('helpClose').addEventListener('click', () => openHelp(false));
     $('helpOverlay').addEventListener('click', e => { if (e.target.id === 'helpOverlay') openHelp(false); });
+
+    const newEpBtn = $('newEpBtn');
+    const bpOverlay = $('blueprintOverlay');
+    const bpEditor = $('bpEditor');
+    const bpError = $('bpError');
+    if (newEpBtn && bpOverlay) {
+      newEpBtn.addEventListener('click', () => openBlueprintModal(true));
+      $('bpClose').addEventListener('click', () => openBlueprintModal(false));
+      bpOverlay.addEventListener('click', e => { if (e.target.id === 'blueprintOverlay') openBlueprintModal(false); });
+      const loadPreset = bp => {
+        if (bpEditor) bpEditor.value = JSON.stringify(bp, null, 2);
+        if (bpError) bpError.hidden = true;
+      };
+      $('bpPresetEp1').addEventListener('click', () => loadPreset(window.CIEpisodes.EPISODE_1_BLUEPRINT));
+      $('bpPresetEp2').addEventListener('click', () => loadPreset(window.CIEpisodes.EPISODE_2_BLUEPRINT));
+      $('bpPresetEp3').addEventListener('click', () => loadPreset(window.CIEpisodes.EPISODE_3_TEMPLATE));
+      $('bpDownloadBtn').addEventListener('click', () => {
+        try {
+          const parsed = JSON.parse(bpEditor.value);
+          const blob = new Blob([JSON.stringify(parsed, null, 2)], { type: 'application/json' });
+          downloadBlob(blob, (parsed.id || 'captain-instant-episode') + '_blueprint.json');
+          showToast('Saved Episode Blueprint JSON');
+        } catch (err) {
+          if (bpError) { bpError.textContent = 'Invalid JSON: ' + err.message; bpError.hidden = false; }
+        }
+      });
+      $('bpRunBtn').addEventListener('click', async () => {
+        try {
+          if (bpError) bpError.hidden = true;
+          const parsed = JSON.parse(bpEditor.value);
+          await loadCustomBlueprint(parsed);
+          openBlueprintModal(false);
+        } catch (err) {
+          if (bpError) { bpError.textContent = 'Blueprint error: ' + err.message; bpError.hidden = false; }
+        }
+      });
+    }
+
     document.querySelectorAll('#modeSeg button').forEach(b => {
       b.addEventListener('click', () => setMode(b.dataset.mode));
     });
-    el.openPlate.addEventListener('click', () => { if (state.anchor) window.open(state.anchor.r, '_blank'); });
-    el.openJson.addEventListener('click', () => { if (state.anchor) window.open(state.anchor.json, '_blank'); });
+    if (el.epSelect) {
+      el.epSelect.addEventListener('change', e => {
+        if (state.episodes.some(ep => ep.id === e.target.value)) {
+          switchEpisode(e.target.value);
+        }
+      });
+    }
+    el.openPlate.addEventListener('click', () => {
+      if (!state.anchor) return;
+      if (isProcedural()) {
+        const c = document.createElement('canvas');
+        c.width = window.CIWorld3D.RENDER_W || 540;
+        c.height = window.CIWorld3D.RENDER_H || 960;
+        window.CIWorld3D.renderFrame(c, state.compiledBlueprint, state.anchor.frame, 'final');
+        c.toBlob(b => {
+          downloadBlob(b, state.anchor.id + '.png');
+          showToast('Saved traced plate ' + state.anchor.id + '.png');
+        }, 'image/png');
+        return;
+      }
+      const link = document.createElement('a');
+      link.href = state.anchor.r; link.download = state.anchor.id + '.jpg';
+      link.click();
+    });
+    el.openJson.addEventListener('click', () => {
+      if (!state.anchor) return;
+      if (isProcedural()) {
+        const json = window.CIWorld3D.buildPlateVectorJSON(state.compiledBlueprint, state.anchor.frame);
+        const blob = new Blob([JSON.stringify(json, null, 2)], { type: 'application/json' });
+        downloadBlob(blob, state.anchor.id + '.json');
+        showToast('Saved vector plate ' + state.anchor.id + '.json');
+        return;
+      }
+      const link = document.createElement('a');
+      link.href = state.anchor.json; link.download = state.anchor.id + '.json';
+      link.click();
+    });
     el.vectorBtn.addEventListener('click', toggleVector);
 
     window.addEventListener('keydown', e => {
       const tag = (e.target.tagName || '').toLowerCase();
-      if (tag === 'input' || tag === 'textarea' || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.metaKey || e.ctrlKey || e.altKey) {
+        if (e.key === 'Escape') { openHelp(false); openBlueprintModal(false); }
+        return;
+      }
       if (e.key === ' ') { e.preventDefault(); togglePlay(); return; }
       if (e.key === 'ArrowLeft') { e.preventDefault(); if (e.shiftKey) prevShot(); else stepFrame(-1); return; }
       if (e.key === 'ArrowRight') { e.preventDefault(); if (e.shiftKey) nextShot(); else stepFrame(1); return; }
-      if (e.key === 'Escape') { openHelp(false); return; }
+      if (e.key === 'Escape') { openHelp(false); openBlueprintModal(false); return; }
       if (e.key.toLowerCase() === 'e') { e.preventDefault(); exportPNG(); return; }
       if (e.key.toLowerCase() === 'h' || e.key === '?') { e.preventDefault(); openHelp(true); return; }
-      if (e.key.toLowerCase() === 'j') { e.preventDefault(); seekTo(state.cur - 30); return; }
-      if (e.key.toLowerCase() === 'l') { e.preventDefault(); seekTo(state.cur + 30); return; }
+      if (e.key.toLowerCase() === 'j') { e.preventDefault(); seekTo(state.cur - state.fps); return; }
+      if (e.key.toLowerCase() === 'l') { e.preventDefault(); seekTo(state.cur + state.fps); return; }
       const map = { '1': 'ref', '2': 'final', '3': 'plate', '4': 'split', '5': 'diff' };
       if (map[e.key]) { e.preventDefault(); setMode(map[e.key]); }
     });
@@ -614,9 +992,13 @@ const Studio = (() => {
       exportBtn: $('exportBtn'), copyStill: $('copyStill'), helpBtn: $('helpBtn'),
       openPlate: $('openPlate'), openJson: $('openJson'), vectorBtn: $('vectorBtn'),
       toast: $('toast'), platePane: document.querySelector('.pane-plate'), specChip: $('specChip'),
+      epSelect: $('epSelect'), brandSub: $('brandSub'), analysisLink: $('analysisLink'), helpNote: $('helpNote'),
     });
     diffVid = $('diffVid');
     diffVid.muted = true;
+    refCanvas = $('refCanvas');
+    finCanvas = $('finCanvas');
+    diffCanvas = $('diffCanvas');
     plateCanvas = document.createElement('canvas');
     plateCanvas.className = 'plateVector';
     plateCanvas.style.display = 'none';
@@ -628,12 +1010,44 @@ const Studio = (() => {
     if (state.still) document.body.classList.add('still');
 
     try {
-      const [data, frames, anchors] = await Promise.all([
-        loadJSON('/studio/data/episode.json'),
-        loadJSON('/studio/data/frames.json'),
-        loadJSON('/studio/data/anchors.json'),
-      ]);
+      const registry = await loadJSON('/studio/episodes.json').catch(() => ({
+        default: 'captain-instant',
+        episodes: [{ id: 'captain-instant', title: 'Captain Instant', subtitle: 'Captain Instant · Roblox Shorts', renderer: 'video', dataDir: '/studio/data' }],
+      }));
+      state.episodes = registry.episodes || [];
+      const requested = params.get('ep') || registry.default || 'captain-instant-ep1';
+      state.episodeCfg = state.episodes.find(e => e.id === requested) || state.episodes[0];
+      state.episodeId = state.episodeCfg.id;
+
+      if (el.epSelect) {
+        el.epSelect.innerHTML = '';
+        for (const ep of state.episodes) {
+          const opt = document.createElement('option');
+          opt.value = ep.id;
+          opt.textContent = ep.badge ? ep.title + ' (' + ep.badge + ')' : ep.title;
+          if (ep.id === state.episodeId) opt.selected = true;
+          el.epSelect.appendChild(opt);
+        }
+      }
+
+      const dir = state.episodeCfg.dataDir;
+      const jobs = [
+        loadJSON(dir + '/episode.json'),
+        loadJSON(dir + '/frames.json'),
+        loadJSON(dir + '/anchors.json'),
+      ];
+      if (state.episodeCfg.renderer === '3d-live') {
+        jobs.push(loadJSON(dir + '/blueprint.json').catch(() => null));
+        jobs.push(waitForWorld3D());
+      }
+      const [data, frames, anchors, fetchedBp] = await Promise.all(jobs);
       state.data = data; state.frames = frames; state.anchors = anchors;
+      state.fps = data.meta.fps || 30;
+      if (state.episodeCfg.renderer === '3d-live' && window.CIEpisodes) {
+        const bp = fetchedBp || window.CIEpisodes.getBlueprint(state.episodeId);
+        state.rawBlueprint = bp;
+        state.compiledBlueprint = window.CIEpisodes.normalizeBlueprint(bp);
+      }
       for (const a of anchors) {
         if (!state.anchorsByShot.has(a.shot)) state.anchorsByShot.set(a.shot, []);
         state.anchorsByShot.get(a.shot).push(a);
@@ -642,17 +1056,50 @@ const Studio = (() => {
     } catch (e) {
       document.body.insertAdjacentHTML('afterbegin',
         '<div style="position:fixed;inset:0;z-index:99;background:#111;color:#fff;padding:40px;font:14px system-ui">' +
-        '<h2>Studio data missing</h2><p>Run <code>python studio/build_data.py</code>, then reload.</p>' +
+        '<h2>Studio data missing</h2><p>Episode data could not load.</p>' +
         '<pre style="color:#f88">' + e.message + '</pre></div>');
       return;
     }
 
     refVid = $('refVid'); finVid = $('finVid');
     refVid.muted = true; finVid.muted = true;
-    // basic error reporting
-    finVid.addEventListener('error', () => showToast('Final MP4 failed to load — check studio/server.py'));
-    refVid.addEventListener('error', () => showToast('Reference MP4 failed to load'));
-    diffVid.addEventListener('error', () => showToast('Diff stream missing — run: python studio/build_diff.py'));
+
+    if (isProcedural()) {
+      refVid.hidden = true; finVid.hidden = true; diffVid.hidden = true;
+      if (refCanvas) refCanvas.hidden = false;
+      if (finCanvas) finCanvas.hidden = false;
+      if (diffCanvas) diffCanvas.hidden = false;
+      el.openPlate.textContent = 'Save PNG';
+    } else {
+      const markMissing = key => {
+        state.missingMedia[key] = true;
+        updateMediaFallbacks();
+      };
+      finVid.addEventListener('error', () => markMissing('final'));
+      refVid.addEventListener('error', () => markMissing('ref'));
+      diffVid.addEventListener('error', () => markMissing('diff'));
+      if (refVid.dataset.src) { refVid.preload = 'auto'; refVid.src = refVid.dataset.src; }
+      if (finVid.dataset.src) { finVid.preload = 'auto'; finVid.src = finVid.dataset.src; }
+      if (diffVid.dataset.src) { diffVid.preload = 'auto'; diffVid.src = diffVid.dataset.src; }
+      if (finVid.error || finVid.networkState === 3) markMissing('final');
+      if (refVid.error || refVid.networkState === 3) markMissing('ref');
+      if (diffVid.error || diffVid.networkState === 3) markMissing('diff');
+    }
+
+    const fallbackToShotThumb = (imgEl, onFallback) => {
+      imgEl.addEventListener('error', () => {
+        if (imgEl.dataset.fallback === '1' || !state.shot || !state.shot.thumb) return;
+        imgEl.dataset.fallback = '1';
+        imgEl.src = state.shot.thumb;
+        if (onFallback) onFallback();
+      });
+    };
+    fallbackToShotThumb(el.anchorThumb);
+    fallbackToShotThumb(el.plateImg, () => {
+      if (state.anchor) {
+        el.plateTag.textContent = 'PLATE ' + state.anchor.id + ' · shot preview';
+      }
+    });
 
     bind();
     const qm = params.get('mode');
@@ -661,30 +1108,24 @@ const Studio = (() => {
 
     let f = 0;
     if (params.has('frame')) f = parseInt(params.get('frame'), 10) || 0;
-    else if (params.has('t')) f = Math.round((parseFloat(params.get('t')) || 0) * FPS);
+    else if (params.has('t')) f = Math.round((parseFloat(params.get('t')) || 0) * state.fps);
     else if (params.has('shot')) f = state.data.shots[clamp((parseInt(params.get('shot'), 10) || 1) - 1, 0, state.data.shots.length - 1)].startFrame;
     f = clamp(f, 0, state.data.meta.frames - 1);
 
-    el.specChip.textContent = '9:16 · 30 fps · no audio';
-    document.getElementById('shotCount').textContent = state.data.shots.length;
-    $('gateVer').textContent = state.data.meta.gate.version;
-    $('gateStats').textContent = state.data.meta.gate.mean.toFixed(2) + ' / ' + state.data.meta.gate.max.toFixed(2);
-    $('gateOver').textContent = state.data.meta.gate.over15 + ' / ' + state.data.meta.frames;
-    document.getElementById('scrub').max = String(state.data.meta.frames - 1);
+    state.cur = f;
+    refreshEpisodeChrome();
 
     state.ready = true;
     setFrame(f, { seek: true });
 
     if (window.Timeline && Timeline.init) Timeline.init(Studio);
-    if (state.still) {
-      document.title = 'Still · Captain Instant · ' + (f / FPS).toFixed(2) + 's';
-    }
   }
 
   return {
     state, init, setFrame, seekTo, seekShot, stepFrame, prevShot, nextShot, setMode,
     togglePlay, play, pause, exportPNG, showToast, shotAtFrame, nearestAnchor,
-    fmtTime, fmtShort, updateUI, updatePlayIcon, stillURL,
+    fmtTime, fmtShort, updateUI, updatePlayIcon, stillURL, switchEpisode,
+    loadCustomBlueprint, openBlueprintModal,
   };
 })();
 window.Studio = Studio;

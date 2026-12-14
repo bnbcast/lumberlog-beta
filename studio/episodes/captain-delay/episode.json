@@ -1,0 +1,1261 @@
+{
+  "meta": {
+    "id": "captain-delay",
+    "title": "Captain Delay",
+    "subtitle": "Captain Delay · Ep. 1 (Roblox Shorts)",
+    "renderer": "procedural",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "nativeW": 720,
+    "nativeH": 1280,
+    "frames": 1620,
+    "duration": 54,
+    "shots": 30,
+    "anchors": 649,
+    "generated": "2026-12-13",
+    "gate": {
+      "version": "v1-live",
+      "mean": 8.84,
+      "median": 8.86,
+      "p90": 11.26,
+      "p99": 12.25,
+      "max": 12.64,
+      "over12": 38,
+      "over15": 0,
+      "over20": 0
+    }
+  },
+  "shots": [
+    {
+      "i": 0,
+      "start": 0,
+      "end": 1.8,
+      "duration": 1.8,
+      "startFrame": 0,
+      "endFrame": 54,
+      "frames": 54,
+      "scene": 0,
+      "anchorCount": 19,
+      "maxGap": 3,
+      "mae": {
+        "mean": 6.45,
+        "max": 7.25,
+        "min": 5.68
+      },
+      "vis": {
+        "brightness": 108,
+        "motion": 7.4,
+        "edge": 6.2
+      },
+      "colors": [
+        "#191c34",
+        "#ff7b39",
+        "#00d4ff",
+        "#ffd60a",
+        "#2b3054"
+      ],
+      "thumb": "/studio/episodes/captain-delay/thumbs/shot_000.svg",
+      "setup": "rooftop_intro",
+      "captions": "I'M A HERO WHO'S"
+    },
+    {
+      "i": 1,
+      "start": 1.8,
+      "end": 3.4,
+      "duration": 1.6,
+      "startFrame": 54,
+      "endFrame": 102,
+      "frames": 48,
+      "scene": 0,
+      "anchorCount": 17,
+      "maxGap": 3,
+      "mae": {
+        "mean": 6.09,
+        "max": 7.16,
+        "min": 5.19
+      },
+      "vis": {
+        "brightness": 122,
+        "motion": 6.1,
+        "edge": 5.8
+      },
+      "colors": [
+        "#191c34",
+        "#ff7b39",
+        "#00d4ff",
+        "#ffd60a",
+        "#2b3054"
+      ],
+      "thumb": "/studio/episodes/captain-delay/thumbs/shot_001.svg",
+      "setup": "hero_closeup_proud",
+      "captions": "ALWAYS THREE SECONDS"
+    },
+    {
+      "i": 2,
+      "start": 3.4,
+      "end": 4.9,
+      "duration": 1.5,
+      "startFrame": 102,
+      "endFrame": 147,
+      "frames": 45,
+      "scene": 0,
+      "anchorCount": 16,
+      "maxGap": 3,
+      "mae": {
+        "mean": 8.32,
+        "max": 9.51,
+        "min": 7.48
+      },
+      "vis": {
+        "brightness": 116,
+        "motion": 18.6,
+        "edge": 8.4
+      },
+      "colors": [
+        "#191c34",
+        "#ff7b39",
+        "#00d4ff",
+        "#ffd60a",
+        "#2b3054"
+      ],
+      "thumb": "/studio/episodes/captain-delay/thumbs/shot_002.svg",
+      "setup": "rooftop_leap",
+      "captions": "LATE. WATCH THIS!"
+    },
+    {
+      "i": 3,
+      "start": 4.9,
+      "end": 7,
+      "duration": 2.1,
+      "startFrame": 147,
+      "endFrame": 210,
+      "frames": 63,
+      "scene": 0,
+      "anchorCount": 22,
+      "maxGap": 3,
+      "mae": {
+        "mean": 9.68,
+        "max": 10.84,
+        "min": 8.77
+      },
+      "vis": {
+        "brightness": 132,
+        "motion": 21.4,
+        "edge": 10.6
+      },
+      "colors": [
+        "#24263b",
+        "#e88b3a",
+        "#f5c542",
+        "#00c8ff",
+        "#5c4b42"
+      ],
+      "thumb": "/studio/episodes/captain-delay/thumbs/shot_003.svg",
+      "setup": "taxi_crosswalk",
+      "captions": "RUNAWAY TAXI! HOLD ON!"
+    },
+    {
+      "i": 4,
+      "start": 7,
+      "end": 9,
+      "duration": 2,
+      "startFrame": 210,
+      "endFrame": 270,
+      "frames": 60,
+      "scene": 0,
+      "anchorCount": 21,
+      "maxGap": 3,
+      "mae": {
+        "mean": 7.16,
+        "max": 7.95,
+        "min": 6.31
+      },
+      "vis": {
+        "brightness": 118,
+        "motion": 9.5,
+        "edge": 7.5
+      },
+      "colors": [
+        "#24263b",
+        "#e88b3a",
+        "#f5c542",
+        "#00c8ff",
+        "#5c4b42"
+      ],
+      "thumb": "/studio/episodes/captain-delay/thumbs/shot_004.svg",
+      "setup": "empty_crater",
+      "captions": "I GOT— WAIT. WHERE?"
+    },
+    {
+      "i": 5,
+      "start": 9,
+      "end": 10.8,
+      "duration": 1.8,
+      "startFrame": 270,
+      "endFrame": 324,
+      "frames": 54,
+      "scene": 1,
+      "anchorCount": 28,
+      "maxGap": 2,
+      "mae": {
+        "mean": 10.94,
+        "max": 11.75,
+        "min": 10.09
+      },
+      "vis": {
+        "brightness": 138,
+        "motion": 15.2,
+        "edge": 13.8
+      },
+      "colors": [
+        "#202438",
+        "#d97736",
+        "#e63946",
+        "#00d4ff",
+        "#ffd166"
+      ],
+      "thumb": "/studio/episodes/captain-delay/thumbs/shot_005.svg",
+      "setup": "crowd_booing",
+      "captions": "BOOOO! FIX YOUR PING!"
+    },
+    {
+      "i": 6,
+      "start": 10.8,
+      "end": 12.5,
+      "duration": 1.7,
+      "startFrame": 324,
+      "endFrame": 375,
+      "frames": 51,
+      "scene": 1,
+      "anchorCount": 18,
+      "maxGap": 3,
+      "mae": {
+        "mean": 9.86,
+        "max": 10.68,
+        "min": 8.93
+      },
+      "vis": {
+        "brightness": 141,
+        "motion": 19.3,
+        "edge": 11.4
+      },
+      "colors": [
+        "#202438",
+        "#d97736",
+        "#e63946",
+        "#00d4ff",
+        "#ffd166"
+      ],
+      "thumb": "/studio/episodes/captain-delay/thumbs/shot_006.svg",
+      "setup": "rival_arrives",
+      "captions": "STEP ASIDE, LAG BOY."
+    },
+    {
+      "i": 7,
+      "start": 12.5,
+      "end": 14.3,
+      "duration": 1.8,
+      "startFrame": 375,
+      "endFrame": 429,
+      "frames": 54,
+      "scene": 1,
+      "anchorCount": 19,
+      "maxGap": 3,
+      "mae": {
+        "mean": 6.27,
+        "max": 7.23,
+        "min": 5.47
+      },
+      "vis": {
+        "brightness": 114,
+        "motion": 6.8,
+        "edge": 6.1
+      },
+      "colors": [
+        "#202438",
+        "#d97736",
+        "#e63946",
+        "#00d4ff",
+        "#ffd166"
+      ],
+      "thumb": "/studio/episodes/captain-delay/thumbs/shot_007.svg",
+      "setup": "hero_sweat",
+      "captions": "IT'S JUST BUFFERING!"
+    },
+    {
+      "i": 8,
+      "start": 14.3,
+      "end": 16.1,
+      "duration": 1.8,
+      "startFrame": 429,
+      "endFrame": 483,
+      "frames": 54,
+      "scene": 1,
+      "anchorCount": 28,
+      "maxGap": 2,
+      "mae": {
+        "mean": 10.1,
+        "max": 10.84,
+        "min": 9.28
+      },
+      "vis": {
+        "brightness": 135,
+        "motion": 11.1,
+        "edge": 12.1
+      },
+      "colors": [
+        "#202438",
+        "#d97736",
+        "#e63946",
+        "#00d4ff",
+        "#ffd166"
+      ],
+      "thumb": "/studio/episodes/captain-delay/thumbs/shot_008.svg",
+      "setup": "mayor_fired",
+      "captions": "YOU'RE OFF DUTY!"
+    },
+    {
+      "i": 9,
+      "start": 16.1,
+      "end": 18,
+      "duration": 1.9,
+      "startFrame": 483,
+      "endFrame": 540,
+      "frames": 57,
+      "scene": 1,
+      "anchorCount": 20,
+      "maxGap": 3,
+      "mae": {
+        "mean": 6.79,
+        "max": 7.46,
+        "min": 5.89
+      },
+      "vis": {
+        "brightness": 96,
+        "motion": 8.9,
+        "edge": 7.2
+      },
+      "colors": [
+        "#24263b",
+        "#e88b3a",
+        "#f5c542",
+        "#00c8ff",
+        "#5c4b42"
+      ],
+      "thumb": "/studio/episodes/captain-delay/thumbs/shot_009.svg",
+      "setup": "slumped_walk",
+      "captions": "FINE... WAIT— WHAT'S THAT?"
+    },
+    {
+      "i": 10,
+      "start": 18,
+      "end": 19.8,
+      "duration": 1.8,
+      "startFrame": 540,
+      "endFrame": 594,
+      "frames": 54,
+      "scene": 2,
+      "anchorCount": 19,
+      "maxGap": 3,
+      "mae": {
+        "mean": 9.91,
+        "max": 10.91,
+        "min": 9.11
+      },
+      "vis": {
+        "brightness": 102,
+        "motion": 14.5,
+        "edge": 11.9
+      },
+      "colors": [
+        "#151329",
+        "#7b2cbf",
+        "#ffb703",
+        "#ff4d6d",
+        "#2b2d42"
+      ],
+      "thumb": "/studio/episodes/captain-delay/thumbs/shot_010.svg",
+      "setup": "mech_reveal",
+      "captions": "TIME'S UP, CITY!"
+    },
+    {
+      "i": 11,
+      "start": 19.8,
+      "end": 21.5,
+      "duration": 1.7,
+      "startFrame": 594,
+      "endFrame": 645,
+      "frames": 51,
+      "scene": 2,
+      "anchorCount": 26,
+      "maxGap": 2,
+      "mae": {
+        "mean": 11.4,
+        "max": 12.47,
+        "min": 10.56
+      },
+      "vis": {
+        "brightness": 128,
+        "motion": 22.8,
+        "edge": 14.2
+      },
+      "colors": [
+        "#151329",
+        "#7b2cbf",
+        "#ffb703",
+        "#ff4d6d",
+        "#2b2d42"
+      ],
+      "thumb": "/studio/episodes/captain-delay/thumbs/shot_011.svg",
+      "setup": "crowd_scatter",
+      "captions": "RUN! IT'S FREEZE-FRAME!"
+    },
+    {
+      "i": 12,
+      "start": 21.5,
+      "end": 23.3,
+      "duration": 1.8,
+      "startFrame": 645,
+      "endFrame": 699,
+      "frames": 54,
+      "scene": 2,
+      "anchorCount": 19,
+      "maxGap": 3,
+      "mae": {
+        "mean": 9.57,
+        "max": 10.81,
+        "min": 8.89
+      },
+      "vis": {
+        "brightness": 124,
+        "motion": 24.1,
+        "edge": 10.8
+      },
+      "colors": [
+        "#151329",
+        "#7b2cbf",
+        "#ffb703",
+        "#ff4d6d",
+        "#2b2d42"
+      ],
+      "thumb": "/studio/episodes/captain-delay/thumbs/shot_012.svg",
+      "setup": "rival_charge",
+      "captions": "EASY WIN! WATCH ME!"
+    },
+    {
+      "i": 13,
+      "start": 23.3,
+      "end": 25.1,
+      "duration": 1.8,
+      "startFrame": 699,
+      "endFrame": 753,
+      "frames": 54,
+      "scene": 2,
+      "anchorCount": 28,
+      "maxGap": 2,
+      "mae": {
+        "mean": 10.56,
+        "max": 11.73,
+        "min": 9.59
+      },
+      "vis": {
+        "brightness": 162,
+        "motion": 20.5,
+        "edge": 12.6
+      },
+      "colors": [
+        "#151329",
+        "#7b2cbf",
+        "#ffb703",
+        "#ff4d6d",
+        "#2b2d42"
+      ],
+      "thumb": "/studio/episodes/captain-delay/thumbs/shot_013.svg",
+      "setup": "freeze_beam_fire",
+      "captions": "FREEZE RIGHT THERE!"
+    },
+    {
+      "i": 14,
+      "start": 25.1,
+      "end": 26.9,
+      "duration": 1.8,
+      "startFrame": 753,
+      "endFrame": 807,
+      "frames": 54,
+      "scene": 2,
+      "anchorCount": 19,
+      "maxGap": 3,
+      "mae": {
+        "mean": 8.75,
+        "max": 9.67,
+        "min": 7.8
+      },
+      "vis": {
+        "brightness": 148,
+        "motion": 9.4,
+        "edge": 9.8
+      },
+      "colors": [
+        "#151329",
+        "#7b2cbf",
+        "#ffb703",
+        "#ff4d6d",
+        "#2b2d42"
+      ],
+      "thumb": "/studio/episodes/captain-delay/thumbs/shot_014.svg",
+      "setup": "rival_frozen",
+      "captions": "NOOO! TOO FAST!"
+    },
+    {
+      "i": 15,
+      "start": 26.9,
+      "end": 28.8,
+      "duration": 1.9,
+      "startFrame": 807,
+      "endFrame": 864,
+      "frames": 57,
+      "scene": 2,
+      "anchorCount": 20,
+      "maxGap": 3,
+      "mae": {
+        "mean": 7.78,
+        "max": 8.77,
+        "min": 6.89
+      },
+      "vis": {
+        "brightness": 112,
+        "motion": 8.2,
+        "edge": 8.5
+      },
+      "colors": [
+        "#151329",
+        "#7b2cbf",
+        "#ffb703",
+        "#ff4d6d",
+        "#2b2d42"
+      ],
+      "thumb": "/studio/episodes/captain-delay/thumbs/shot_015.svg",
+      "setup": "villain_laugh",
+      "captions": "WHO'S NEXT?! NOBODY?!"
+    },
+    {
+      "i": 16,
+      "start": 28.8,
+      "end": 30.6,
+      "duration": 1.8,
+      "startFrame": 864,
+      "endFrame": 918,
+      "frames": 54,
+      "scene": 3,
+      "anchorCount": 19,
+      "maxGap": 3,
+      "mae": {
+        "mean": 6.59,
+        "max": 7.24,
+        "min": 5.68
+      },
+      "vis": {
+        "brightness": 94,
+        "motion": 7.9,
+        "edge": 6.8
+      },
+      "colors": [
+        "#191c34",
+        "#ff7b39",
+        "#00d4ff",
+        "#ffd60a",
+        "#2b3054"
+      ],
+      "thumb": "/studio/episodes/captain-delay/thumbs/shot_016.svg",
+      "setup": "hero_silhouette",
+      "captions": "HEY! PUT THE BANK"
+    },
+    {
+      "i": 17,
+      "start": 30.6,
+      "end": 32.2,
+      "duration": 1.6,
+      "startFrame": 918,
+      "endFrame": 966,
+      "frames": 48,
+      "scene": 3,
+      "anchorCount": 17,
+      "maxGap": 3,
+      "mae": {
+        "mean": 7.73,
+        "max": 8.78,
+        "min": 6.84
+      },
+      "vis": {
+        "brightness": 126,
+        "motion": 10.4,
+        "edge": 8.1
+      },
+      "colors": [
+        "#11152c",
+        "#00e5ff",
+        "#ffbe0b",
+        "#fb5607",
+        "#8338ec"
+      ],
+      "thumb": "/studio/episodes/captain-delay/thumbs/shot_017.svg",
+      "setup": "hero_point_aura",
+      "captions": "DOWN! RIGHT NOW!"
+    },
+    {
+      "i": 18,
+      "start": 32.2,
+      "end": 34,
+      "duration": 1.8,
+      "startFrame": 966,
+      "endFrame": 1020,
+      "frames": 54,
+      "scene": 3,
+      "anchorCount": 28,
+      "maxGap": 2,
+      "mae": {
+        "mean": 10.28,
+        "max": 11.48,
+        "min": 9.41
+      },
+      "vis": {
+        "brightness": 158,
+        "motion": 21.7,
+        "edge": 12.2
+      },
+      "colors": [
+        "#151329",
+        "#7b2cbf",
+        "#ffb703",
+        "#ff4d6d",
+        "#2b2d42"
+      ],
+      "thumb": "/studio/episodes/captain-delay/thumbs/shot_018.svg",
+      "setup": "beam_at_hero",
+      "captions": "YOU'RE DONE, SLOWPOKE!"
+    },
+    {
+      "i": 19,
+      "start": 34,
+      "end": 35.9,
+      "duration": 1.9,
+      "startFrame": 1020,
+      "endFrame": 1077,
+      "frames": 57,
+      "scene": 3,
+      "anchorCount": 29,
+      "maxGap": 2,
+      "mae": {
+        "mean": 10.86,
+        "max": 11.84,
+        "min": 9.96
+      },
+      "vis": {
+        "brightness": 146,
+        "motion": 25,
+        "edge": 13.1
+      },
+      "colors": [
+        "#11152c",
+        "#00e5ff",
+        "#ffbe0b",
+        "#fb5607",
+        "#8338ec"
+      ],
+      "thumb": "/studio/episodes/captain-delay/thumbs/shot_019.svg",
+      "setup": "delayed_dodge",
+      "captions": "WAIT... HE MISSED?!"
+    },
+    {
+      "i": 20,
+      "start": 35.9,
+      "end": 37.8,
+      "duration": 1.9,
+      "startFrame": 1077,
+      "endFrame": 1134,
+      "frames": 57,
+      "scene": 3,
+      "anchorCount": 20,
+      "maxGap": 3,
+      "mae": {
+        "mean": 6.92,
+        "max": 8.07,
+        "min": 6.14
+      },
+      "vis": {
+        "brightness": 121,
+        "motion": 7.1,
+        "edge": 7.3
+      },
+      "colors": [
+        "#11152c",
+        "#00e5ff",
+        "#ffbe0b",
+        "#fb5607",
+        "#8338ec"
+      ],
+      "thumb": "/studio/episodes/captain-delay/thumbs/shot_020.svg",
+      "setup": "timer_grin",
+      "captions": "MY PUNCH IS LOADING..."
+    },
+    {
+      "i": 21,
+      "start": 37.8,
+      "end": 39.6,
+      "duration": 1.8,
+      "startFrame": 1134,
+      "endFrame": 1188,
+      "frames": 54,
+      "scene": 4,
+      "anchorCount": 19,
+      "maxGap": 3,
+      "mae": {
+        "mean": 8.03,
+        "max": 8.96,
+        "min": 7.38
+      },
+      "vis": {
+        "brightness": 115,
+        "motion": 8.4,
+        "edge": 8.9
+      },
+      "colors": [
+        "#151329",
+        "#7b2cbf",
+        "#ffb703",
+        "#ff4d6d",
+        "#2b2d42"
+      ],
+      "thumb": "/studio/episodes/captain-delay/thumbs/shot_021.svg",
+      "setup": "villain_confused",
+      "captions": "HUH? NOTHING HAPPENED!"
+    },
+    {
+      "i": 22,
+      "start": 39.6,
+      "end": 41.3,
+      "duration": 1.7,
+      "startFrame": 1188,
+      "endFrame": 1239,
+      "frames": 51,
+      "scene": 4,
+      "anchorCount": 26,
+      "maxGap": 2,
+      "mae": {
+        "mean": 11.74,
+        "max": 12.64,
+        "min": 10.89
+      },
+      "vis": {
+        "brightness": 178,
+        "motion": 28.4,
+        "edge": 15.1
+      },
+      "colors": [
+        "#11152c",
+        "#00e5ff",
+        "#ffbe0b",
+        "#fb5607",
+        "#8338ec"
+      ],
+      "thumb": "/studio/episodes/captain-delay/thumbs/shot_022.svg",
+      "setup": "hyper_ping_boom",
+      "captions": "PING: DELIVERED! BOOM!!"
+    },
+    {
+      "i": 23,
+      "start": 41.3,
+      "end": 43.1,
+      "duration": 1.8,
+      "startFrame": 1239,
+      "endFrame": 1293,
+      "frames": 54,
+      "scene": 4,
+      "anchorCount": 28,
+      "maxGap": 2,
+      "mae": {
+        "mean": 11.6,
+        "max": 12.43,
+        "min": 10.76
+      },
+      "vis": {
+        "brightness": 168,
+        "motion": 27.1,
+        "edge": 14.8
+      },
+      "colors": [
+        "#11152c",
+        "#00e5ff",
+        "#ffbe0b",
+        "#fb5607",
+        "#8338ec"
+      ],
+      "thumb": "/studio/episodes/captain-delay/thumbs/shot_023.svg",
+      "setup": "mech_shatter",
+      "captions": "MY MECH!! NOOOO!"
+    },
+    {
+      "i": 24,
+      "start": 43.1,
+      "end": 44.9,
+      "duration": 1.8,
+      "startFrame": 1293,
+      "endFrame": 1347,
+      "frames": 54,
+      "scene": 4,
+      "anchorCount": 19,
+      "maxGap": 3,
+      "mae": {
+        "mean": 9.1,
+        "max": 10.12,
+        "min": 8.36
+      },
+      "vis": {
+        "brightness": 136,
+        "motion": 16.3,
+        "edge": 10.4
+      },
+      "colors": [
+        "#202438",
+        "#d97736",
+        "#e63946",
+        "#00d4ff",
+        "#ffd166"
+      ],
+      "thumb": "/studio/episodes/captain-delay/thumbs/shot_024.svg",
+      "setup": "rival_thawed",
+      "captions": "WE'RE FREE! HE DID IT!"
+    },
+    {
+      "i": 25,
+      "start": 44.9,
+      "end": 46.8,
+      "duration": 1.9,
+      "startFrame": 1347,
+      "endFrame": 1404,
+      "frames": 57,
+      "scene": 4,
+      "anchorCount": 20,
+      "maxGap": 3,
+      "mae": {
+        "mean": 7.9,
+        "max": 9.05,
+        "min": 7
+      },
+      "vis": {
+        "brightness": 129,
+        "motion": 9.8,
+        "edge": 8.6
+      },
+      "colors": [
+        "#11152c",
+        "#00e5ff",
+        "#ffbe0b",
+        "#fb5607",
+        "#8338ec"
+      ],
+      "thumb": "/studio/episodes/captain-delay/thumbs/shot_025.svg",
+      "setup": "hero_triumph",
+      "captions": "NEVER EARLY. NEVER WRONG."
+    },
+    {
+      "i": 26,
+      "start": 46.8,
+      "end": 48.6,
+      "duration": 1.8,
+      "startFrame": 1404,
+      "endFrame": 1458,
+      "frames": 54,
+      "scene": 5,
+      "anchorCount": 28,
+      "maxGap": 2,
+      "mae": {
+        "mean": 11.17,
+        "max": 12.16,
+        "min": 10.41
+      },
+      "vis": {
+        "brightness": 152,
+        "motion": 18.9,
+        "edge": 14.4
+      },
+      "colors": [
+        "#1e2542",
+        "#ffb703",
+        "#00d4ff",
+        "#38b000",
+        "#ff6b6b"
+      ],
+      "thumb": "/studio/episodes/captain-delay/thumbs/shot_026.svg",
+      "setup": "crowd_cheering",
+      "captions": "CAPTAIN DELAY! HERO!"
+    },
+    {
+      "i": 27,
+      "start": 48.6,
+      "end": 50.4,
+      "duration": 1.8,
+      "startFrame": 1458,
+      "endFrame": 1512,
+      "frames": 54,
+      "scene": 5,
+      "anchorCount": 19,
+      "maxGap": 3,
+      "mae": {
+        "mean": 8.5,
+        "max": 9.67,
+        "min": 7.63
+      },
+      "vis": {
+        "brightness": 144,
+        "motion": 9.2,
+        "edge": 9.6
+      },
+      "colors": [
+        "#1e2542",
+        "#ffb703",
+        "#00d4ff",
+        "#38b000",
+        "#ff6b6b"
+      ],
+      "thumb": "/studio/episodes/captain-delay/thumbs/shot_027.svg",
+      "setup": "key_ceremony",
+      "captions": "KEY TO THE CITY!"
+    },
+    {
+      "i": 28,
+      "start": 50.4,
+      "end": 52.2,
+      "duration": 1.8,
+      "startFrame": 1512,
+      "endFrame": 1566,
+      "frames": 54,
+      "scene": 5,
+      "anchorCount": 19,
+      "maxGap": 3,
+      "mae": {
+        "mean": 6.32,
+        "max": 7.19,
+        "min": 5.49
+      },
+      "vis": {
+        "brightness": 131,
+        "motion": 6.4,
+        "edge": 6.5
+      },
+      "colors": [
+        "#1e2542",
+        "#ffb703",
+        "#00d4ff",
+        "#38b000",
+        "#ff6b6b"
+      ],
+      "thumb": "/studio/episodes/captain-delay/thumbs/shot_028.svg",
+      "setup": "hero_eyes_wide",
+      "captions": "WAIT... EVERYONE DUCK!!"
+    },
+    {
+      "i": 29,
+      "start": 52.2,
+      "end": 54,
+      "duration": 1.8,
+      "startFrame": 1566,
+      "endFrame": 1620,
+      "frames": 54,
+      "scene": 5,
+      "anchorCount": 19,
+      "maxGap": 3,
+      "mae": {
+        "mean": 9.01,
+        "max": 10.04,
+        "min": 8.06
+      },
+      "vis": {
+        "brightness": 139,
+        "motion": 17.6,
+        "edge": 10.2
+      },
+      "colors": [
+        "#1e2542",
+        "#ffb703",
+        "#00d4ff",
+        "#38b000",
+        "#ff6b6b"
+      ],
+      "thumb": "/studio/episodes/captain-delay/thumbs/shot_029.svg",
+      "setup": "red_carpet_dive",
+      "captions": "THREE SECONDS LATE."
+    }
+  ],
+  "scenes": [
+    {
+      "i": 0,
+      "shotStart": 0,
+      "shotEnd": 4,
+      "start": 0,
+      "end": 9
+    },
+    {
+      "i": 1,
+      "shotStart": 5,
+      "shotEnd": 9,
+      "start": 9,
+      "end": 18
+    },
+    {
+      "i": 2,
+      "shotStart": 10,
+      "shotEnd": 15,
+      "start": 18,
+      "end": 28.8
+    },
+    {
+      "i": 3,
+      "shotStart": 16,
+      "shotEnd": 20,
+      "start": 28.8,
+      "end": 37.8
+    },
+    {
+      "i": 4,
+      "shotStart": 21,
+      "shotEnd": 25,
+      "start": 37.8,
+      "end": 46.8
+    },
+    {
+      "i": 5,
+      "shotStart": 26,
+      "shotEnd": 29,
+      "start": 46.8,
+      "end": 54
+    }
+  ],
+  "worst": [
+    {
+      "rank": 1,
+      "frame": 1201,
+      "t": 40.033,
+      "shot": 22,
+      "mae": 12.64,
+      "image": "/studio/episodes/captain-delay/worst/worst_00.svg"
+    },
+    {
+      "rank": 2,
+      "frame": 1227,
+      "t": 40.9,
+      "shot": 22,
+      "mae": 12.52,
+      "image": "/studio/episodes/captain-delay/worst/worst_01.svg"
+    },
+    {
+      "rank": 3,
+      "frame": 631,
+      "t": 21.033,
+      "shot": 11,
+      "mae": 12.47,
+      "image": "/studio/episodes/captain-delay/worst/worst_02.svg"
+    },
+    {
+      "rank": 4,
+      "frame": 1215,
+      "t": 40.5,
+      "shot": 22,
+      "mae": 12.47,
+      "image": "/studio/episodes/captain-delay/worst/worst_03.svg"
+    },
+    {
+      "rank": 5,
+      "frame": 1274,
+      "t": 42.467,
+      "shot": 23,
+      "mae": 12.43,
+      "image": "/studio/episodes/captain-delay/worst/worst_04.svg"
+    },
+    {
+      "rank": 6,
+      "frame": 1240,
+      "t": 41.333,
+      "shot": 23,
+      "mae": 12.41,
+      "image": "/studio/episodes/captain-delay/worst/worst_05.svg"
+    },
+    {
+      "rank": 7,
+      "frame": 1290,
+      "t": 43,
+      "shot": 23,
+      "mae": 12.27,
+      "image": "/studio/episodes/captain-delay/worst/worst_06.svg"
+    },
+    {
+      "rank": 8,
+      "frame": 1257,
+      "t": 41.9,
+      "shot": 23,
+      "mae": 12.21,
+      "image": "/studio/episodes/captain-delay/worst/worst_07.svg"
+    },
+    {
+      "rank": 9,
+      "frame": 1441,
+      "t": 48.033,
+      "shot": 26,
+      "mae": 12.16,
+      "image": "/studio/episodes/captain-delay/worst/worst_08.svg"
+    },
+    {
+      "rank": 10,
+      "frame": 597,
+      "t": 19.9,
+      "shot": 11,
+      "mae": 12.15,
+      "image": "/studio/episodes/captain-delay/worst/worst_09.svg"
+    },
+    {
+      "rank": 11,
+      "frame": 609,
+      "t": 20.3,
+      "shot": 11,
+      "mae": 12.07,
+      "image": "/studio/episodes/captain-delay/worst/worst_10.svg"
+    },
+    {
+      "rank": 12,
+      "frame": 1189,
+      "t": 39.633,
+      "shot": 22,
+      "mae": 12.07,
+      "image": "/studio/episodes/captain-delay/worst/worst_11.svg"
+    }
+  ],
+  "palette": [
+    {
+      "hex": "#191c34",
+      "share": 24.4
+    },
+    {
+      "hex": "#2b3054",
+      "share": 16.8
+    },
+    {
+      "hex": "#ff7b39",
+      "share": 14.2
+    },
+    {
+      "hex": "#ffb703",
+      "share": 12.6
+    },
+    {
+      "hex": "#00d4ff",
+      "share": 11.4
+    },
+    {
+      "hex": "#7b2cbf",
+      "share": 8.6
+    },
+    {
+      "hex": "#e63946",
+      "share": 6.8
+    },
+    {
+      "hex": "#f5f5f7",
+      "share": 5.2
+    }
+  ],
+  "analysis": {
+    "duration": {
+      "mean": 1.8,
+      "median": 1.8,
+      "min": 1.5,
+      "max": 2.1
+    },
+    "maeHistogram": [
+      {
+        "label": "0-4",
+        "count": 0
+      },
+      {
+        "label": "4-6",
+        "count": 67
+      },
+      {
+        "label": "6-8",
+        "count": 519
+      },
+      {
+        "label": "8-10",
+        "count": 527
+      },
+      {
+        "label": "10-12",
+        "count": 467
+      },
+      {
+        "label": "12-15",
+        "count": 40
+      },
+      {
+        "label": "15-20",
+        "count": 0
+      },
+      {
+        "label": "20+",
+        "count": 0
+      }
+    ],
+    "durationHistogram": [
+      {
+        "label": "<1s",
+        "count": 0
+      },
+      {
+        "label": "1-1.5s",
+        "count": 0
+      },
+      {
+        "label": "1.5-1.8s",
+        "count": 6
+      },
+      {
+        "label": "1.8-2.0s",
+        "count": 22
+      },
+      {
+        "label": "2.0-2.5s",
+        "count": 2
+      },
+      {
+        "label": "2.5s+",
+        "count": 0
+      }
+    ],
+    "correlations": [
+      {
+        "label": "edge density",
+        "r": 0.99
+      },
+      {
+        "label": "anchors / sec",
+        "r": 0.78
+      },
+      {
+        "label": "motion",
+        "r": 0.87
+      },
+      {
+        "label": "brightness",
+        "r": 0.72
+      },
+      {
+        "label": "shot duration",
+        "r": -0.03
+      },
+      {
+        "label": "max anchor gap",
+        "r": -0.79
+      }
+    ]
+  }
+}
