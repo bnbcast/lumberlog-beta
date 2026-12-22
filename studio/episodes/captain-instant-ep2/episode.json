@@ -147,6 +147,7 @@
         "#9c968c"
       ],
       "thumb": "/studio/episodes/captain-instant-ep2/thumbs/shot_000.jpg",
+      "refThumb": "",
       "scene": 0,
       "set": "hq_interior",
       "label": "Mysterious ash pile in HQ",
@@ -189,6 +190,7 @@
         "#9c968c"
       ],
       "thumb": "/studio/episodes/captain-instant-ep2/thumbs/shot_001.jpg",
+      "refThumb": "",
       "scene": 0,
       "set": "hq_interior",
       "label": "Emerald Star joins investigation",
@@ -231,6 +233,7 @@
         "#9c968c"
       ],
       "thumb": "/studio/episodes/captain-instant-ep2/thumbs/shot_002.jpg",
+      "refThumb": "",
       "scene": 0,
       "set": "hq_interior",
       "label": "Energy cube clue glows",
@@ -273,6 +276,7 @@
         "#e58600"
       ],
       "thumb": "/studio/episodes/captain-instant-ep2/thumbs/shot_003.jpg",
+      "refThumb": "",
       "scene": 1,
       "set": "avenue_crowd",
       "label": "Crowd spots trail outside",
@@ -315,6 +319,7 @@
         "#161820"
       ],
       "thumb": "/studio/episodes/captain-instant-ep2/thumbs/shot_004.jpg",
+      "refThumb": "",
       "scene": 1,
       "set": "intersection_golden",
       "label": "Crosswalk sprint pursuit",
@@ -357,6 +362,7 @@
         "#161820"
       ],
       "thumb": "/studio/episodes/captain-instant-ep2/thumbs/shot_005.jpg",
+      "refThumb": "",
       "scene": 1,
       "set": "intersection_golden",
       "label": "Emerald Star blocks sidewalk",
@@ -399,6 +405,7 @@
         "#ffd52e"
       ],
       "thumb": "/studio/episodes/captain-instant-ep2/thumbs/shot_006.jpg",
+      "refThumb": "",
       "scene": 2,
       "set": "plaza_dusk",
       "label": "Captain confronts Volt",
@@ -441,6 +448,7 @@
         "#ffd52e"
       ],
       "thumb": "/studio/episodes/captain-instant-ep2/thumbs/shot_007.jpg",
+      "refThumb": "",
       "scene": 2,
       "set": "plaza_dusk",
       "label": "Giant Red Mech shadow rises",
@@ -483,6 +491,7 @@
         "#f51200"
       ],
       "thumb": "/studio/episodes/captain-instant-ep2/thumbs/shot_008.jpg",
+      "refThumb": "",
       "scene": 2,
       "set": "rooftop_sunset",
       "label": "Helipad standoff at sunset",
@@ -525,6 +534,7 @@
         "#f51200"
       ],
       "thumb": "/studio/episodes/captain-instant-ep2/thumbs/shot_009.jpg",
+      "refThumb": "",
       "scene": 3,
       "set": "rooftop_sunset",
       "label": "Zero-second rooftop shockwave",
@@ -567,6 +577,7 @@
         "#f51200"
       ],
       "thumb": "/studio/episodes/captain-instant-ep2/thumbs/shot_010.jpg",
+      "refThumb": "",
       "scene": 3,
       "set": "rooftop_sunset",
       "label": "Sunset sky victory hover",
@@ -609,6 +620,7 @@
         "#8c1d18"
       ],
       "thumb": "/studio/episodes/captain-instant-ep2/thumbs/shot_011.jpg",
+      "refThumb": "",
       "scene": 3,
       "set": "league_stage",
       "label": "League of Greatness briefing",
@@ -651,6 +663,7 @@
         "#e58600"
       ],
       "thumb": "/studio/episodes/captain-instant-ep2/thumbs/shot_012.jpg",
+      "refThumb": "",
       "scene": 4,
       "set": "avenue_crowd",
       "label": "City cheers from avenue",
@@ -693,6 +706,7 @@
         "#ffd52e"
       ],
       "thumb": "/studio/episodes/captain-instant-ep2/thumbs/shot_013.jpg",
+      "refThumb": "",
       "scene": 4,
       "set": "plaza_dusk",
       "label": "Merch table sells out",
@@ -735,6 +749,7 @@
         "#ffd52e"
       ],
       "thumb": "/studio/episodes/captain-instant-ep2/thumbs/shot_014.jpg",
+      "refThumb": "",
       "scene": 4,
       "set": "plaza_dusk",
       "label": "Emerald & Volt applaud",
@@ -777,6 +792,7 @@
         "#ffd52e"
       ],
       "thumb": "/studio/episodes/captain-instant-ep2/thumbs/shot_015.jpg",
+      "refThumb": "",
       "scene": 4,
       "set": "plaza_dusk",
       "label": "Captain Instant iconic smirk",
@@ -819,6 +835,7 @@
         "#9c968c"
       ],
       "thumb": "/studio/episodes/captain-instant-ep2/thumbs/shot_016.jpg",
+      "refThumb": "",
       "scene": 4,
       "set": "hq_interior",
       "label": "Twist: one more ash pile",
@@ -861,6 +878,7 @@
         "#ffd52e"
       ],
       "thumb": "/studio/episodes/captain-instant-ep2/thumbs/shot_017.jpg",
+      "refThumb": "",
       "scene": 4,
       "set": "plaza_dusk",
       "label": "To be continued hover",

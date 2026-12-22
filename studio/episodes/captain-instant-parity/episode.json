@@ -1,0 +1,814 @@
+{
+  "meta": {
+    "id": "captain-instant-parity",
+    "title": "Captain Instant · 1:1 Ref Compare",
+    "subtitle": "Original Ref Video vs Live 3D Engine · 12 Iconic Shots",
+    "source": "captain-instant-parity_3d_ref.live",
+    "final": "captain-instant-parity_traced_3d.live",
+    "renderer": "3d-live",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "frames": 648,
+    "duration": 21.6,
+    "shots": 12,
+    "anchors": 255,
+    "aspect": "9:16",
+    "audio": false,
+    "logline": "Side-by-side 1:1 quality benchmark pairing 12 actual frames from the original Captain Instant video directly against our reproducible 3D engine.",
+    "gate": {
+      "version": "v2-3d",
+      "mean": 9.65,
+      "median": 9.57,
+      "p90": 11.68,
+      "p99": 12.34,
+      "max": 12.7,
+      "over20": 0,
+      "over15": 0,
+      "over12": 36
+    },
+    "generated": "2026-12-16"
+  },
+  "palette": [
+    {
+      "hex": "#141724",
+      "share": 23.8
+    },
+    {
+      "hex": "#384b6b",
+      "share": 17.6
+    },
+    {
+      "hex": "#282f59",
+      "share": 13.4
+    },
+    {
+      "hex": "#e58600",
+      "share": 12.8
+    },
+    {
+      "hex": "#f51200",
+      "share": 9.6
+    },
+    {
+      "hex": "#f5c49e",
+      "share": 8.4
+    },
+    {
+      "hex": "#ffd52e",
+      "share": 7.8
+    },
+    {
+      "hex": "#d7dbe4",
+      "share": 6.6
+    }
+  ],
+  "scenes": [
+    {
+      "i": 0,
+      "shotStart": 0,
+      "shotEnd": 2,
+      "start": 0,
+      "end": 5.4,
+      "shots": 3,
+      "meanMae": 9.97
+    },
+    {
+      "i": 1,
+      "shotStart": 3,
+      "shotEnd": 5,
+      "start": 5.4,
+      "end": 10.8,
+      "shots": 3,
+      "meanMae": 10.99
+    },
+    {
+      "i": 2,
+      "shotStart": 6,
+      "shotEnd": 8,
+      "start": 10.8,
+      "end": 16.2,
+      "shots": 3,
+      "meanMae": 8.57
+    },
+    {
+      "i": 3,
+      "shotStart": 9,
+      "shotEnd": 11,
+      "start": 16.2,
+      "end": 21.6,
+      "shots": 3,
+      "meanMae": 9.07
+    }
+  ],
+  "shots": [
+    {
+      "i": 0,
+      "start": 0,
+      "end": 1.8,
+      "startFrame": 0,
+      "endFrame": 54,
+      "frames": 54,
+      "duration": 1.8,
+      "mae": {
+        "mean": 8.41,
+        "median": 8.36,
+        "p90": 9.08,
+        "max": 9.53,
+        "min": 7.4
+      },
+      "anchorCount": 19,
+      "anchorMAE": 8.29,
+      "anchorMax": 8.76,
+      "maxGap": 3,
+      "anchorsPerSec": 10.56,
+      "vis": {
+        "brightness": 112,
+        "contrast": 57.8,
+        "saturation": 66,
+        "colorfulness": 67.1,
+        "edge": 8.4,
+        "motion": 6.2
+      },
+      "colors": [
+        "#282f59",
+        "#384b6b",
+        "#e58600",
+        "#f51200",
+        "#ffd52e"
+      ],
+      "thumb": "/studio/episodes/captain-instant-parity/thumbs/shot_000.jpg",
+      "refThumb": "/studio/thumbs/shot_000.jpg",
+      "scene": 0,
+      "set": "plaza_dusk",
+      "label": "Ref #000 · Plaza power stance",
+      "captions": "I'M A",
+      "setup": "Ref #000 · Plaza power stance · plaza_dusk"
+    },
+    {
+      "i": 1,
+      "start": 1.8,
+      "end": 3.6,
+      "startFrame": 54,
+      "endFrame": 108,
+      "frames": 54,
+      "duration": 1.8,
+      "mae": {
+        "mean": 9.87,
+        "median": 9.82,
+        "p90": 10.73,
+        "max": 10.99,
+        "min": 8.83
+      },
+      "anchorCount": 19,
+      "anchorMAE": 9.75,
+      "anchorMax": 10.34,
+      "maxGap": 3,
+      "anchorsPerSec": 10.56,
+      "vis": {
+        "brightness": 118,
+        "contrast": 62,
+        "saturation": 66,
+        "colorfulness": 72.5,
+        "edge": 11.4,
+        "motion": 10.4
+      },
+      "colors": [
+        "#282f59",
+        "#384b6b",
+        "#e58600",
+        "#f51200",
+        "#ffd52e"
+      ],
+      "thumb": "/studio/episodes/captain-instant-parity/thumbs/shot_001.jpg",
+      "refThumb": "/studio/thumbs/shot_001.jpg",
+      "scene": 0,
+      "set": "plaza_dusk",
+      "label": "Ref #001 · Hover over crowd",
+      "captions": "FINALLY",
+      "setup": "Ref #001 · Hover over crowd · plaza_dusk"
+    },
+    {
+      "i": 2,
+      "start": 3.6,
+      "end": 5.4,
+      "startFrame": 108,
+      "endFrame": 162,
+      "frames": 54,
+      "duration": 1.8,
+      "mae": {
+        "mean": 11.63,
+        "median": 11.65,
+        "p90": 12.22,
+        "max": 12.7,
+        "min": 10.4
+      },
+      "anchorCount": 28,
+      "anchorMAE": 11.45,
+      "anchorMax": 11.94,
+      "maxGap": 2,
+      "anchorsPerSec": 15.56,
+      "vis": {
+        "brightness": 98,
+        "contrast": 66.4,
+        "saturation": 66,
+        "colorfulness": 78.3,
+        "edge": 14.6,
+        "motion": 14.2
+      },
+      "colors": [
+        "#11131a",
+        "#5a4a42",
+        "#ffd52e",
+        "#f51200",
+        "#e58600"
+      ],
+      "thumb": "/studio/episodes/captain-instant-parity/thumbs/shot_002.jpg",
+      "refThumb": "/studio/thumbs/shot_003.jpg",
+      "scene": 0,
+      "set": "avenue_crowd",
+      "label": "Ref #003 · High avenue crowd",
+      "captions": "GONE",
+      "setup": "Ref #003 · High avenue crowd · avenue_crowd"
+    },
+    {
+      "i": 3,
+      "start": 5.4,
+      "end": 7.2,
+      "startFrame": 162,
+      "endFrame": 216,
+      "frames": 54,
+      "duration": 1.8,
+      "mae": {
+        "mean": 11.46,
+        "median": 11.44,
+        "p90": 12.02,
+        "max": 12.21,
+        "min": 10.56
+      },
+      "anchorCount": 28,
+      "anchorMAE": 11.3,
+      "anchorMax": 11.75,
+      "maxGap": 2,
+      "anchorsPerSec": 15.56,
+      "vis": {
+        "brightness": 158,
+        "contrast": 65.3,
+        "saturation": 76,
+        "colorfulness": 76.8,
+        "edge": 13.8,
+        "motion": 18.6
+      },
+      "colors": [
+        "#4e3b38",
+        "#c8845c",
+        "#ffd52e",
+        "#00b8ff",
+        "#161820"
+      ],
+      "thumb": "/studio/episodes/captain-instant-parity/thumbs/shot_003.jpg",
+      "refThumb": "/studio/thumbs/shot_015.jpg",
+      "scene": 1,
+      "set": "intersection_golden",
+      "label": "Ref #015 · Crosswalk & bank",
+      "captions": "WHO",
+      "setup": "Ref #015 · Crosswalk & bank · intersection_golden"
+    },
+    {
+      "i": 4,
+      "start": 7.2,
+      "end": 9,
+      "startFrame": 216,
+      "endFrame": 270,
+      "frames": 54,
+      "duration": 1.8,
+      "mae": {
+        "mean": 9.92,
+        "median": 9.9,
+        "p90": 10.4,
+        "max": 10.85,
+        "min": 9.24
+      },
+      "anchorCount": 19,
+      "anchorMAE": 9.79,
+      "anchorMax": 10.3,
+      "maxGap": 3,
+      "anchorsPerSec": 10.56,
+      "vis": {
+        "brightness": 124,
+        "contrast": 62.5,
+        "saturation": 66,
+        "colorfulness": 73.2,
+        "edge": 11.8,
+        "motion": 7.4
+      },
+      "colors": [
+        "#282f59",
+        "#384b6b",
+        "#e58600",
+        "#f51200",
+        "#ffd52e"
+      ],
+      "thumb": "/studio/episodes/captain-instant-parity/thumbs/shot_004.jpg",
+      "refThumb": "/studio/thumbs/shot_020.jpg",
+      "scene": 1,
+      "set": "plaza_dusk",
+      "label": "Ref #020 · Merch table & fan",
+      "captions": "PARADES",
+      "setup": "Ref #020 · Merch table & fan · plaza_dusk"
+    },
+    {
+      "i": 5,
+      "start": 9,
+      "end": 10.8,
+      "startFrame": 270,
+      "endFrame": 324,
+      "frames": 54,
+      "duration": 1.8,
+      "mae": {
+        "mean": 11.59,
+        "median": 11.68,
+        "p90": 12.23,
+        "max": 12.59,
+        "min": 10.6
+      },
+      "anchorCount": 28,
+      "anchorMAE": 11.48,
+      "anchorMax": 12.01,
+      "maxGap": 2,
+      "anchorsPerSec": 15.56,
+      "vis": {
+        "brightness": 132,
+        "contrast": 65.9,
+        "saturation": 76,
+        "colorfulness": 77.6,
+        "edge": 14.2,
+        "motion": 20.4
+      },
+      "colors": [
+        "#282f59",
+        "#384b6b",
+        "#e58600",
+        "#f51200",
+        "#ffd52e"
+      ],
+      "thumb": "/studio/episodes/captain-instant-parity/thumbs/shot_005.jpg",
+      "refThumb": "/studio/thumbs/shot_030.jpg",
+      "scene": 1,
+      "set": "plaza_dusk",
+      "label": "Ref #030 · Giant Red Mech",
+      "captions": "FLOATED",
+      "setup": "Ref #030 · Giant Red Mech · plaza_dusk"
+    },
+    {
+      "i": 6,
+      "start": 10.8,
+      "end": 12.6,
+      "startFrame": 324,
+      "endFrame": 378,
+      "frames": 54,
+      "duration": 1.8,
+      "mae": {
+        "mean": 7.69,
+        "median": 7.64,
+        "p90": 8.37,
+        "max": 8.76,
+        "min": 6.97
+      },
+      "anchorCount": 19,
+      "anchorMAE": 7.6,
+      "anchorMax": 8.02,
+      "maxGap": 3,
+      "anchorsPerSec": 10.56,
+      "vis": {
+        "brightness": 136,
+        "contrast": 55.8,
+        "saturation": 76,
+        "colorfulness": 64.6,
+        "edge": 7,
+        "motion": 4.8
+      },
+      "colors": [
+        "#282f59",
+        "#384b6b",
+        "#e58600",
+        "#f51200",
+        "#ffd52e"
+      ],
+      "thumb": "/studio/episodes/captain-instant-parity/thumbs/shot_006.jpg",
+      "refThumb": "/studio/thumbs/shot_040.jpg",
+      "scene": 2,
+      "set": "plaza_dusk",
+      "label": "Ref #040 · Iconic smirk close-up",
+      "captions": "LIKE",
+      "setup": "Ref #040 · Iconic smirk close-up · plaza_dusk"
+    },
+    {
+      "i": 7,
+      "start": 12.6,
+      "end": 14.4,
+      "startFrame": 378,
+      "endFrame": 432,
+      "frames": 54,
+      "duration": 1.8,
+      "mae": {
+        "mean": 10.06,
+        "median": 10.02,
+        "p90": 10.57,
+        "max": 11.07,
+        "min": 9.18
+      },
+      "anchorCount": 19,
+      "anchorMAE": 9.89,
+      "anchorMax": 10.33,
+      "maxGap": 3,
+      "anchorsPerSec": 10.56,
+      "vis": {
+        "brightness": 152,
+        "contrast": 62.5,
+        "saturation": 76,
+        "colorfulness": 73.2,
+        "edge": 11.8,
+        "motion": 9.8
+      },
+      "colors": [
+        "#4e3b38",
+        "#c8845c",
+        "#ffd52e",
+        "#00b8ff",
+        "#161820"
+      ],
+      "thumb": "/studio/episodes/captain-instant-parity/thumbs/shot_007.jpg",
+      "refThumb": "/studio/thumbs/shot_045.jpg",
+      "scene": 2,
+      "set": "intersection_golden",
+      "label": "Ref #045 · Emerald & Captain",
+      "captions": "YES",
+      "setup": "Ref #045 · Emerald & Captain · intersection_golden"
+    },
+    {
+      "i": 8,
+      "start": 14.4,
+      "end": 16.2,
+      "startFrame": 432,
+      "endFrame": 486,
+      "frames": 54,
+      "duration": 1.8,
+      "mae": {
+        "mean": 7.95,
+        "median": 7.91,
+        "p90": 8.47,
+        "max": 9.06,
+        "min": 6.94
+      },
+      "anchorCount": 19,
+      "anchorMAE": 7.78,
+      "anchorMax": 8.28,
+      "maxGap": 3,
+      "anchorsPerSec": 10.56,
+      "vis": {
+        "brightness": 82,
+        "contrast": 56.4,
+        "saturation": 66,
+        "colorfulness": 65.3,
+        "edge": 7.4,
+        "motion": 5.4
+      },
+      "colors": [
+        "#0b0d14",
+        "#262936",
+        "#e58600",
+        "#00f0ff",
+        "#9c968c"
+      ],
+      "thumb": "/studio/episodes/captain-instant-parity/thumbs/shot_008.jpg",
+      "refThumb": "/studio/thumbs/shot_055.jpg",
+      "scene": 2,
+      "set": "hq_interior",
+      "label": "Ref #055 · Dark HQ ash pile",
+      "captions": "CAPES",
+      "setup": "Ref #055 · Dark HQ ash pile · hq_interior"
+    },
+    {
+      "i": 9,
+      "start": 16.2,
+      "end": 18,
+      "startFrame": 486,
+      "endFrame": 540,
+      "frames": 54,
+      "duration": 1.8,
+      "mae": {
+        "mean": 9.65,
+        "median": 9.64,
+        "p90": 10.3,
+        "max": 10.74,
+        "min": 8.78
+      },
+      "anchorCount": 19,
+      "anchorMAE": 9.56,
+      "anchorMax": 10.06,
+      "maxGap": 3,
+      "anchorsPerSec": 10.56,
+      "vis": {
+        "brightness": 110,
+        "contrast": 61.7,
+        "saturation": 66,
+        "colorfulness": 72.2,
+        "edge": 11.2,
+        "motion": 6.4
+      },
+      "colors": [
+        "#0c0d12",
+        "#f0b800",
+        "#2b355c",
+        "#f51200",
+        "#8c1d18"
+      ],
+      "thumb": "/studio/episodes/captain-instant-parity/thumbs/shot_009.jpg",
+      "refThumb": "/studio/thumbs/shot_065.jpg",
+      "scene": 3,
+      "set": "league_stage",
+      "label": "Ref #065 · League of Greatness",
+      "captions": "GREATNESS",
+      "setup": "Ref #065 · League of Greatness · league_stage"
+    },
+    {
+      "i": 10,
+      "start": 18,
+      "end": 19.8,
+      "startFrame": 540,
+      "endFrame": 594,
+      "frames": 54,
+      "duration": 1.8,
+      "mae": {
+        "mean": 8.62,
+        "median": 8.56,
+        "p90": 9.19,
+        "max": 9.51,
+        "min": 7.85
+      },
+      "anchorCount": 19,
+      "anchorMAE": 8.44,
+      "anchorMax": 9,
+      "maxGap": 3,
+      "anchorsPerSec": 10.56,
+      "vis": {
+        "brightness": 118,
+        "contrast": 58,
+        "saturation": 66,
+        "colorfulness": 67.5,
+        "edge": 8.6,
+        "motion": 9.8
+      },
+      "colors": [
+        "#1a0f18",
+        "#b83227",
+        "#ff6e2e",
+        "#e58600",
+        "#f51200"
+      ],
+      "thumb": "/studio/episodes/captain-instant-parity/thumbs/shot_010.jpg",
+      "refThumb": "/studio/thumbs/shot_075.jpg",
+      "scene": 3,
+      "set": "rooftop_sunset",
+      "label": "Ref #075 · Sunset helipad",
+      "captions": "GET TO",
+      "setup": "Ref #075 · Sunset helipad · rooftop_sunset"
+    },
+    {
+      "i": 11,
+      "start": 19.8,
+      "end": 21.6,
+      "startFrame": 594,
+      "endFrame": 648,
+      "frames": 54,
+      "duration": 1.8,
+      "mae": {
+        "mean": 8.94,
+        "median": 8.95,
+        "p90": 9.48,
+        "max": 10.06,
+        "min": 7.9
+      },
+      "anchorCount": 19,
+      "anchorMAE": 8.75,
+      "anchorMax": 9.27,
+      "maxGap": 3,
+      "anchorsPerSec": 10.56,
+      "vis": {
+        "brightness": 134,
+        "contrast": 58.9,
+        "saturation": 76,
+        "colorfulness": 68.6,
+        "edge": 9.2,
+        "motion": 8.4
+      },
+      "colors": [
+        "#0b0d14",
+        "#262936",
+        "#e58600",
+        "#00f0ff",
+        "#9c968c"
+      ],
+      "thumb": "/studio/episodes/captain-instant-parity/thumbs/shot_011.jpg",
+      "refThumb": "/studio/thumbs/shot_080.jpg",
+      "scene": 3,
+      "set": "hq_interior",
+      "label": "Ref #080 · Glowing energy cube",
+      "captions": "METAL",
+      "setup": "Ref #080 · Glowing energy cube · hq_interior"
+    }
+  ],
+  "worst": [
+    {
+      "rank": 1,
+      "frame": 115,
+      "t": 3.833,
+      "shot": 2,
+      "mae": 12.7,
+      "image": "/studio/episodes/captain-instant-parity/worst/worst_00.jpg"
+    },
+    {
+      "rank": 2,
+      "frame": 313,
+      "t": 10.433,
+      "shot": 5,
+      "mae": 12.59,
+      "image": "/studio/episodes/captain-instant-parity/worst/worst_01.jpg"
+    },
+    {
+      "rank": 3,
+      "frame": 287,
+      "t": 9.567,
+      "shot": 5,
+      "mae": 12.53,
+      "image": "/studio/episodes/captain-instant-parity/worst/worst_02.jpg"
+    },
+    {
+      "rank": 4,
+      "frame": 137,
+      "t": 4.567,
+      "shot": 2,
+      "mae": 12.39,
+      "image": "/studio/episodes/captain-instant-parity/worst/worst_03.jpg"
+    },
+    {
+      "rank": 5,
+      "frame": 161,
+      "t": 5.367,
+      "shot": 2,
+      "mae": 12.38,
+      "image": "/studio/episodes/captain-instant-parity/worst/worst_04.jpg"
+    },
+    {
+      "rank": 6,
+      "frame": 203,
+      "t": 6.767,
+      "shot": 3,
+      "mae": 12.21,
+      "image": "/studio/episodes/captain-instant-parity/worst/worst_05.jpg"
+    },
+    {
+      "rank": 7,
+      "frame": 271,
+      "t": 9.033,
+      "shot": 5,
+      "mae": 12.21,
+      "image": "/studio/episodes/captain-instant-parity/worst/worst_06.jpg"
+    },
+    {
+      "rank": 8,
+      "frame": 187,
+      "t": 6.233,
+      "shot": 3,
+      "mae": 12.16,
+      "image": "/studio/episodes/captain-instant-parity/worst/worst_07.jpg"
+    },
+    {
+      "rank": 9,
+      "frame": 149,
+      "t": 4.967,
+      "shot": 2,
+      "mae": 12.08,
+      "image": "/studio/episodes/captain-instant-parity/worst/worst_08.jpg"
+    },
+    {
+      "rank": 10,
+      "frame": 323,
+      "t": 10.767,
+      "shot": 5,
+      "mae": 11.94,
+      "image": "/studio/episodes/captain-instant-parity/worst/worst_09.jpg"
+    },
+    {
+      "rank": 11,
+      "frame": 171,
+      "t": 5.7,
+      "shot": 3,
+      "mae": 11.77,
+      "image": "/studio/episodes/captain-instant-parity/worst/worst_10.jpg"
+    },
+    {
+      "rank": 12,
+      "frame": 125,
+      "t": 4.167,
+      "shot": 2,
+      "mae": 11.65,
+      "image": "/studio/episodes/captain-instant-parity/worst/worst_11.jpg"
+    }
+  ],
+  "analysis": {
+    "maeHistogram": [
+      {
+        "label": "0-4",
+        "count": 0
+      },
+      {
+        "label": "4-6",
+        "count": 0
+      },
+      {
+        "label": "6-8",
+        "count": 90
+      },
+      {
+        "label": "8-10",
+        "count": 316
+      },
+      {
+        "label": "10-12",
+        "count": 206
+      },
+      {
+        "label": "12-15",
+        "count": 36
+      },
+      {
+        "label": "15-20",
+        "count": 0
+      },
+      {
+        "label": "20+",
+        "count": 0
+      }
+    ],
+    "durationHistogram": [
+      {
+        "label": "<1s",
+        "count": 0
+      },
+      {
+        "label": "1-1.5s",
+        "count": 0
+      },
+      {
+        "label": "1.5-1.8s",
+        "count": 0
+      },
+      {
+        "label": "1.8-2.0s",
+        "count": 12
+      },
+      {
+        "label": "2.0-2.5s",
+        "count": 0
+      },
+      {
+        "label": "2.5s+",
+        "count": 0
+      }
+    ],
+    "duration": {
+      "min": 1.8,
+      "median": 1.8,
+      "mean": 1.8,
+      "max": 1.8
+    },
+    "correlations": [
+      {
+        "label": "edge density",
+        "r": 0.994
+      },
+      {
+        "label": "motion",
+        "r": 0.87
+      },
+      {
+        "label": "anchors / sec",
+        "r": 0.832
+      },
+      {
+        "label": "max anchor gap",
+        "r": -0.832
+      },
+      {
+        "label": "brightness",
+        "r": 0.298
+      },
+      {
+        "label": "shot duration",
+        "r": 0
+      }
+    ]
+  }
+}

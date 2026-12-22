@@ -52,7 +52,7 @@
       /* ACT 1 — TWILIGHT PLAZA INTRO (echoing shot_000, shot_001, shot_003) */
       {
         dur: 1.8, run: 0, set: 'plaza_dusk', label: 'Plaza stance',
-        cam: { pos: [0, 3.1, 9.6], target: [0, 2.75, 0], fov: 46, pushZ: -0.7 },
+        cam: { pos: [0, 3.1, 8.6], target: [0, 2.8, 0], fov: 66, pushZ: -0.5 },
         actors: [
           { id: 'captain', pos: [0, 0, 0], rotY: 0, face: 'angry_teeth', pose: 'fist_clasp', cape: 1.0 }
         ],
@@ -61,17 +61,17 @@
       },
       {
         dur: 1.8, run: 0, set: 'plaza_dusk', label: 'Hero hover over crowd',
-        cam: { pos: [0, 4.4, 15.5], target: [0, 5.2, -10], fov: 48, pushZ: -1.4 },
+        cam: { pos: [0, 6.4, 15.6], target: [0, 9.5, -16], fov: 68, pushZ: -1.0 },
         crowd: true,
         actors: [
-          { id: 'captain', pos: [0, 4.6, -4.5], rotY: 0, face: 'smirk', pose: 'hover_idle', cape: 1.3 }
+          { id: 'captain', pos: [0, 8.4, -12.0], rotY: 0, face: 'smirk', pose: 'hover_idle', cape: 1.3 }
         ],
         captions: [[0.0, 0.9, 'EVERY'], [0.9, 1.8, 'DAY']],
         bright: 118, motion: 12.6, edge: 11.4
       },
       {
         dur: 1.8, run: 0, set: 'avenue_crowd', label: 'Avenue crowd looks up',
-        cam: { pos: [0, 12.5, 11.5], target: [0, 1.4, -2.0], fov: 46, pushZ: -0.9 },
+        cam: { pos: [0, 22.0, 15.5], target: [0, 1.2, -1.5], fov: 66, pushZ: -0.9 },
         crowd: true,
         actors: [],
         captions: [[0.0, 0.85, 'THE'], [0.85, 1.8, 'CITY']],
@@ -79,9 +79,9 @@
       },
       {
         dur: 1.8, run: 0, set: 'plaza_dusk', label: 'Captain Instant close-up',
-        cam: { pos: [0.3, 4.15, 3.65], target: [0, 4.0, 0], fov: 38, pushZ: -0.35 },
+        cam: { pos: [0.15, 4.15, 4.35], target: [0, 3.92, 0], fov: 50, pushZ: -0.25 },
         actors: [
-          { id: 'captain', pos: [0, 0, 0], rotY: -0.1, face: 'smirk', pose: 'hero_hips', cape: 0.9 }
+          { id: 'captain', pos: [0, 0, 0], rotY: -0.08, face: 'smirk', pose: 'hero_hips', cape: 0.9 }
         ],
         captions: [[0.0, 0.9, 'NEEDS'], [0.9, 1.8, 'ME.']],
         bright: 128, motion: 6.4, edge: 7.2
@@ -90,31 +90,31 @@
       /* ACT 2 — ENTER THE CYAN COPYCAT AT GOLDEN INTERSECTION (shot_015, shot_045) */
       {
         dur: 1.8, run: 1, set: 'intersection_golden', label: 'Volt blocks golden car',
-        cam: { pos: [0.9, 4.2, 11.4], target: [0, 2.3, -4], fov: 48, pushZ: -1.0 },
+        cam: { pos: [0.7, 5.2, 11.8], target: [0.3, 2.2, -8], fov: 68, pushZ: -0.8 },
         props: ['gold_car'],
         actors: [
-          { id: 'volt', pos: [0.6, 0, 2.0], rotY: Math.PI, face: 'smirk', pose: 'hero_hips', cape: 1.4 }
+          { id: 'volt', pos: [0.4, 0, 2.8], rotY: Math.PI, face: 'smirk', pose: 'hero_hips', cape: 1.4 }
         ],
         captions: [[0.0, 0.85, 'UNTIL'], [0.85, 1.8, 'HIM.']],
         bright: 158, motion: 21.8, edge: 13.8
       },
       {
         dur: 1.8, run: 1, set: 'intersection_golden', label: 'Emerald Star & Captain',
-        cam: { pos: [0, 3.1, 7.6], target: [0, 2.55, 0], fov: 45, pushZ: -0.4 },
+        cam: { pos: [11.4, 3.1, 8.8], target: [11.4, 2.5, -2.0], fov: 66, pushZ: -0.4 },
         actors: [
-          { id: 'emerald', pos: [-1.75, 0, 0.4], rotY: 0.18, face: 'smile', pose: 'wave_cheer', cape: 0.8 },
-          { id: 'captain', pos: [1.65, 0, 0.1], rotY: -0.25, face: 'frown', pose: 'arms_crossed', cape: 0.7 }
+          { id: 'emerald', pos: [9.8, 0, 1.4], rotY: 0.16, face: 'smile_girl', pose: 'hero_hips', cape: 0.7 },
+          { id: 'captain', pos: [12.9, 0, 1.2], rotY: -0.22, face: 'frown', pose: 'arms_crossed', cape: 0.7 }
         ],
         captions: [[0.0, 0.9, '"HE\'S'], [0.9, 1.8, 'FASTER!"']],
         bright: 152, motion: 11.4, edge: 11.8
       },
       {
         dur: 1.8, run: 1, set: 'intersection_golden', label: 'Volt showboats in crosswalk',
-        cam: { pos: [-2.2, 3.0, 6.8], target: [0, 2.8, 0], fov: 44, panX: 1.2 },
+        cam: { pos: [-2.2, 3.4, 8.2], target: [0, 2.8, 0], fov: 62, panX: 1.2 },
         props: ['gold_car'],
         actors: [
-          { id: 'volt', pos: [0, 0, 0.8], rotY: 0.25, face: 'smile', pose: 'victory_arms', cape: 1.4 },
-          { id: 'captain', pos: [-3.2, 0, -1.8], rotY: 0.5, face: 'angry_teeth', pose: 'arms_crossed', cape: 0.6 }
+          { id: 'volt', pos: [0.2, 0, 0.8], rotY: 0.25, face: 'smile', pose: 'victory_arms', cape: 1.4 },
+          { id: 'captain', pos: [-3.4, 0, -1.8], rotY: 0.5, face: 'angry_teeth', pose: 'arms_crossed', cape: 0.6 }
         ],
         captions: [[0.0, 0.9, 'SAME'], [0.9, 1.8, 'CAPE.']],
         bright: 156, motion: 17.5, edge: 12.6
@@ -123,7 +123,7 @@
       /* ACT 3 — LEAGUE OF GREATNESS DEMOTION & MERCH TABLE (shot_065, shot_020, shot_055) */
       {
         dur: 1.8, run: 2, set: 'league_stage', label: 'League of Greatness podium',
-        cam: { pos: [0, 4.9, 14.4], target: [0, 5.2, -2.5], fov: 50, pushZ: -0.7 },
+        cam: { pos: [0, 5.8, 14.2], target: [0, 6.2, -2.6], fov: 62, pushZ: -0.5 },
         actors: [
           { id: 'volt', pos: [0, 0, 0.2], rotY: 0, face: 'smile', pose: 'podium_speech', cape: 1.0 }
         ],
@@ -132,31 +132,31 @@
       },
       {
         dur: 1.8, run: 2, set: 'league_stage', label: 'Captain demoted from stage',
-        cam: { pos: [1.4, 3.4, 9.0], target: [0, 3.0, 0], fov: 46, pushZ: -0.5 },
+        cam: { pos: [1.4, 3.5, 9.6], target: [0, 3.0, 0], fov: 60, pushZ: -0.5 },
         actors: [
-          { id: 'captain', pos: [-1.1, 0, 0.6], rotY: 0.22, face: 'shocked', pose: 'shrug', cape: 0.6 },
-          { id: 'emerald', pos: [1.6, 0, -0.4], rotY: -0.35, face: 'serious', pose: 'point_right', cape: 0.7 }
+          { id: 'captain', pos: [-1.4, 0, 0.6], rotY: 0.22, face: 'shocked', pose: 'shrug', cape: 0.6 },
+          { id: 'emerald', pos: [1.7, 0, -0.4], rotY: -0.35, face: 'serious', pose: 'point_right', cape: 0.7 }
         ],
         captions: [[0.0, 0.9, 'PUT ME'], [0.9, 1.8, 'ON MERCH.']],
         bright: 106, motion: 9.8, edge: 9.6
       },
       {
         dur: 1.8, run: 2, set: 'plaza_dusk', label: 'Orange briefcase merch table',
-        cam: { pos: [2.2, 3.6, 8.8], target: [-0.2, 2.3, 0], fov: 46, pushZ: -0.4 },
+        cam: { pos: [0.8, 3.2, 7.8], target: [-0.4, 2.1, -0.8], fov: 66, pushZ: -0.25 },
         props: ['merch_table'],
         actors: [
-          { id: 'captain', pos: [-0.2, 0, -1.1], rotY: 0.05, face: 'frown', pose: 'desk_hands', cape: 0.5 },
-          { id: 'fan', pos: [1.85, 0, 2.1], rotY: -2.65, face: 'smile', pose: 'point_right', cape: 0 }
+          { id: 'captain', pos: [-0.4, 0, -1.2], rotY: 0.05, face: 'frown', pose: 'desk_hands', cape: 0.5 },
+          { id: 'fan', pos: [2.75, 0, 2.2], rotY: -2.55, face: 'smile', pose: 'hero_hips', cape: 0 }
         ],
         captions: [[0.0, 0.9, 'SIGNING'], [0.9, 1.8, 'LUNCHBOXES']],
         bright: 124, motion: 8.6, edge: 11.8
       },
       {
         dur: 1.8, run: 2, set: 'hq_interior', label: 'Dark HQ ash pile',
-        cam: { pos: [-1.8, 3.1, 8.6], target: [0.1, 2.2, 0], fov: 46, pushZ: -0.4 },
+        cam: { pos: [-2.0, 2.9, 7.6], target: [0.0, 2.2, -0.5], fov: 66, pushZ: -0.3 },
         props: ['ash_pile', 'office_chair'],
         actors: [
-          { id: 'captain', pos: [-0.6, 0, -0.4], rotY: 0.35, face: 'frown', pose: 'hero_hips', cape: 0.6 }
+          { id: 'captain', pos: [-0.6, 0, -0.5], rotY: 0.35, face: 'frown', pose: 'hero_hips', cape: 0.6 }
         ],
         captions: [[0.0, 0.9, 'MY OLD'], [0.9, 1.8, 'CAPES...']],
         bright: 82, motion: 5.8, edge: 7.4
@@ -197,7 +197,7 @@
       /* ACT 5 — SUNSET HELIPAD LAUNCH & GLOWING GAUNTLET (shot_075, shot_080) */
       {
         dur: 1.8, run: 4, set: 'rooftop_sunset', label: 'Orange helipad launch',
-        cam: { pos: [-3.4, 2.9, 6.8], target: [0, 2.6, 0], fov: 46, panX: 1.6 },
+        cam: { pos: [-3.8, 3.2, 9.6], target: [0, 2.8, 0], fov: 66, panX: 1.2 },
         actors: [
           { id: 'captain', pos: [0, 0, 0], rotY: 0.45, face: 'serious', pose: 'arms_crossed', cape: 1.4 }
         ],
@@ -206,7 +206,7 @@
       },
       {
         dur: 1.8, run: 4, set: 'hq_interior', label: 'Glowing cyan energy charge',
-        cam: { pos: [0.4, 3.5, 3.6], target: [0, 3.3, 0], fov: 38, pushZ: -0.4 },
+        cam: { pos: [0.3, 3.6, 5.2], target: [0, 3.35, 0], fov: 56, pushZ: -0.3 },
         props: ['energy_cube'],
         actors: [
           { id: 'captain', pos: [0, 0, 0], rotY: -0.15, face: 'serious', pose: 'cube_charge', cape: 0.8 }
@@ -216,7 +216,7 @@
       },
       {
         dur: 1.8, run: 4, set: 'rooftop_sunset', label: 'Captain rockets off helipad',
-        cam: { pos: [1.8, 2.2, 7.8], target: [0, 4.4, 0], fov: 48, pushZ: -1.2 },
+        cam: { pos: [1.8, 2.4, 9.2], target: [0, 4.4, 0], fov: 66, pushZ: -1.0 },
         actors: [
           { id: 'captain', pos: [0, 1.2, 0], rotY: -0.2, face: 'angry_teeth', pose: 'sky_launch', cape: 1.9, riseY: 4.5 }
         ],
@@ -227,10 +227,10 @@
       /* ACT 6 — ZERO-SECOND TAKEDOWN & TRIUMPHANT RETURN (shot_030, shot_095, shot_108, shot_040) */
       {
         dur: 1.8, run: 5, set: 'plaza_dusk', label: 'Captain faces Giant Mech',
-        cam: { pos: [2.8, 5.4, 7.6], target: [-0.4, 5.6, -2.0], fov: 46, pushZ: -1.1 },
+        cam: { pos: [2.6, 5.4, 9.0], target: [-0.8, 5.2, -2.5], fov: 64, pushZ: -0.8 },
         actors: [
-          { id: 'mech', pos: [-1.6, 0, -3.0], rotY: 0.35, face: 'angry_teeth', pose: 'mech_roar' },
-          { id: 'captain', pos: [1.3, 3.5, 0.4], rotY: -2.45, face: 'angry_teeth', pose: 'hover_punch', cape: 1.7 }
+          { id: 'mech', pos: [-1.8, 0, -3.4], rotY: 0.38, face: 'angry_teeth', pose: 'mech_roar' },
+          { id: 'captain', pos: [1.7, 1.8, 1.1], rotY: -2.45, face: 'angry_teeth', pose: 'hover_punch', cape: 1.7 }
         ],
         captions: [[0.0, 0.85, 'ONE'], [0.85, 1.8, 'BLINK—']],
         bright: 136, motion: 24.8, edge: 14.4
@@ -268,7 +268,7 @@
       },
       {
         dur: 1.8, run: 5, set: 'league_stage', label: 'Captain reclaims League podium',
-        cam: { pos: [0, 4.9, 14.4], target: [0, 5.2, -2.5], fov: 50, pushZ: -0.6 },
+        cam: { pos: [0, 6.2, 17.6], target: [0, 7.0, -2.6], fov: 50, pushZ: -0.6 },
         actors: [
           { id: 'captain', pos: [0, 0, 0.2], rotY: 0, face: 'smile', pose: 'podium_speech', cape: 1.0 }
         ],
@@ -286,11 +286,11 @@
       },
       {
         dur: 1.8, run: 5, set: 'plaza_dusk', label: 'Volt stuck at merch table',
-        cam: { pos: [2.2, 3.6, 8.8], target: [-0.2, 2.3, 0], fov: 46, pushZ: -0.3 },
+        cam: { pos: [1.1, 3.4, 7.6], target: [-0.3, 2.5, -0.5], fov: 46, pushZ: -0.3 },
         props: ['merch_table'],
         actors: [
-          { id: 'volt', pos: [-0.2, 0, -1.1], rotY: 0.05, face: 'frown', pose: 'desk_hands', cape: 0.5 },
-          { id: 'fan', pos: [1.85, 0, 2.1], rotY: -2.65, face: 'smile', pose: 'point_right', cape: 0 }
+          { id: 'volt', pos: [-0.3, 0, -1.1], rotY: 0.05, face: 'frown', pose: 'desk_hands', cape: 0.5 },
+          { id: 'fan', pos: [2.4, 0, 2.5], rotY: -2.65, face: 'smile', pose: 'hero_hips', cape: 0 }
         ],
         captions: [[0.0, 0.9, 'YOUR'], [0.9, 1.8, 'SHIFT!']],
         bright: 126, motion: 9.2, edge: 11.4
@@ -426,7 +426,7 @@
       },
       {
         dur: 1.8, run: 3, set: 'league_stage', label: 'League of Greatness briefing',
-        cam: { pos: [0, 4.9, 14.4], target: [0, 5.2, -2.5], fov: 50, pushZ: -0.6 },
+        cam: { pos: [0, 6.2, 17.6], target: [0, 7.0, -2.6], fov: 50, pushZ: -0.6 },
         actors: [
           { id: 'captain', pos: [0, 0, 0.2], rotY: 0, face: 'smile', pose: 'podium_speech', cape: 1.0 }
         ],
@@ -445,21 +445,21 @@
       },
       {
         dur: 1.8, run: 4, set: 'plaza_dusk', label: 'Merch table sells out',
-        cam: { pos: [1.5, 3.2, 6.8], target: [-0.2, 2.3, 0], fov: 45, pushZ: -0.3 },
+        cam: { pos: [1.1, 3.4, 7.6], target: [-0.3, 2.5, -0.5], fov: 46, pushZ: -0.3 },
         props: ['merch_table'],
         actors: [
-          { id: 'captain', pos: [-0.2, 0, -1.1], rotY: 0.05, face: 'smile', pose: 'desk_hands', cape: 0.6 },
-          { id: 'fan', pos: [1.55, 0, 2.1], rotY: -2.65, face: 'smile', pose: 'wave_cheer', cape: 0 }
+          { id: 'captain', pos: [-0.3, 0, -1.1], rotY: 0.05, face: 'smile', pose: 'desk_hands', cape: 0.6 },
+          { id: 'fan', pos: [2.4, 0, 2.5], rotY: -2.65, face: 'smile', pose: 'hero_hips', cape: 0 }
         ],
         captions: [[0.0, 0.9, 'SOLD'], [0.9, 1.8, 'OUT.']],
         bright: 126, motion: 9.4, edge: 11.4
       },
       {
         dur: 1.8, run: 4, set: 'plaza_dusk', label: 'Emerald & Volt applaud',
-        cam: { pos: [0, 3.0, 7.2], target: [0, 2.6, 0], fov: 45, pushZ: -0.4 },
+        cam: { pos: [0, 3.1, 9.4], target: [0, 2.7, 0], fov: 46, pushZ: -0.4 },
         actors: [
-          { id: 'emerald', pos: [-1.5, 0, 0.2], rotY: 0.2, face: 'smile', pose: 'victory_arms', cape: 0.9 },
-          { id: 'volt', pos: [1.5, 0, 0.2], rotY: -0.2, face: 'smile', pose: 'wave_cheer', cape: 1.0 }
+          { id: 'emerald', pos: [-2.0, 0, 0.2], rotY: 0.2, face: 'smile_girl', pose: 'victory_arms', cape: 0.9 },
+          { id: 'volt', pos: [2.0, 0, 0.2], rotY: -0.2, face: 'smile', pose: 'wave_cheer', cape: 1.0 }
         ],
         captions: [[0.0, 0.9, 'BEST'], [0.9, 1.8, 'BOSS.']],
         bright: 122, motion: 10.6, edge: 10.2
@@ -569,7 +569,7 @@
       },
       {
         dur: 1.8, run: 2, set: 'league_stage', label: 'League of Greatness salute',
-        cam: { pos: [0, 4.9, 14.4], target: [0, 5.2, -2.5], fov: 50, pushZ: -0.6 },
+        cam: { pos: [0, 6.2, 17.6], target: [0, 7.0, -2.6], fov: 50, pushZ: -0.6 },
         actors: [{ id: 'captain', pos: [0, 0, 0.2], rotY: 0, face: 'smile', pose: 'podium_speech', cape: 1.0 }],
         captions: [[0.0, 0.9, 'INSTANT'], [0.9, 1.8, 'REBOOT.']],
         bright: 114, motion: 7.6, edge: 10.6
@@ -580,6 +580,154 @@
         actors: [{ id: 'captain', pos: [0, 0, 0], rotY: -0.06, face: 'smirk', pose: 'hero_hips', cape: 0.9 }],
         captions: [[0.0, 0.9, 'NEXT'], [0.9, 1.8, 'EPISODE?']],
         bright: 136, motion: 5.4, edge: 7.0
+      }
+    ]
+  };
+
+  /* ------------------------------------------------------------------------
+   * 1:1 REFERENCE PARITY BENCHMARK: "Captain Instant · 1:1 Ref Compare"
+   * Directly pairs 12 iconic Original Reference Video frames side-by-side
+   * against our reproducible Live 3D Engine across all 6 sets & cast!
+   * 12 shots, 21.60 s, 648 frames @ 30 fps
+   * ------------------------------------------------------------------------ */
+  const REF_BENCHMARK_BLUEPRINT = {
+    id: 'captain-instant-parity',
+    title: 'Captain Instant · 1:1 Ref Compare',
+    subtitle: 'Original Ref Video vs Live 3D Engine · 12 Iconic Shots',
+    badge: 'SIDE-BY-SIDE',
+    fps: 30,
+    width: 1080,
+    height: 1920,
+    gateVersion: 'v2-3d',
+    generated: '2026-12-16',
+    logline: 'Side-by-side 1:1 quality benchmark pairing 12 actual frames from the original Captain Instant video directly against our reproducible 3D engine.',
+    shots: [
+      {
+        dur: 1.8, run: 0, set: 'plaza_dusk', label: 'Ref #000 · Plaza power stance',
+        refThumb: '/studio/thumbs/shot_000.jpg',
+        cam: { pos: [0.0, 3.15, 8.6], target: [0, 2.85, 0], fov: 66, pushZ: -0.1 },
+        actors: [
+          { id: 'captain', pos: [0, 0, 0], rotY: 0.02, face: 'angry_teeth', pose: 'fist_clasp', cape: 0.9 }
+        ],
+        captions: [[0.0, 1.8, "I'M A"]],
+        bright: 112, motion: 6.2, edge: 8.4
+      },
+      {
+        dur: 1.8, run: 0, set: 'plaza_dusk', label: 'Ref #001 · Hover over crowd',
+        refThumb: '/studio/thumbs/shot_001.jpg',
+        cam: { pos: [0, 6.4, 15.6], target: [0, 9.5, -16], fov: 68, pushZ: -0.2 },
+        crowd: true,
+        actors: [
+          { id: 'captain', pos: [0, 8.4, -12.0], rotY: 0, face: 'smirk', pose: 'hover_idle', cape: 1.2 }
+        ],
+        captions: [[0.0, 1.8, 'FINALLY']],
+        bright: 118, motion: 10.4, edge: 11.4
+      },
+      {
+        dur: 1.8, run: 0, set: 'avenue_crowd', label: 'Ref #003 · High avenue crowd',
+        refThumb: '/studio/thumbs/shot_003.jpg',
+        cam: { pos: [0, 22.0, 15.5], target: [0, 1.2, -1.5], fov: 66, pushZ: -0.15 },
+        crowd: true,
+        actors: [],
+        captions: [[0.0, 1.8, 'GONE']],
+        bright: 98, motion: 14.2, edge: 14.6
+      },
+      {
+        dur: 1.8, run: 1, set: 'intersection_golden', label: 'Ref #015 · Crosswalk & bank',
+        refThumb: '/studio/thumbs/shot_015.jpg',
+        cam: { pos: [0.7, 5.2, 11.8], target: [0.3, 2.2, -8.0], fov: 68, pushZ: -0.2 },
+        props: ['gold_car'],
+        actors: [
+          { id: 'volt', pos: [0.4, 0, 2.8], rotY: Math.PI, face: 'smirk', pose: 'hero_hips', cape: 1.3 }
+        ],
+        captions: [[0.0, 1.8, 'WHO']],
+        bright: 158, motion: 18.6, edge: 13.8
+      },
+      {
+        dur: 1.8, run: 1, set: 'plaza_dusk', label: 'Ref #020 · Merch table & fan',
+        refThumb: '/studio/thumbs/shot_020.jpg',
+        cam: { pos: [0.8, 3.2, 7.8], target: [-0.4, 2.1, -0.8], fov: 66, pushZ: -0.1 },
+        props: ['merch_table'],
+        actors: [
+          { id: 'captain', pos: [-0.4, 0, -1.2], rotY: 0.05, face: 'frown', pose: 'desk_hands', cape: 0.5 },
+          { id: 'fan', pos: [2.75, 0, 2.2], rotY: -2.55, face: 'smile', pose: 'hero_hips', cape: 0 }
+        ],
+        captions: [[0.0, 1.8, 'PARADES']],
+        bright: 124, motion: 7.4, edge: 11.8
+      },
+      {
+        dur: 1.8, run: 1, set: 'plaza_dusk', label: 'Ref #030 · Giant Red Mech',
+        refThumb: '/studio/thumbs/shot_030.jpg',
+        cam: { pos: [2.6, 5.4, 9.0], target: [-0.8, 5.2, -2.5], fov: 64, pushZ: -0.15 },
+        actors: [
+          { id: 'mech', pos: [-1.8, 0, -3.4], rotY: 0.38, face: 'angry_teeth', pose: 'mech_roar' },
+          { id: 'captain', pos: [1.7, 1.8, 1.1], rotY: -2.42, face: 'angry_teeth', pose: 'hover_idle', cape: 1.5 }
+        ],
+        captions: [[0.0, 1.8, 'FLOATED']],
+        bright: 132, motion: 20.4, edge: 14.2
+      },
+      {
+        dur: 1.8, run: 2, set: 'plaza_dusk', label: 'Ref #040 · Iconic smirk close-up',
+        refThumb: '/studio/thumbs/shot_040.jpg',
+        cam: { pos: [0.10, 4.12, 4.35], target: [0, 3.88, 0], fov: 50, pushZ: -0.08 },
+        actors: [
+          { id: 'captain', pos: [0, 0, 0], rotY: -0.06, face: 'smirk', pose: 'hero_hips', cape: 0.9 }
+        ],
+        captions: [[0.0, 1.8, 'LIKE']],
+        bright: 136, motion: 4.8, edge: 7.0
+      },
+      {
+        dur: 1.8, run: 2, set: 'intersection_golden', label: 'Ref #045 · Emerald & Captain',
+        refThumb: '/studio/thumbs/shot_045.jpg',
+        cam: { pos: [11.4, 3.1, 8.8], target: [11.4, 2.5, -2.0], fov: 66, pushZ: -0.1 },
+        actors: [
+          { id: 'emerald', pos: [9.8, 0, 1.4], rotY: 0.14, face: 'smile_girl', pose: 'hero_hips', cape: 0.7 },
+          { id: 'captain', pos: [12.9, 0, 1.2], rotY: -0.18, face: 'frown', pose: 'arms_crossed', cape: 0.7 }
+        ],
+        captions: [[0.0, 1.8, 'YES']],
+        bright: 152, motion: 9.8, edge: 11.8
+      },
+      {
+        dur: 1.8, run: 2, set: 'hq_interior', label: 'Ref #055 · Dark HQ ash pile',
+        refThumb: '/studio/thumbs/shot_055.jpg',
+        cam: { pos: [-2.0, 2.9, 7.6], target: [0.0, 2.2, -0.5], fov: 66, pushZ: -0.1 },
+        props: ['ash_pile', 'office_chair'],
+        actors: [
+          { id: 'captain', pos: [-0.6, 0, -0.5], rotY: 0.34, face: 'frown', pose: 'hero_hips', cape: 0.6 }
+        ],
+        captions: [[0.0, 1.8, 'CAPES']],
+        bright: 82, motion: 5.4, edge: 7.4
+      },
+      {
+        dur: 1.8, run: 3, set: 'league_stage', label: 'Ref #065 · League of Greatness',
+        refThumb: '/studio/thumbs/shot_065.jpg',
+        cam: { pos: [0, 5.8, 14.2], target: [0, 6.2, -2.6], fov: 62, pushZ: -0.15 },
+        actors: [
+          { id: 'captain', pos: [0, 0, 0.2], rotY: 0, face: 'smile', pose: 'podium_speech', cape: 1.0 }
+        ],
+        captions: [[0.0, 1.8, 'GREATNESS']],
+        bright: 110, motion: 6.4, edge: 11.2
+      },
+      {
+        dur: 1.8, run: 3, set: 'rooftop_sunset', label: 'Ref #075 · Sunset helipad',
+        refThumb: '/studio/thumbs/shot_075.jpg',
+        cam: { pos: [-3.8, 3.2, 9.6], target: [0, 2.8, 0], fov: 66, panX: 0.4 },
+        actors: [
+          { id: 'captain', pos: [0, 0, 0], rotY: 0.42, face: 'serious', pose: 'arms_crossed', cape: 1.3 }
+        ],
+        captions: [[0.0, 1.8, 'GET TO']],
+        bright: 118, motion: 9.8, edge: 8.6
+      },
+      {
+        dur: 1.8, run: 3, set: 'hq_interior', label: 'Ref #080 · Glowing energy cube',
+        refThumb: '/studio/thumbs/shot_080.jpg',
+        cam: { pos: [0.3, 3.6, 5.2], target: [0, 3.35, 0], fov: 56, pushZ: -0.1 },
+        props: ['energy_cube'],
+        actors: [
+          { id: 'captain', pos: [0, 0, 0], rotY: -0.14, face: 'serious', pose: 'cube_charge', cape: 0.8 }
+        ],
+        captions: [[0.0, 1.8, 'METAL']],
+        bright: 134, motion: 8.4, edge: 9.2
       }
     ]
   };
@@ -637,6 +785,7 @@
         run: Number.isFinite(src.run) ? src.run : Math.floor(i / 4),
         set: src.set || 'plaza_dusk',
         label: src.label || ('Shot ' + (i + 1)),
+        refThumb: src.refThumb || '',
         cam: src.cam || { pos: [0, 3.2, 7.6], target: [0, 2.7, 0], fov: 45 },
         actors: Array.isArray(src.actors) ? src.actors : [],
         props: Array.isArray(src.props) ? src.props : [],
@@ -817,6 +966,7 @@
         },
         colors: s.palette,
         thumb: thumbPath,
+        refThumb: s.refThumb || '',
         scene: s.run,
         set: s.set,
         label: s.label,
@@ -976,7 +1126,8 @@
 
   const BUILTIN_BLUEPRINTS = {
     'captain-instant-ep1': EPISODE_1_BLUEPRINT,
-    'captain-instant-ep2': EPISODE_2_BLUEPRINT
+    'captain-instant-ep2': EPISODE_2_BLUEPRINT,
+    'captain-instant-parity': REF_BENCHMARK_BLUEPRINT
   };
 
   function getBlueprint(id) {
@@ -996,6 +1147,7 @@
     EPISODE_1_BLUEPRINT,
     EPISODE_2_BLUEPRINT,
     EPISODE_3_TEMPLATE,
+    REF_BENCHMARK_BLUEPRINT,
     BUILTIN_BLUEPRINTS,
     getBlueprint,
     listBlueprints,

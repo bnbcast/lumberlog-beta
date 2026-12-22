@@ -10,6 +10,15 @@
       "dataDir": "/studio/episodes/captain-instant-ep1"
     },
     {
+      "id": "captain-instant-parity",
+      "title": "Captain Instant · 1:1 Ref Compare",
+      "subtitle": "Original Ref Video vs Live 3D Engine · Side-by-Side",
+      "badge": "SIDE-BY-SIDE",
+      "renderer": "3d-live",
+      "defaultMode": "split",
+      "dataDir": "/studio/episodes/captain-instant-parity"
+    },
+    {
       "id": "captain-instant-ep2",
       "title": "Captain Instant · Ep. 2",
       "subtitle": "Ep. 2: The Ash Files · 1:1 3D Engine",

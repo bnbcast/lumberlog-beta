@@ -91,21 +91,94 @@ const Studio = (() => {
   }
 
   /* ---------- 3D live stage rendering ---------- */
+  const refImgCache = new Map();
+  function getRefThumbImg(src) {
+    if (!src) return null;
+    let entry = refImgCache.get(src);
+    if (!entry) {
+      const img = new Image();
+      entry = { img, loaded: false };
+      img.onload = () => {
+        entry.loaded = true;
+        if (isProcedural()) renderProceduralFrame();
+      };
+      img.src = src;
+      refImgCache.set(src, entry);
+    }
+    return entry.loaded ? entry.img : null;
+  }
+
+  function drawCoverOnCanvas(cv, img) {
+    const ctx = cv.getContext('2d');
+    const w = cv.width, h = cv.height;
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, w, h);
+    const sw = img.naturalWidth || img.width;
+    const sh = img.naturalHeight || img.height;
+    const sc = Math.max(w / sw, h / sh);
+    const dw = sw * sc, dh = sh * sc;
+    ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+  }
+
   function renderProceduralFrame() {
     if (!isProcedural()) return;
     const f = state.cur;
     const mode = state.mode;
     const W3 = window.CIWorld3D;
     const bp = state.compiledBlueprint;
+    const bpShot = window.CIEpisodes ? window.CIEpisodes.shotAtFrame(bp, f) : null;
+    const refThumbSrc = bpShot && bpShot.refThumb ? bpShot.refThumb : '';
+    const refImg = refThumbSrc ? getRefThumbImg(refThumbSrc) : null;
+
+    const refTag = document.querySelector('.pane-ref .paneTag');
+    const finTag = document.querySelector('.pane-final .paneTag');
+    if (refThumbSrc) {
+      if (refTag) refTag.textContent = 'ORIGINAL REF VIDEO · 1:1';
+      if (finTag) finTag.textContent = 'LIVE 3D ENGINE · 1:1';
+    } else {
+      if (refTag) refTag.textContent = 'REFERENCE · 1080×1920';
+      if (finTag && state.data) finTag.textContent = 'TRACED FINAL · ' + state.data.meta.gate.version;
+    }
 
     if ((mode === 'ref' || mode === 'split') && refCanvas) {
-      W3.renderFrame(refCanvas, bp, f, 'ref');
+      if (refThumbSrc && refImg) {
+        drawCoverOnCanvas(refCanvas, refImg);
+      } else {
+        W3.renderFrame(refCanvas, bp, f, 'ref');
+      }
     }
     if ((mode === 'final' || mode === 'split') && finCanvas) {
-      W3.renderFrame(finCanvas, bp, f, 'final');
+      W3.renderFrame(finCanvas, bp, f, refThumbSrc ? 'ref' : 'final');
     }
     if (mode === 'diff' && diffCanvas) {
-      W3.renderFrame(diffCanvas, bp, f, 'diff');
+      if (refThumbSrc && refImg) {
+        const w = diffCanvas.width, h = diffCanvas.height;
+        const aCv = document.createElement('canvas'); aCv.width = w; aCv.height = h;
+        const bCv = document.createElement('canvas'); bCv.width = w; bCv.height = h;
+        drawCoverOnCanvas(aCv, refImg);
+        W3.renderFrame(bCv, bp, f, 'ref');
+        const aData = aCv.getContext('2d').getImageData(0, 0, w, h).data;
+        const bData = bCv.getContext('2d').getImageData(0, 0, w, h).data;
+        const dCtx = diffCanvas.getContext('2d');
+        const outImg = dCtx.createImageData(w, h);
+        const d = outImg.data;
+        let sum = 0;
+        for (let i = 0; i < d.length; i += 4) {
+          const dr = Math.abs(aData[i] - bData[i]);
+          const dg = Math.abs(aData[i + 1] - bData[i + 1]);
+          const db = Math.abs(aData[i + 2] - bData[i + 2]);
+          sum += dr + dg + db;
+          d[i] = Math.min(255, dr * 3);
+          d[i + 1] = Math.min(255, dg * 3);
+          d[i + 2] = Math.min(255, db * 3);
+          d[i + 3] = 255;
+        }
+        dCtx.putImageData(outImg, 0, 0);
+        const liveMae = sum / ((w * h) * 3);
+        if (el.diffTag) el.diffTag.textContent = 'REF vs 3D DIFF ×3 · MAE ' + liveMae.toFixed(1);
+      } else {
+        W3.renderFrame(diffCanvas, bp, f, 'diff');
+      }
     }
   }
 
@@ -655,27 +728,41 @@ const Studio = (() => {
       if (isProcedural()) {
         const W3 = window.CIWorld3D;
         const bp = state.compiledBlueprint;
+        const bpShot = window.CIEpisodes ? window.CIEpisodes.shotAtFrame(bp, state.cur) : null;
+        const refThumbSrc = bpShot && bpShot.refThumb ? bpShot.refThumb : '';
         const a = state.anchor || nearestAnchor(state.cur);
         const af = a ? a.frame : state.cur;
         const tmp = document.createElement('canvas');
         tmp.width = W; tmp.height = H;
         if (mode === 'ref') {
-          W3.renderFrame(out, bp, state.cur, 'ref');
+          if (refThumbSrc) {
+            const im = await loadImage(refThumbSrc);
+            drawCover(im, 0, W, H);
+          } else {
+            W3.renderFrame(out, bp, state.cur, 'ref');
+          }
         } else if (mode === 'final') {
-          W3.renderFrame(out, bp, state.cur, 'final');
+          W3.renderFrame(out, bp, state.cur, refThumbSrc ? 'ref' : 'final');
         } else if (mode === 'split') {
           const left = document.createElement('canvas'); left.width = W; left.height = H;
           const right = document.createElement('canvas'); right.width = W; right.height = H;
-          W3.renderFrame(left, bp, state.cur, 'ref');
-          W3.renderFrame(right, bp, state.cur, 'final');
-          ctx.drawImage(left, 0, 0);
-          ctx.drawImage(right, W, 0);
+          if (refThumbSrc) {
+            const im = await loadImage(refThumbSrc);
+            drawCover(im, 0, W, H);
+            W3.renderFrame(right, bp, state.cur, 'ref');
+            ctx.drawImage(right, W, 0);
+          } else {
+            W3.renderFrame(left, bp, state.cur, 'ref');
+            W3.renderFrame(right, bp, state.cur, 'final');
+            ctx.drawImage(left, 0, 0);
+            ctx.drawImage(right, W, 0);
+          }
           ctx.fillStyle = 'rgba(255,255,255,.18)';
           ctx.fillRect(W - 1, 0, 2, H);
           ctx.font = '600 22px -apple-system,Segoe UI,sans-serif';
-          ctx.fillStyle = 'rgba(255,255,255,.72)';
-          ctx.fillText('REFERENCE', 20, 38);
-          ctx.fillText('TRACED FINAL', W + 20, 38);
+          ctx.fillStyle = 'rgba(255,255,255,.78)';
+          ctx.fillText(refThumbSrc ? 'ORIGINAL REF VIDEO' : 'REFERENCE', 20, 38);
+          ctx.fillText(refThumbSrc ? 'LIVE 3D ENGINE' : 'TRACED FINAL', W + 20, 38);
         } else if (mode === 'diff') {
           W3.renderFrame(out, bp, state.cur, 'diff');
         } else if (mode === 'plate') {
@@ -892,6 +979,8 @@ const Studio = (() => {
       $('bpPresetEp1').addEventListener('click', () => loadPreset(window.CIEpisodes.EPISODE_1_BLUEPRINT));
       $('bpPresetEp2').addEventListener('click', () => loadPreset(window.CIEpisodes.EPISODE_2_BLUEPRINT));
       $('bpPresetEp3').addEventListener('click', () => loadPreset(window.CIEpisodes.EPISODE_3_TEMPLATE));
+      const bpParity = $('bpPresetParity');
+      if (bpParity) bpParity.addEventListener('click', () => loadPreset(window.CIEpisodes.REF_BENCHMARK_BLUEPRINT));
       $('bpDownloadBtn').addEventListener('click', () => {
         try {
           const parsed = JSON.parse(bpEditor.value);
@@ -1103,7 +1192,8 @@ const Studio = (() => {
 
     bind();
     const qm = params.get('mode');
-    const mode = ['ref', 'final', 'plate', 'split', 'diff'].includes(qm) ? qm : 'final';
+    const fallbackMode = (state.episodeCfg && state.episodeCfg.defaultMode) || 'final';
+    const mode = ['ref', 'final', 'plate', 'split', 'diff'].includes(qm) ? qm : fallbackMode;
     setMode(mode);
 
     let f = 0;

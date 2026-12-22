@@ -9,9 +9,10 @@ const CIEpisodes = require('./studio/ci-episode-schema.js');
 
 test('EPISODE_1_BLUEPRINT and EPISODE_2_BLUEPRINT compile deterministically with exact studio schema', () => {
   const specs = [
-    { bp: CIEpisodes.EPISODE_1_BLUEPRINT, id: 'captain-instant-ep1', shots: 24, frames: 1296 },
-    { bp: CIEpisodes.EPISODE_2_BLUEPRINT, id: 'captain-instant-ep2', shots: 18, frames: 972 },
-    { bp: CIEpisodes.EPISODE_3_TEMPLATE,  id: 'captain-instant-ep3', shots: 8,  frames: 432 },
+    { bp: CIEpisodes.EPISODE_1_BLUEPRINT,     id: 'captain-instant-ep1',    shots: 24, frames: 1296 },
+    { bp: CIEpisodes.EPISODE_2_BLUEPRINT,     id: 'captain-instant-ep2',    shots: 18, frames: 972 },
+    { bp: CIEpisodes.REF_BENCHMARK_BLUEPRINT, id: 'captain-instant-parity', shots: 12, frames: 648 },
+    { bp: CIEpisodes.EPISODE_3_TEMPLATE,      id: 'captain-instant-ep3',    shots: 8,  frames: 432 },
   ];
 
   for (const spec of specs) {
@@ -87,8 +88,8 @@ test('shotAtFrame and captionAtFrame resolve deterministically with clamping', (
   assert.equal(CIEpisodes.shotAtFrame(ep1, 999999).i, 23);
 });
 
-test('Generated 3D Episode 1 & Episode 2 JSON and JPEG assets exist on disk and are valid', () => {
-  for (const epId of ['captain-instant-ep1', 'captain-instant-ep2']) {
+test('Generated 3D Episode 1, Episode 2 & 1:1 Parity JSON and JPEG assets exist on disk and are valid', () => {
+  for (const epId of ['captain-instant-ep1', 'captain-instant-ep2', 'captain-instant-parity']) {
     const base = path.join(__dirname, 'studio', 'episodes', epId);
     const episode = JSON.parse(fs.readFileSync(path.join(base, 'episode.json'), 'utf8'));
     const frames = JSON.parse(fs.readFileSync(path.join(base, 'frames.json'), 'utf8'));
@@ -109,6 +110,11 @@ test('Generated 3D Episode 1 & Episode 2 JSON and JPEG assets exist on disk and 
       assert.ok(buf.length > 1500, `thumb too small (${buf.length}B): ${thumbFile}`);
       assert.equal(buf[0], 0xff, `not JPEG SOI: ${thumbFile}`);
       assert.equal(buf[1], 0xd8, `not JPEG SOI: ${thumbFile}`);
+      if (epId === 'captain-instant-parity') {
+        assert.ok(s.refThumb && s.refThumb.startsWith('/studio/thumbs/shot_'), `missing refThumb on parity shot ${s.i}`);
+        const refFile = path.join(__dirname, s.refThumb.replace(/^\//, ''));
+        assert.ok(fs.existsSync(refFile), `missing original reference thumb: ${refFile}`);
+      }
     }
 
     assert.equal(episode.worst.length, 12);

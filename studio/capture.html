@@ -42,6 +42,60 @@ window.captureWorstJpeg = function(epId, rankIdx) {
   window.CIWorld3D.renderWorstComposite(c, compiled, w);
   return c.toDataURL('image/jpeg', 0.88);
 };
+
+window.captureParitySheet = async function(startIdx, count) {
+  const bp = window.CIEpisodes.getBlueprint('captain-instant-parity');
+  const compiled = window.CIEpisodes.normalizeBlueprint(bp);
+  const slice = compiled.shots.slice(startIdx, startIdx + count);
+  const cols = 3;
+  const rows = Math.ceil(slice.length / cols);
+  const pw = 225, ph = 400; // each half-card (9:16)
+  const gapX = 18, gapY = 38, pad = 20, headerH = 26;
+  const pairW = pw * 2 + 4;
+  const canvas = document.createElement('canvas');
+  canvas.width = pad * 2 + cols * pairW + (cols - 1) * gapX;
+  canvas.height = pad * 2 + rows * (ph + headerH) + (rows - 1) * gapY;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#0c0d12';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  const loadImg = src => new Promise((res, rej) => {
+    const im = new Image();
+    im.onload = () => res(im);
+    im.onerror = rej;
+    im.src = src;
+  });
+
+  const tmp3d = document.createElement('canvas');
+  tmp3d.width = pw * 2;
+  tmp3d.height = ph * 2;
+
+  for (let k = 0; k < slice.length; k++) {
+    const s = slice[k];
+    const col = k % cols;
+    const row = Math.floor(k / cols);
+    const x0 = pad + col * (pairW + gapX);
+    const y0 = pad + row * (ph + headerH + gapY);
+
+    ctx.fillStyle = '#e8ecf4';
+    ctx.font = '700 13px system-ui, sans-serif';
+    ctx.fillText(s.label + '  (REF | 3D)', x0, y0 + 16);
+
+    const imgY = y0 + headerH;
+    // Left: actual original reference frame
+    const im = await loadImg(s.refThumb);
+    ctx.drawImage(im, x0, imgY, pw, ph);
+    // Right: live 3D engine frame
+    const midF = Math.floor((s.f0 + s.f1) / 2);
+    window.CIWorld3D.renderFrame(tmp3d, compiled, midF, 'ref');
+    ctx.drawImage(tmp3d, x0 + pw + 4, imgY, pw, ph);
+
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x0 - 0.5, imgY - 0.5, pairW + 1, ph + 1);
+  }
+  return canvas.toDataURL('image/png');
+};
 </script>
 </body>
 </html>

@@ -156,6 +156,7 @@
         "#ffd52e"
       ],
       "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_000.jpg",
+      "refThumb": "",
       "scene": 0,
       "set": "plaza_dusk",
       "label": "Plaza stance",
@@ -198,6 +199,7 @@
         "#ffd52e"
       ],
       "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_001.jpg",
+      "refThumb": "",
       "scene": 0,
       "set": "plaza_dusk",
       "label": "Hero hover over crowd",
@@ -240,6 +242,7 @@
         "#e58600"
       ],
       "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_002.jpg",
+      "refThumb": "",
       "scene": 0,
       "set": "avenue_crowd",
       "label": "Avenue crowd looks up",
@@ -282,6 +285,7 @@
         "#ffd52e"
       ],
       "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_003.jpg",
+      "refThumb": "",
       "scene": 0,
       "set": "plaza_dusk",
       "label": "Captain Instant close-up",
@@ -324,6 +328,7 @@
         "#161820"
       ],
       "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_004.jpg",
+      "refThumb": "",
       "scene": 1,
       "set": "intersection_golden",
       "label": "Volt blocks golden car",
@@ -366,6 +371,7 @@
         "#161820"
       ],
       "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_005.jpg",
+      "refThumb": "",
       "scene": 1,
       "set": "intersection_golden",
       "label": "Emerald Star & Captain",
@@ -408,6 +414,7 @@
         "#161820"
       ],
       "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_006.jpg",
+      "refThumb": "",
       "scene": 1,
       "set": "intersection_golden",
       "label": "Volt showboats in crosswalk",
@@ -450,6 +457,7 @@
         "#8c1d18"
       ],
       "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_007.jpg",
+      "refThumb": "",
       "scene": 2,
       "set": "league_stage",
       "label": "League of Greatness podium",
@@ -492,6 +500,7 @@
         "#8c1d18"
       ],
       "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_008.jpg",
+      "refThumb": "",
       "scene": 2,
       "set": "league_stage",
       "label": "Captain demoted from stage",
@@ -534,6 +543,7 @@
         "#ffd52e"
       ],
       "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_009.jpg",
+      "refThumb": "",
       "scene": 2,
       "set": "plaza_dusk",
       "label": "Orange briefcase merch table",
@@ -576,6 +586,7 @@
         "#9c968c"
       ],
       "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_010.jpg",
+      "refThumb": "",
       "scene": 2,
       "set": "hq_interior",
       "label": "Dark HQ ash pile",
@@ -618,6 +629,7 @@
         "#ffd52e"
       ],
       "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_011.jpg",
+      "refThumb": "",
       "scene": 3,
       "set": "plaza_dusk",
       "label": "Giant Red Mech arrives",
@@ -660,6 +672,7 @@
         "#ffd52e"
       ],
       "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_012.jpg",
+      "refThumb": "",
       "scene": 3,
       "set": "plaza_dusk",
       "label": "Mech towers over street",
@@ -702,6 +715,7 @@
         "#e58600"
       ],
       "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_013.jpg",
+      "refThumb": "",
       "scene": 3,
       "set": "avenue_crowd",
       "label": "Crowd scatters in panic",
@@ -744,6 +758,7 @@
         "#f51200"
       ],
       "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_014.jpg",
+      "refThumb": "",
       "scene": 4,
       "set": "rooftop_sunset",
       "label": "Orange helipad launch",
@@ -786,6 +801,7 @@
         "#9c968c"
       ],
       "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_015.jpg",
+      "refThumb": "",
       "scene": 4,
       "set": "hq_interior",
       "label": "Glowing cyan energy charge",
@@ -828,6 +844,7 @@
         "#f51200"
       ],
       "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_016.jpg",
+      "refThumb": "",
       "scene": 4,
       "set": "rooftop_sunset",
       "label": "Captain rockets off helipad",
@@ -870,6 +887,7 @@
         "#ffd52e"
       ],
       "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_017.jpg",
+      "refThumb": "",
       "scene": 5,
       "set": "plaza_dusk",
       "label": "Captain faces Giant Mech",
@@ -912,6 +930,7 @@
         "#ffd52e"
       ],
       "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_018.jpg",
+      "refThumb": "",
       "scene": 5,
       "set": "plaza_dusk",
       "label": "Instant shockwave punch",
@@ -954,6 +973,7 @@
         "#e58600"
       ],
       "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_019.jpg",
+      "refThumb": "",
       "scene": 5,
       "set": "avenue_crowd",
       "label": "Over-shoulder crowd cheers",
@@ -996,6 +1016,7 @@
         "#ffd52e"
       ],
       "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_020.jpg",
+      "refThumb": "",
       "scene": 5,
       "set": "plaza_dusk",
       "label": "Hero hovers high over crowd",
@@ -1038,6 +1059,7 @@
         "#8c1d18"
       ],
       "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_021.jpg",
+      "refThumb": "",
       "scene": 5,
       "set": "league_stage",
       "label": "Captain reclaims League podium",
@@ -1080,6 +1102,7 @@
         "#ffd52e"
       ],
       "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_022.jpg",
+      "refThumb": "",
       "scene": 5,
       "set": "plaza_dusk",
       "label": "Iconic Captain Instant smirk",
@@ -1122,6 +1145,7 @@
         "#ffd52e"
       ],
       "thumb": "/studio/episodes/captain-instant-ep1/thumbs/shot_023.jpg",
+      "refThumb": "",
       "scene": 5,
       "set": "plaza_dusk",
       "label": "Volt stuck at merch table",
