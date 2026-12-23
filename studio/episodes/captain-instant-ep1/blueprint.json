@@ -325,7 +325,9 @@
           0
         ],
         "fov": 62,
-        "panX": 1.2
+        "panX": 1.2,
+        "whipPan": 3.4,
+        "ease": "inOutQuint"
       },
       "props": [
         "gold_car"
@@ -786,7 +788,8 @@
           0
         ],
         "fov": 66,
-        "panX": 1.2
+        "arcDeg": 22,
+        "ease": "inOutCubic"
       },
       "actors": [
         {
@@ -825,17 +828,18 @@
       "label": "Glowing cyan energy charge",
       "cam": {
         "pos": [
-          0.3,
-          3.6,
-          5.2
+          0.28,
+          3.55,
+          5.05
         ],
         "target": [
-          0,
-          3.35,
+          0.05,
+          3.25,
           0
         ],
-        "fov": 56,
-        "pushZ": -0.3
+        "fov": 54,
+        "pushZ": -0.35,
+        "ease": "outCubic"
       },
       "props": [
         "energy_cube"
@@ -848,7 +852,7 @@
             0,
             0
           ],
-          "rotY": -0.15,
+          "rotY": -0.14,
           "face": "serious",
           "pose": "cube_charge",
           "cape": 0.8
@@ -887,7 +891,10 @@
           0
         ],
         "fov": 66,
-        "pushZ": -1
+        "pushZ": -1.4,
+        "arcDeg": -16,
+        "ease": "outExpo",
+        "speedLines": 0.62
       },
       "actors": [
         {
@@ -937,7 +944,9 @@
           -2.5
         ],
         "fov": 64,
-        "pushZ": -0.8
+        "pushZ": -0.8,
+        "arcDeg": 14,
+        "ease": "inOutCubic"
       },
       "actors": [
         {
@@ -997,7 +1006,11 @@
           -2.4
         ],
         "fov": 50,
-        "shake": 0.28
+        "shake": 0.28,
+        "roll": -0.04,
+        "freezeAt": 0.36,
+        "freezeDur": 0.14,
+        "speedLines": 0.78
       },
       "props": [
         "shockwave"
@@ -1050,31 +1063,32 @@
       "label": "Over-shoulder crowd cheers",
       "cam": {
         "pos": [
-          -1.9,
-          4.1,
-          6.2
+          -3.4,
+          6,
+          9.2
         ],
         "target": [
-          0.6,
-          2.2,
+          0.8,
+          2.4,
           -4
         ],
-        "fov": 46,
-        "pushZ": -0.4
+        "fov": 50,
+        "pushZ": -0.6,
+        "ease": "outCubic"
       },
       "crowd": true,
       "actors": [
         {
           "id": "captain",
           "pos": [
-            -1.2,
-            0.8,
-            3.2
+            -1.5,
+            0.9,
+            2.6
           ],
-          "rotY": 2.8,
+          "rotY": 2.75,
           "face": "smile",
-          "pose": "hero_hips",
-          "cape": 1
+          "pose": "victory_arms",
+          "cape": 1.1
         }
       ],
       "captions": [

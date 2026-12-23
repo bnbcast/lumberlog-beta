@@ -306,40 +306,79 @@ function createTextureLibrary(maxAniso) {
     }
   }, 1, 1, maxAniso);
 
-  /* 8. Fiery swirling golden-orange chest orb emblem (exact shot_040!) */
-  lib.chestEmblem = makeCanvasTex(256, 256, (ctx, w, h) => {
-    const g = ctx.createRadialGradient(w * 0.44, h * 0.38, 10, w * 0.5, h * 0.5, w * 0.52);
-    g.addColorStop(0, '#fff275');
-    g.addColorStop(0.28, '#ffb000');
-    g.addColorStop(0.68, '#eb7600');
-    g.addColorStop(1, '#a84200');
+  /* 8. Fiery swirling golden-orange molten chest orb emblem (512px, exact shot_040!) */
+  lib.chestEmblem = makeCanvasTex(512, 512, (ctx, w, h) => {
+    const g = ctx.createRadialGradient(w * 0.45, h * 0.38, 16, w * 0.5, h * 0.5, w * 0.52);
+    g.addColorStop(0, '#fff794');
+    g.addColorStop(0.26, '#ffc214');
+    g.addColorStop(0.62, '#f08200');
+    g.addColorStop(0.88, '#c25000');
+    g.addColorStop(1, '#5a1e00');
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
 
-    // Rich molten solar/plasma bands across orb (exact shot_040!)
-    ctx.strokeStyle = 'rgba(255,244,138,0.68)';
-    ctx.lineWidth = 18;
-    ctx.beginPath(); ctx.moveTo(-10, 96); ctx.bezierCurveTo(85, 65, 165, 138, 266, 106); ctx.stroke();
-    ctx.strokeStyle = 'rgba(180,68,0,0.48)';
+    // Organic molten solar plasma ribbons across the disc (exact shot_040!)
+    ctx.lineCap = 'round';
+    const bands = [
+      { y: 132, c: 'rgba(255,248,162,0.58)', lw: 26, amp: 24 },
+      { y: 196, c: 'rgba(204,84,0,0.46)',    lw: 24, amp: 28 },
+      { y: 256, c: 'rgba(255,232,96,0.62)',  lw: 30, amp: 26 },
+      { y: 318, c: 'rgba(186,68,0,0.48)',    lw: 24, amp: 24 },
+      { y: 376, c: 'rgba(255,216,74,0.52)',  lw: 22, amp: 20 }
+    ];
+    for (const b of bands) {
+      ctx.strokeStyle = b.c;
+      ctx.lineWidth = b.lw;
+      ctx.beginPath();
+      ctx.moveTo(-16, b.y);
+      ctx.bezierCurveTo(w * 0.30, b.y - b.amp, w * 0.68, b.y + b.amp, w + 16, b.y - b.amp * 0.35);
+      ctx.stroke();
+    }
+    // Subtle specular dome sheen on upper-left quadrant
+    const sheen = ctx.createRadialGradient(w * 0.38, h * 0.28, 6, w * 0.38, h * 0.28, w * 0.28);
+    sheen.addColorStop(0, 'rgba(255,255,220,0.42)');
+    sheen.addColorStop(1, 'rgba(255,255,220,0)');
+    ctx.fillStyle = sheen;
+    ctx.fillRect(0, 0, w, h);
+
+    // Crisp dark beveled outer rim
+    ctx.strokeStyle = 'rgba(34,12,0,0.72)';
     ctx.lineWidth = 14;
-    ctx.beginPath(); ctx.moveTo(-10, 140); ctx.bezierCurveTo(90, 118, 165, 175, 266, 148); ctx.stroke();
-    ctx.strokeStyle = 'rgba(255,222,82,0.52)';
-    ctx.lineWidth = 12;
-    ctx.beginPath(); ctx.moveTo(-10, 185); ctx.bezierCurveTo(95, 160, 165, 210, 266, 182); ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(w / 2, h / 2, w / 2 - 7, 0, Math.PI * 2);
+    ctx.stroke();
   }, 1, 1, maxAniso);
 
-  /* 8b. Segmented orange armor texture for Captain Instant boots & gauntlets (shot_000, shot_080) */
-  lib.orangeArmor = makeCanvasTex(256, 256, (ctx, w, h) => {
+  /* 8b. Segmented beveled orange armor texture for Captain Instant boots & gauntlets (512px!) */
+  lib.orangeArmor = makeCanvasTex(512, 512, (ctx, w, h) => {
     const g = ctx.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, '#f28b00');
-    g.addColorStop(0.5, '#dd7600');
-    g.addColorStop(1, '#ba5900');
+    g.addColorStop(0, '#f89208');
+    g.addColorStop(0.48, '#e27800');
+    g.addColorStop(1, '#b65400');
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
-    // Crisp dark armor panel seams (exact shot_000 & shot_080 boot grid!)
-    ctx.strokeStyle = '#331500';
-    ctx.lineWidth = 5;
-    ctx.strokeRect(3, 3, w - 6, h - 6);
+
+    // Subtle vertical metallic sheen gradient across plates
+    const mg = ctx.createLinearGradient(0, 0, w, 0);
+    mg.addColorStop(0, 'rgba(0,0,0,0.14)');
+    mg.addColorStop(0.28, 'rgba(255,224,140,0.16)');
+    mg.addColorStop(0.55, 'rgba(255,240,180,0.06)');
+    mg.addColorStop(1, 'rgba(0,0,0,0.16)');
+    ctx.fillStyle = mg;
+    ctx.fillRect(0, 0, w, h);
+
+    // Highlight bevel lines directly below each armor seam
+    ctx.strokeStyle = 'rgba(255,220,130,0.42)';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(10, h * 0.36 + 6); ctx.lineTo(w - 10, h * 0.36 + 6);
+    ctx.moveTo(10, h * 0.72 + 6); ctx.lineTo(w - 10, h * 0.72 + 6);
+    ctx.stroke();
+
+    // Crisp recessed dark-umber armor panel grooves (exact shot_000 & shot_080!)
+    ctx.strokeStyle = '#2b1000';
+    ctx.lineWidth = 9;
+    ctx.strokeRect(5, 5, w - 10, h - 10);
     ctx.beginPath();
     ctx.moveTo(0, h * 0.36); ctx.lineTo(w, h * 0.36);
     ctx.moveTo(0, h * 0.72); ctx.lineTo(w, h * 0.72);
@@ -347,13 +386,14 @@ function createTextureLibrary(maxAniso) {
     ctx.stroke();
   }, 1, 1, maxAniso);
 
-  /* 8c. Pure jet-black Captain suit with subtle dark-bronze piping (shot_000, shot_040) */
+  /* 8c. True obsidian pitch-black Captain suit with ultra-subtle dark seam contour (zero grey wash!) */
   lib.captainSuit = makeCanvasTex(256, 256, (ctx, w, h) => {
-    ctx.fillStyle = '#020203';
+    ctx.fillStyle = '#010102';
     ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = '#241404';
-    ctx.fillRect(0, 12, w, 4);
-    ctx.fillRect(0, h - 12, w, 3);
+    // Whisper-subtle dark bronze waistband & collar seam only visible up close
+    ctx.fillStyle = '#140a02';
+    ctx.fillRect(0, 8, w, 3);
+    ctx.fillRect(0, h - 9, w, 3);
   }, 1, 1, maxAniso);
 
   /* 8d. Lush leafy Roblox foliage texture (shot_000, shot_001, shot_020, shot_045) */
@@ -470,32 +510,32 @@ function createTextureLibrary(maxAniso) {
 
   lib.skySunset = makeCanvasTex(512, 512, (ctx, w, h) => {
     const g = ctx.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0.0, '#231d32');
+    g.addColorStop(0.0, '#221e34');
     g.addColorStop(0.28, '#46283e');
     g.addColorStop(0.46, '#943548');
     g.addColorStop(0.58, '#e84434');
     g.addColorStop(0.66, '#ff6a26');
-    g.addColorStop(0.74, '#240c10');
-    g.addColorStop(1.0, '#090508');
+    g.addColorStop(0.74, '#220b10');
+    g.addColorStop(1.0, '#070408');
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
 
     // Rich layered sunset cumulus & glowing crimson-magenta cloud bands (exact shot_075!)
-    for (let i = 0; i < 42; i++) {
+    for (let i = 0; i < 44; i++) {
       const cx = (i * 73) % w;
       const cy = h * 0.16 + ((i * 39) % (h * 0.42));
       const rx = 44 + (i % 5) * 26;
       const ry = 16 + (i % 4) * 11;
       const cg = ctx.createRadialGradient(cx, cy - ry * 0.2, 4, cx, cy, rx);
       if (i % 3 === 0) {
-        cg.addColorStop(0, 'rgba(255,172,134,0.72)');
-        cg.addColorStop(0.55, 'rgba(182,86,88,0.42)');
+        cg.addColorStop(0, 'rgba(255,172,134,0.74)');
+        cg.addColorStop(0.55, 'rgba(182,86,88,0.44)');
       } else if (i % 3 === 1) {
         cg.addColorStop(0, 'rgba(242,56,92,0.72)');
-        cg.addColorStop(0.6, 'rgba(128,28,58,0.36)');
+        cg.addColorStop(0.6, 'rgba(128,28,58,0.38)');
       } else {
         cg.addColorStop(0, 'rgba(220,145,120,0.62)');
-        cg.addColorStop(0.6, 'rgba(85,48,66,0.30)');
+        cg.addColorStop(0.6, 'rgba(85,48,66,0.32)');
       }
       cg.addColorStop(1, 'rgba(40,20,35,0)');
       ctx.fillStyle = cg;
@@ -503,108 +543,219 @@ function createTextureLibrary(maxAniso) {
     }
   }, 1, 1, maxAniso);
 
-  /* 12. Exact Bold Roblox Face Decals (larger, crisp, matched directly to shot_000..shot_080!) */
+  /* 12. Hand-Painted 512px Roblox Expression Decals (crisp brow/teeth shading & exact ref proportions!) */
   lib.faces = {};
   const exprs = ['angry_teeth', 'smirk', 'frown', 'smile', 'smile_girl', 'shocked', 'serious'];
   for (const expr of exprs) {
-    lib.faces[expr] = makeCanvasTex(256, 256, (ctx, w, h) => {
+    lib.faces[expr] = makeCanvasTex(512, 512, (ctx, w, h) => {
       ctx.clearRect(0, 0, w, h);
-      const eyeL = 90, eyeR = 166, eyeY = 104;
+      const cx = 256;
+      const eyeL = 192, eyeR = 320, eyeY = 216;
+
+      // Helper for sleek glossy Roblox eye ovals with soft micro-glint
+      function drawRobloxEye(x, y, rx, ry, ink, glintAlpha) {
+        ctx.fillStyle = ink || '#18100c';
+        ctx.beginPath();
+        ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+        if (glintAlpha > 0) {
+          ctx.fillStyle = `rgba(255,248,236,${glintAlpha})`;
+          ctx.beginPath();
+          ctx.ellipse(x - rx * 0.28, y - ry * 0.30, rx * 0.24, ry * 0.20, -0.25, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
 
       if (expr === 'angry_teeth') {
-        // Intense red glowing blush across eyes & brows (exact shot_000!)
-        const rg = ctx.createRadialGradient(128, 102, 12, 128, 102, 86);
-        rg.addColorStop(0, 'rgba(255,36,24,0.62)');
-        rg.addColorStop(0.55, 'rgba(255,48,30,0.28)');
-        rg.addColorStop(1, 'rgba(255,40,20,0)');
+        // Soft luminous crimson anger blush blooming across eyes & upper cheeks (exact shot_000!)
+        const rg = ctx.createRadialGradient(cx, 208, 22, cx, 208, 178);
+        rg.addColorStop(0, 'rgba(255,34,22,0.52)');
+        rg.addColorStop(0.55, 'rgba(255,44,26,0.22)');
+        rg.addColorStop(1, 'rgba(255,36,18,0)');
         ctx.fillStyle = rg;
         ctx.fillRect(0, 0, w, h);
 
-        ctx.fillStyle = '#0e0b0c';
-        ctx.beginPath(); ctx.ellipse(eyeL, eyeY + 8, 12, 19, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.ellipse(eyeR, eyeY + 8, 12, 19, 0, 0, Math.PI * 2); ctx.fill();
-        // Steep sharp V-brows
-        ctx.strokeStyle = '#0e0b0c'; ctx.lineWidth = 12; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(64, 72); ctx.lineTo(114, 96); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(192, 72); ctx.lineTo(142, 96); ctx.stroke();
-        // Bold clenched white teeth box (exact shot_000 & shot_030!)
-        ctx.fillStyle = '#ffffff';
-        ctx.strokeStyle = '#0e0b0c'; ctx.lineWidth = 9;
+        // Closer-set fierce oval eyes tucked directly under furrowed brows
+        drawRobloxEye(eyeL + 6, eyeY + 12, 20, 32, '#140c0b', 0.16);
+        drawRobloxEye(eyeR - 6, eyeY + 12, 20, 32, '#140c0b', 0.16);
+
+        // Thick hand-painted furrowed V-brows with slight underside shading
+        ctx.strokeStyle = 'rgba(130,22,12,0.30)';
+        ctx.lineWidth = 28;
+        ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(140, 152); ctx.lineTo(234, 198); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(372, 152); ctx.lineTo(278, 198); ctx.stroke();
+
+        ctx.strokeStyle = '#140c0b';
+        ctx.lineWidth = 22;
+        ctx.beginPath(); ctx.moveTo(140, 148); ctx.lineTo(234, 194); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(372, 148); ctx.lineTo(278, 194); ctx.stroke();
+
+        // Compact crisp rounded clenched-teeth box with subtle ivory shading (exact shot_000 & shot_030!)
+        const tx = 162, ty = 294, tw = 188, th = 78;
+        const tg = ctx.createLinearGradient(0, ty, 0, ty + th);
+        tg.addColorStop(0, '#ffffff');
+        tg.addColorStop(0.48, '#f8f6f2');
+        tg.addColorStop(0.52, '#e4e0dc');
+        tg.addColorStop(1, '#ffffff');
+        ctx.fillStyle = tg;
+        ctx.strokeStyle = '#140c0b';
+        ctx.lineWidth = 14;
         ctx.beginPath();
-        ctx.roundRect(74, 148, 108, 44, 9);
-        ctx.fill(); ctx.stroke();
-        ctx.lineWidth = 5;
-        ctx.beginPath(); ctx.moveTo(78, 170); ctx.lineTo(178, 170); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(110, 150); ctx.lineTo(110, 190); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(146, 150); ctx.lineTo(146, 190); ctx.stroke();
-      } else if (expr === 'smirk') {
-        // Exact shot_040 iconic tall oval eyes, cocked left brow, wide curved smirk!
-        ctx.fillStyle = '#1b110c';
-        ctx.beginPath(); ctx.ellipse(eyeL + 2, eyeY + 6, 13, 21, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.ellipse(eyeR - 2, eyeY - 2, 14, 24, 0, 0, Math.PI * 2); ctx.fill();
-        // Cocked angled brow touching top of left eye
-        ctx.strokeStyle = '#1b110c'; ctx.lineWidth = 11; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(66, 80); ctx.lineTo(112, 90); ctx.stroke();
-        // Bold smooth wide smile
-        ctx.lineWidth = 13;
-        ctx.beginPath();
-        ctx.moveTo(74, 156);
-        ctx.quadraticCurveTo(128, 206, 184, 152);
+        ctx.roundRect(tx, ty, tw, th, 20);
+        ctx.fill();
         ctx.stroke();
-      } else if (expr === 'smile' || expr === 'smile_girl') {
-        ctx.fillStyle = '#120e0d';
-        ctx.beginPath(); ctx.ellipse(eyeL, eyeY + 2, 12, 19, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.ellipse(eyeR, eyeY + 2, 12, 19, 0, 0, Math.PI * 2); ctx.fill();
-        if (expr === 'smile_girl') {
-          ctx.strokeStyle = '#120e0d'; ctx.lineWidth = 7; ctx.lineCap = 'round';
-          ctx.beginPath(); ctx.moveTo(70, eyeY - 14); ctx.quadraticCurveTo(90, eyeY - 26, 110, eyeY - 14); ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(146, eyeY - 14); ctx.quadraticCurveTo(166, eyeY - 26, 186, eyeY - 14); ctx.stroke();
-        }
-        ctx.strokeStyle = '#120e0d'; ctx.lineWidth = 12; ctx.lineCap = 'round';
+
+        // Subtle soft shaded tooth divisions (realistic clenched grit, not stark thick black grid)
+        ctx.strokeStyle = 'rgba(26,20,20,0.72)';
+        ctx.lineWidth = 7;
+        ctx.beginPath(); ctx.moveTo(tx + 10, ty + th * 0.5); ctx.lineTo(tx + tw - 10, ty + th * 0.5); ctx.stroke();
+        ctx.strokeStyle = 'rgba(54,46,46,0.48)';
+        ctx.lineWidth = 5;
         ctx.beginPath();
-        ctx.moveTo(80, 152);
-        ctx.quadraticCurveTo(128, 198, 176, 152);
+        ctx.moveTo(tx + tw * 0.30, ty + 8); ctx.lineTo(tx + tw * 0.30, ty + th - 8);
+        ctx.moveTo(tx + tw * 0.50, ty + 8); ctx.lineTo(tx + tw * 0.50, ty + th - 8);
+        ctx.moveTo(tx + tw * 0.70, ty + 8); ctx.lineTo(tx + tw * 0.70, ty + th - 8);
+        ctx.stroke();
+      } else if (expr === 'smirk') {
+        // Exact shot_040 iconic Captain Instant smirk: closer sleek espresso ovals, cocked left brow, compact confident U-smirk!
+        drawRobloxEye(202, 224, 21, 34, '#24140d', 0.14);
+        drawRobloxEye(310, 214, 22, 38, '#24140d', 0.14);
+
+        // Thick sculpted cocked brow crease directly capping the left eye (exact shot_040!)
+        ctx.strokeStyle = '#24140d';
+        ctx.lineWidth = 22;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(156, 178);
+        ctx.quadraticCurveTo(192, 186, 228, 196);
+        ctx.stroke();
+
+        // Compact smooth confident curved smirk (tapered organic calligraphic stroke, exact shot_040!)
+        ctx.fillStyle = '#24140d';
+        ctx.beginPath();
+        ctx.moveTo(170, 326);
+        ctx.quadraticCurveTo(256, 392, 344, 322);
+        ctx.quadraticCurveTo(348, 336, 336, 346);
+        ctx.quadraticCurveTo(256, 414, 178, 348);
+        ctx.quadraticCurveTo(166, 338, 170, 326);
+        ctx.closePath();
+        ctx.fill();
+      } else if (expr === 'smile' || expr === 'smile_girl') {
+        if (expr === 'smile_girl') {
+          // Subtle warm rosy cheek tint for Emerald Star (shot_045!)
+          for (const bx of [154, 358]) {
+            const bg = ctx.createRadialGradient(bx, 274, 4, bx, 274, 42);
+            bg.addColorStop(0, 'rgba(255,112,118,0.28)');
+            bg.addColorStop(1, 'rgba(255,112,118,0)');
+            ctx.fillStyle = bg;
+            ctx.fillRect(bx - 44, 230, 88, 88);
+          }
+        }
+        drawRobloxEye(eyeL, eyeY + 4, 21, 34, '#18100d', expr === 'smile_girl' ? 0.42 : 0.16);
+        drawRobloxEye(eyeR, eyeY + 4, 21, 34, '#18100d', expr === 'smile_girl' ? 0.42 : 0.16);
+        if (expr === 'smile_girl') {
+          // Delicate feminine Roblox upper lashes & subtle brow arcs
+          ctx.strokeStyle = '#18100d';
+          ctx.lineWidth = 11;
+          ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(156, eyeY - 22); ctx.quadraticCurveTo(192, eyeY - 46, 226, eyeY - 24); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(286, eyeY - 24); ctx.quadraticCurveTo(320, eyeY - 46, 356, eyeY - 22); ctx.stroke();
+          // Outer lash flicks
+          ctx.lineWidth = 9;
+          ctx.beginPath(); ctx.moveTo(170, eyeY - 8); ctx.lineTo(148, eyeY - 18); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(342, eyeY - 8); ctx.lineTo(364, eyeY - 18); ctx.stroke();
+        }
+        ctx.strokeStyle = '#18100d';
+        ctx.lineWidth = 20;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(174, 306);
+        ctx.quadraticCurveTo(cx, 378, 338, 306);
         ctx.stroke();
       } else if (expr === 'frown') {
         // Exact shot_020 annoyed frown
-        ctx.fillStyle = '#120e0d';
-        ctx.beginPath(); ctx.ellipse(eyeL + 4, eyeY + 4, 10, 15, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.ellipse(eyeR - 4, eyeY + 4, 10, 15, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#120e0d'; ctx.lineWidth = 10; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(74, 82); ctx.lineTo(110, 92); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(182, 82); ctx.lineTo(146, 92); ctx.stroke();
+        drawRobloxEye(eyeL + 10, eyeY + 8, 18, 28, '#160f0d', 0.12);
+        drawRobloxEye(eyeR - 10, eyeY + 8, 18, 28, '#160f0d', 0.12);
+        ctx.strokeStyle = '#160f0d';
+        ctx.lineWidth = 18;
+        ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(158, 166); ctx.lineTo(226, 184); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(354, 166); ctx.lineTo(286, 184); ctx.stroke();
         ctx.beginPath();
-        ctx.moveTo(88, 176);
-        ctx.quadraticCurveTo(128, 146, 168, 176);
+        ctx.moveTo(192, 344);
+        ctx.quadraticCurveTo(cx, 298, 320, 344);
         ctx.stroke();
       } else if (expr === 'shocked') {
-        ctx.fillStyle = '#120e0d';
-        ctx.beginPath(); ctx.ellipse(eyeL, eyeY + 2, 12, 18, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.ellipse(eyeR, eyeY + 2, 12, 18, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#120e0d'; ctx.lineWidth = 10; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(72, 74); ctx.quadraticCurveTo(90, 58, 110, 74); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(146, 74); ctx.quadraticCurveTo(166, 58, 184, 74); ctx.stroke();
-        ctx.fillStyle = '#120e0d';
-        ctx.beginPath(); ctx.ellipse(128, 166, 22, 28, 0, 0, Math.PI * 2); ctx.fill();
+        drawRobloxEye(eyeL, eyeY + 4, 21, 34, '#160f0d', 0.22);
+        drawRobloxEye(eyeR, eyeY + 4, 21, 34, '#160f0d', 0.22);
+        ctx.strokeStyle = '#160f0d';
+        ctx.lineWidth = 18;
+        ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(152, 152); ctx.quadraticCurveTo(eyeL, 120, 226, 152); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(286, 152); ctx.quadraticCurveTo(eyeR, 120, 360, 152); ctx.stroke();
+        ctx.fillStyle = '#160f0d';
+        ctx.beginPath(); ctx.ellipse(cx, 332, 38, 48, 0, 0, Math.PI * 2); ctx.fill();
       } else {
-        // serious (exact shot_055 & shot_080!)
-        ctx.fillStyle = '#120e0d';
-        ctx.beginPath(); ctx.ellipse(eyeL + 4, eyeY + 4, 10, 15, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.ellipse(eyeR - 4, eyeY + 4, 10, 15, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#120e0d'; ctx.lineWidth = 10; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(76, 84); ctx.lineTo(110, 88); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(180, 84); ctx.lineTo(146, 88); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(96, 162); ctx.quadraticCurveTo(128, 156, 160, 162); ctx.stroke();
+        // serious / deadpan (exact shot_080 & shot_055: clean compact classic eyes, no angry V-brows, short straight/subtle mouth!)
+        drawRobloxEye(202, 222, 17, 27, '#18100d', 0.10);
+        drawRobloxEye(310, 222, 17, 27, '#18100d', 0.10);
+        ctx.strokeStyle = '#18100d';
+        ctx.lineWidth = 17;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(212, 314);
+        ctx.quadraticCurveTo(cx, 306, 300, 314);
+        ctx.stroke();
       }
     }, 1, 1, maxAniso);
   }
 
-  /* 13. Soft radial contact shadow */
+  /* 13. Soft radial contact shadow + directional cast shadow + volumetric halo/cone/edge-AO textures */
   lib.contactShadow = makeCanvasTex(128, 128, (ctx, w, h) => {
     const g = ctx.createRadialGradient(w / 2, h / 2, 6, w / 2, h / 2, w / 2);
-    g.addColorStop(0, 'rgba(0,0,0,0.78)');
-    g.addColorStop(0.6, 'rgba(0,0,0,0.28)');
+    g.addColorStop(0, 'rgba(0,0,0,0.84)');
+    g.addColorStop(0.55, 'rgba(0,0,0,0.34)');
     g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+  }, 1, 1, 1);
+
+  lib.dirShadow = makeCanvasTex(128, 128, (ctx, w, h) => {
+    const g = ctx.createRadialGradient(w * 0.5, h * 0.5, 4, w * 0.5, h * 0.5, w * 0.48);
+    g.addColorStop(0, 'rgba(0,0,0,0.62)');
+    g.addColorStop(0.52, 'rgba(0,0,0,0.28)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+  }, 1, 1, 1);
+
+  lib.volumetricHalo = makeCanvasTex(256, 256, (ctx, w, h) => {
+    const g = ctx.createRadialGradient(w / 2, h / 2, 2, w / 2, h / 2, w / 2);
+    g.addColorStop(0.0, 'rgba(255,255,255,1.0)');
+    g.addColorStop(0.18, 'rgba(255,255,255,0.72)');
+    g.addColorStop(0.45, 'rgba(255,255,255,0.26)');
+    g.addColorStop(0.78, 'rgba(255,255,255,0.06)');
+    g.addColorStop(1.0, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+  }, 1, 1, 1);
+
+  lib.lightCone = makeCanvasTex(64, 256, (ctx, w, h) => {
+    const g = ctx.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0.0, 'rgba(255,255,255,0.62)');
+    g.addColorStop(0.30, 'rgba(255,255,255,0.28)');
+    g.addColorStop(0.75, 'rgba(255,255,255,0.08)');
+    g.addColorStop(1.0, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+  }, 1, 1, 1);
+
+  lib.edgeAO = makeCanvasTex(16, 128, (ctx, w, h) => {
+    const g = ctx.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0.0, 'rgba(0,0,0,0.68)');
+    g.addColorStop(0.35, 'rgba(0,0,0,0.32)');
+    g.addColorStop(1.0, 'rgba(0,0,0,0)');
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
   }, 1, 1, 1);
@@ -613,36 +764,88 @@ function createTextureLibrary(maxAniso) {
 }
 
 /* ============================================================================
- * SCULPTED 1:1 ROBLOX HAIR & HEAD GEOMETRY (Zero skinny cones / zero box ears!)
+ * SCULPTED 1:1 ROBLOX R6 BEVELED HEAD, BODY & LAYERED HAIR GEOMETRY
  * ============================================================================ */
-function createRobloxHeadGeometry() {
-  // Authentic Roblox R6 rounded cylinder head via LatheGeometry
-  const pts = [
-    new THREE.Vector2(0.0, 0.0),
-    new THREE.Vector2(0.45, 0.0),
-    new THREE.Vector2(0.58, 0.08),
-    new THREE.Vector2(0.62, 0.22),
-    new THREE.Vector2(0.62, 0.96),
-    new THREE.Vector2(0.58, 1.10),
-    new THREE.Vector2(0.45, 1.18),
-    new THREE.Vector2(0.0, 1.18)
-  ];
-  return new THREE.LatheGeometry(pts, 28);
+const BEVEL_BOX_CACHE = new Map();
+
+/**
+ * Creates a smooth subtly-beveled Roblox R6 box while keeping exact planar UVs (0..1)
+ * so suit/armor textures map cleanly with authentic edge catch-lights.
+ */
+function createBeveledBoxGeometry(w, h, d, radius = 0.055, segs = 4) {
+  const key = `${w.toFixed(3)}_${h.toFixed(3)}_${d.toFixed(3)}_${radius.toFixed(3)}_${segs}`;
+  if (BEVEL_BOX_CACHE.has(key)) return BEVEL_BOX_CACHE.get(key);
+
+  const geo = new THREE.BoxGeometry(w, h, d, segs, segs, segs);
+  const pos = geo.attributes.position;
+  const r = Math.min(radius, w * 0.24, h * 0.24, d * 0.24);
+  const hx = w * 0.5 - r;
+  const hy = h * 0.5 - r;
+  const hz = d * 0.5 - r;
+
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i);
+    const y = pos.getY(i);
+    const z = pos.getZ(i);
+    const cx = Math.max(-hx, Math.min(hx, x));
+    const cy = Math.max(-hy, Math.min(hy, y));
+    const cz = Math.max(-hz, Math.min(hz, z));
+    let dx = x - cx;
+    let dy = y - cy;
+    let dz = z - cz;
+    const len = Math.hypot(dx, dy, dz);
+    if (len > 1e-6) {
+      const s = r / len;
+      pos.setXYZ(i, cx + dx * s, cy + dy * s, cz + dz * s);
+    }
+  }
+  geo.computeVertexNormals();
+  BEVEL_BOX_CACHE.set(key, geo);
+  return geo;
 }
 
-/* Create a smooth sculpted curved hair lock (rounded tapered blade, NOT a pointy cone!) */
+function createRobloxHeadGeometry() {
+  // Exact Roblox R6 pill-cylinder bevel profile (smooth crown & curved jawline, 36 radial segs!)
+  const R = 0.625;
+  const H = 1.20;
+  const bevel = 0.21;
+  const pts = [new THREE.Vector2(0.0, 0.0)];
+  // Bottom jawline bevel curve
+  const steps = 6;
+  for (let i = 0; i <= steps; i++) {
+    const ang = -Math.PI * 0.5 + (i / steps) * (Math.PI * 0.5);
+    const rx = (R - bevel) + Math.cos(ang) * bevel;
+    const ry = bevel + Math.sin(ang) * bevel;
+    pts.push(new THREE.Vector2(Math.max(0.001, rx), ry));
+  }
+  // Subtle organic mid-cheek fullness
+  pts.push(new THREE.Vector2(R + 0.008, H * 0.50));
+  // Top crown bevel curve
+  for (let i = 0; i <= steps; i++) {
+    const ang = (i / steps) * (Math.PI * 0.5);
+    const rx = (R - bevel) + Math.cos(ang) * bevel;
+    const ry = (H - bevel) + Math.sin(ang) * bevel;
+    pts.push(new THREE.Vector2(Math.max(0.001, rx), ry));
+  }
+  pts.push(new THREE.Vector2(0.0, H));
+  const geo = new THREE.LatheGeometry(pts, 36);
+  geo.computeVertexNormals();
+  return geo;
+}
+
+/* Smooth sculpted curved hair lock (thick rounded tapered Roblox Trecky blade) */
 function createHairLockGeo() {
-  const geo = new THREE.SphereGeometry(0.5, 14, 10);
+  const geo = new THREE.SphereGeometry(0.5, 16, 12);
   const pos = geo.attributes.position;
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i);
     const y = pos.getY(i); // -0.5..+0.5
     const z = pos.getZ(i);
     const t = (y + 0.5); // 0 at root -> 1 at tip
-    const taper = 1.0 - t * 0.58;
-    const bendX = t * t * 0.34;
-    const bendZ = -t * t * 0.16;
-    pos.setXYZ(i, x * taper + bendX, y * 1.45, z * taper * 0.82 + bendZ);
+    const taper = 1.0 - t * t * 0.62;
+    const bendX = t * t * 0.30;
+    const bendZ = -t * t * 0.14;
+    pos.setXYZ(i, x * taper + bendX, y * 1.42, z * taper * 0.84 + bendZ);
   }
   geo.computeVertexNormals();
   return geo;
@@ -650,97 +853,150 @@ function createHairLockGeo() {
 
 const SHARED_HAIR_LOCK_GEO = createHairLockGeo();
 
-function buildRobloxHair(colorHex, emissiveHex, emissiveInt, style) {
+function buildRobloxHair(colorHex, emissiveHex, emissiveInt, style, specColorHex) {
   const group = new THREE.Group();
-  const mat = new THREE.MeshStandardMaterial({
+  const baseColor = new THREE.Color(colorHex);
+  const specTint = specColorHex != null
+    ? new THREE.Color(specColorHex)
+    : baseColor.clone().lerp(new THREE.Color(0xffffff), 0.35);
+
+  // Tinted physical specular eliminates the washed-out pale-pink forehead glare band!
+  const mat = new THREE.MeshPhysicalMaterial({
     color: colorHex,
     emissive: emissiveHex || 0x000000,
     emissiveIntensity: emissiveInt || 0,
-    roughness: 0.28,
-    metalness: 0.06,
-    envMapIntensity: 0.32
+    roughness: 0.44,
+    metalness: 0.0,
+    specularIntensity: 0.18,
+    specularColor: specTint,
+    envMapIntensity: 0.04
   });
 
   if (style === 'long_blonde') {
-    // Exact shot_045 Emerald Star lush golden-blonde flowing parted Roblox hair!
-    const dome = new THREE.Mesh(new THREE.SphereGeometry(0.70, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.55), mat);
+    // Exact shot_045 Emerald Star lush golden-blonde flowing parted Roblox hair (100% scalp coverage, clear brows!)
+    mat.roughness = 0.40;
+    mat.specularIntensity = 0.24;
+
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(0.74, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.49), mat);
     dome.position.set(0, 0.86, -0.02);
-    dome.scale.set(1.04, 0.72, 1.06);
+    dome.scale.set(1.03, 0.74, 1.05);
     group.add(dome);
 
-    // Swept parted front curtains framing cheeks cleanly above eyes
-    const curtainGeo = new THREE.CylinderGeometry(0.24, 0.34, 1.48, 10);
+    // Smooth tapered front side curtains framing cheeks cleanly past shoulders
+    const curtainGeo = new THREE.CylinderGeometry(0.24, 0.34, 1.52, 14);
     const curL = new THREE.Mesh(curtainGeo, mat);
-    curL.position.set(-0.56, 0.32, 0.18);
-    curL.rotation.set(-0.08, 0.12, -0.18);
-    curL.scale.set(0.85, 1.0, 1.15);
+    curL.position.set(-0.56, 0.30, 0.16);
+    curL.rotation.set(-0.08, 0.10, -0.15);
+    curL.scale.set(0.88, 1.0, 1.14);
     const curR = new THREE.Mesh(curtainGeo, mat);
-    curR.position.set(0.56, 0.32, 0.18);
-    curR.rotation.set(-0.08, -0.12, 0.18);
-    curR.scale.set(0.85, 1.0, 1.15);
+    curR.position.set(0.56, 0.30, 0.16);
+    curR.rotation.set(-0.08, -0.10, 0.15);
+    curR.scale.set(0.88, 1.0, 1.14);
     group.add(curL, curR);
 
     // Full flowing back hair curtain
-    const back = new THREE.Mesh(new THREE.CylinderGeometry(0.66, 0.84, 1.65, 16, 1, false, Math.PI * 0.6, Math.PI * 0.8), mat);
-    back.position.set(0, 0.24, -0.08);
+    const back = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.86, 1.68, 18, 1, false, Math.PI * 0.56, Math.PI * 0.88), mat);
+    back.position.set(0, 0.22, -0.08);
     group.add(back);
-    const backFill = new THREE.Mesh(new THREE.BoxGeometry(1.26, 1.55, 0.36), mat);
-    backFill.position.set(0, 0.28, -0.52);
+    const backFill = new THREE.Mesh(createBeveledBoxGeometry(1.26, 1.56, 0.38, 0.08, 3), mat);
+    backFill.position.set(0, 0.26, -0.50);
     group.add(backFill);
 
-    // Soft swept upper brow bangs parting cleanly at center
+    // Clean center-parted sweeping forehead bangs framing eyebrows cleanly
     const bL = new THREE.Mesh(SHARED_HAIR_LOCK_GEO, mat);
-    bL.position.set(-0.34, 1.02, 0.44);
-    bL.rotation.set(0.2, 0.2, 2.05);
-    bL.scale.set(0.52, 0.58, 0.46);
+    bL.position.set(-0.34, 0.98, 0.46);
+    bL.rotation.set(0.24, 0.18, 2.18);
+    bL.scale.set(0.48, 0.52, 0.42);
     const bR = new THREE.Mesh(SHARED_HAIR_LOCK_GEO, mat);
-    bR.position.set(0.34, 1.02, 0.44);
-    bR.rotation.set(0.2, -0.2, -2.05);
-    bR.scale.set(0.52, 0.58, 0.46);
+    bR.position.set(0.34, 0.98, 0.46);
+    bR.rotation.set(0.24, -0.18, -2.18);
+    bR.scale.set(0.48, 0.52, 0.42);
     group.add(bL, bR);
     return group;
   }
 
-  // Exact Roblox Trecky / Anime Swept Hero Hair (compact vertical fiery spikes, exact shot_000 & shot_040!)
-  mat.roughness = 0.56;
-  mat.metalness = 0.02;
-  mat.envMapIntensity = 0.08;
+  if (style === 'swept_short') {
+    // Exact shot_030 Giant Mech full-coverage swept espresso-brown Roblox hair (clear fierce brows, zero baldness!)
+    mat.roughness = 0.42;
+    mat.specularIntensity = 0.16;
 
-  // 1. Thick continuous sculpted crown shell hugging head smoothly (NO bald gap!)
-  const crown = new THREE.Mesh(new THREE.SphereGeometry(0.67, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.52), mat);
-  crown.position.set(0, 0.85, -0.04);
-  crown.scale.set(1.03, 0.72, 1.04);
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(0.74, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.49), mat);
+    dome.position.set(0, 0.86, -0.03);
+    dome.scale.set(1.03, 0.74, 1.05);
+    group.add(dome);
+
+    const backShell = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.72, 0.66, 0.88, 18, 1, false, Math.PI * 0.52, Math.PI * 0.96),
+      mat
+    );
+    backShell.position.set(0, 0.52, -0.04);
+    group.add(backShell);
+
+    // Sideburns / temples framing face tightly
+    const sideL = new THREE.Mesh(SHARED_HAIR_LOCK_GEO, mat);
+    sideL.position.set(-0.58, 0.72, 0.16);
+    sideL.rotation.set(0.14, 0.18, 2.98);
+    sideL.scale.set(0.30, 0.58, 0.46);
+    const sideR = new THREE.Mesh(SHARED_HAIR_LOCK_GEO, mat);
+    sideR.position.set(0.58, 0.72, 0.16);
+    sideR.rotation.set(0.14, -0.18, -2.98);
+    sideR.scale.set(0.30, 0.58, 0.46);
+    group.add(sideL, sideR);
+
+    // Thick natural swept-side forehead wave & crown volume sitting right above brows (exact shot_030!)
+    const sweeps = [
+      { pos: [-0.36, 0.99, 0.44], rot: [0.38, 0.24, -0.64], s: [0.44, 0.46, 0.38] },
+      { pos: [-0.04, 1.03, 0.48], rot: [0.34, 0.06, -0.82], s: [0.54, 0.54, 0.42] },
+      { pos: [0.28, 0.99, 0.44],  rot: [0.36, -0.20, -1.04], s: [0.46, 0.48, 0.38] },
+      { pos: [-0.14, 1.20, 0.12], rot: [0.16, 0.08, -0.45], s: [0.60, 0.56, 0.56] },
+      { pos: [0.20, 1.18, 0.06],  rot: [0.14, -0.10, -0.62], s: [0.58, 0.54, 0.54] }
+    ];
+    for (const sw of sweeps) {
+      const m = new THREE.Mesh(SHARED_HAIR_LOCK_GEO, mat);
+      m.position.set(...sw.pos);
+      m.rotation.set(...sw.rot);
+      m.scale.set(...sw.s);
+      group.add(m);
+    }
+    return group;
+  }
+
+  // Exact Roblox Trecky Hero Hair (100% continuous crimson skullcap + sculpted bangs right above eyebrows!)
+  // 1. Thick continuous sculpted crown shell enclosing top of skull (y=0.86..1.41 — ZERO skin poke-through, full brows visible!)
+  const crown = new THREE.Mesh(new THREE.SphereGeometry(0.74, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.49), mat);
+  crown.position.set(0, 0.86, -0.02);
+  crown.scale.set(1.03, 0.74, 1.05);
   group.add(crown);
 
-  // 2. Curved back nape volume wrapping around rear of skull
+  // 2. Curved back nape volume wrapping cleanly around rear of skull
   const backShell = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.67, 0.63, 0.88, 16, 1, false, Math.PI * 0.55, Math.PI * 0.9),
+    new THREE.CylinderGeometry(0.72, 0.66, 0.90, 18, 1, false, Math.PI * 0.52, Math.PI * 0.96),
     mat
   );
   backShell.position.set(0, 0.54, -0.04);
   group.add(backShell);
-  const backCore = new THREE.Mesh(new THREE.SphereGeometry(0.65, 14, 10), mat);
-  backCore.position.set(0, 0.76, -0.22);
-  backCore.scale.set(1.02, 0.88, 0.86);
+  const backCore = new THREE.Mesh(new THREE.SphereGeometry(0.70, 16, 12), mat);
+  backCore.position.set(0, 0.78, -0.22);
+  backCore.scale.set(1.02, 0.88, 0.88);
   group.add(backCore);
 
-  // 3. Compact curved temple locks hugging cheek edges tightly (exact shot_040!)
+  // 3. Compact curved temple locks framing cheeks tightly alongside eyes (exact shot_040!)
   const sideL = new THREE.Mesh(SHARED_HAIR_LOCK_GEO, mat);
-  sideL.position.set(-0.56, 0.72, 0.16);
-  sideL.rotation.set(0.14, 0.20, 2.94);
-  sideL.scale.set(0.30, 0.58, 0.44);
+  sideL.position.set(-0.58, 0.72, 0.16);
+  sideL.rotation.set(0.14, 0.22, 2.94);
+  sideL.scale.set(0.32, 0.60, 0.44);
   const sideR = new THREE.Mesh(SHARED_HAIR_LOCK_GEO, mat);
-  sideR.position.set(0.56, 0.72, 0.16);
-  sideR.rotation.set(0.14, -0.20, -2.94);
-  sideR.scale.set(0.30, 0.58, 0.44);
+  sideR.position.set(0.58, 0.72, 0.16);
+  sideR.rotation.set(0.14, -0.22, -2.94);
+  sideR.scale.set(0.32, 0.60, 0.44);
   group.add(sideL, sideR);
 
-  // 4. Compact overlapping swept forehead bangs sitting cleanly right above eyes (exact shot_040!)
+  // 4. Sculpted swept forehead bangs framing eyebrows cleanly without hiding expressions!
   const bangs = [
-    { pos: [-0.38, 0.96, 0.44], rot: [0.20, 0.24, -0.78], s: [0.38, 0.48, 0.36] },
-    { pos: [-0.12, 1.02, 0.48], rot: [0.16, 0.10, -0.95], s: [0.44, 0.54, 0.38] },
-    { pos: [0.16, 1.04, 0.46],  rot: [0.14, -0.10, -1.12], s: [0.44, 0.54, 0.38] },
-    { pos: [0.42, 0.94, 0.36],  rot: [0.20, -0.32, -1.42], s: [0.36, 0.46, 0.34] }
+    { pos: [-0.42, 0.97, 0.44], rot: [0.38, 0.28, -0.56], s: [0.40, 0.46, 0.36] },
+    { pos: [-0.15, 1.01, 0.48], rot: [0.34, 0.12, -0.78], s: [0.48, 0.50, 0.40] },
+    { pos: [0.15, 1.02, 0.47],  rot: [0.32, -0.08, -0.96], s: [0.50, 0.52, 0.40] },
+    { pos: [0.40, 0.95, 0.40],  rot: [0.38, -0.32, -1.26], s: [0.40, 0.44, 0.36] }
   ];
   for (const b of bangs) {
     const m = new THREE.Mesh(SHARED_HAIR_LOCK_GEO, mat);
@@ -750,14 +1006,14 @@ function buildRobloxHair(colorHex, emissiveHex, emissiveInt, style) {
     group.add(m);
   }
 
-  // 5. Compact upward-swept fiery crown tufts (stays cleanly framed like shot_000 & shot_040!)
+  // 5. Chunkier tightly-layered swept crown tufts (exact shot_000 & shot_040 silhouette!)
   const waves = [
-    { pos: [-0.34, 1.15, 0.16], rot: [0.10, 0.14, -0.18], s: [0.48, 0.64, 0.48] },
-    { pos: [-0.04, 1.24, 0.12], rot: [0.06, 0.04, -0.30], s: [0.56, 0.76, 0.52] },
-    { pos: [0.22, 1.22, 0.08],  rot: [0.06, -0.06, -0.44], s: [0.56, 0.74, 0.52] },
-    { pos: [0.44, 1.08, 0.02],  rot: [0.08, -0.20, -0.68], s: [0.44, 0.58, 0.44] },
-    { pos: [-0.18, 1.20, -0.22], rot: [-0.20, 0.05, -0.24], s: [0.52, 0.66, 0.50] },
-    { pos: [0.18, 1.16, -0.26],  rot: [-0.22, -0.10, -0.42], s: [0.52, 0.66, 0.50] }
+    { pos: [-0.36, 1.18, 0.16], rot: [0.16, 0.14, -0.26], s: [0.52, 0.56, 0.50] },
+    { pos: [-0.08, 1.26, 0.14], rot: [0.14, 0.04, -0.38], s: [0.60, 0.66, 0.56] },
+    { pos: [0.20, 1.24, 0.10],  rot: [0.12, -0.08, -0.50], s: [0.60, 0.64, 0.56] },
+    { pos: [0.44, 1.12, 0.02],  rot: [0.14, -0.22, -0.74], s: [0.48, 0.52, 0.48] },
+    { pos: [-0.18, 1.22, -0.20], rot: [-0.18, 0.06, -0.28], s: [0.56, 0.58, 0.54] },
+    { pos: [0.18, 1.20, -0.24],  rot: [-0.20, -0.10, -0.44], s: [0.56, 0.58, 0.54] }
   ];
   for (const wv of waves) {
     const m = new THREE.Mesh(SHARED_HAIR_LOCK_GEO, mat);
@@ -771,7 +1027,8 @@ function buildRobloxHair(colorHex, emissiveHex, emissiveInt, style) {
 }
 
 function buildCurvedCape(colorHex, emissiveHex, emissiveInt) {
-  const geo = new THREE.PlaneGeometry(2.06, 3.05, 6, 8);
+  // Higher-subdivision 10x14 cloth mesh for fluid multi-harmonic traveling cape waves
+  const geo = new THREE.PlaneGeometry(2.06, 3.05, 10, 14);
   const pos = geo.attributes.position;
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i);
@@ -782,86 +1039,124 @@ function buildCurvedCape(colorHex, emissiveHex, emissiveInt) {
     pos.setZ(i, -t * 0.72 - t * t * 0.42 + Math.cos(x * 2.1) * 0.07 * t);
   }
   geo.computeVertexNormals();
-  const mat = new THREE.MeshStandardMaterial({
+  const mat = new THREE.MeshPhysicalMaterial({
     color: colorHex,
     emissive: emissiveHex || 0x000000,
     emissiveIntensity: emissiveInt || 0,
-    roughness: 0.42,
-    metalness: 0.06,
-    envMapIntensity: 0.25,
+    roughness: 0.38,
+    metalness: 0.04,
+    specularIntensity: 0.28,
+    envMapIntensity: 0.16,
     side: THREE.DoubleSide
   });
   const mesh = new THREE.Mesh(geo, mat);
   mesh.position.set(0, -1.48, -0.06);
 
-  // Raised glowing superhero cape collar wings flaring up behind neck (exact shot_040 golden V!)
-  const wingL = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.36, 0.24), mat);
-  wingL.position.set(-0.78, 0.34, 0.04);
+  // Raised glowing beveled superhero cape collar wings flaring up behind neck (exact shot_040 golden V!)
+  const wingGeo = createBeveledBoxGeometry(0.98, 0.38, 0.24, 0.05, 3);
+  const wingL = new THREE.Mesh(wingGeo, mat);
+  wingL.position.set(-0.80, 0.36, 0.04);
   wingL.rotation.z = -0.44;
-  const wingR = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.36, 0.24), mat);
-  wingR.position.set(0.78, 0.34, 0.04);
+  const wingR = new THREE.Mesh(wingGeo, mat);
+  wingR.position.set(0.80, 0.36, 0.04);
   wingR.rotation.z = 0.44;
 
   const pivot = new THREE.Group();
   pivot.position.set(0, 3.96, -0.50);
   pivot.add(mesh, wingL, wingR);
-  return { pivot, mesh, baseGeoPos: Float32Array.from(pos.array) };
+  return { pivot, mesh, wingL, wingR, baseGeoPos: Float32Array.from(pos.array) };
 }
 
 function createRobloxHeroRig(texLib, headGeo, cfg) {
   const root = new THREE.Group();
 
-  // Soft contact shadow disc grounded at y = 0.02
+  // Soft contact AO disc + dynamic directional cast shadow grounded at y = 0.02
   const shadow = new THREE.Mesh(
-    new THREE.CircleGeometry(1.6, 20),
-    new THREE.MeshBasicMaterial({ map: texLib.contactShadow, transparent: true, opacity: 0.65, depthWrite: false })
+    new THREE.CircleGeometry(1.65, 22),
+    new THREE.MeshBasicMaterial({ map: texLib.contactShadow, transparent: true, opacity: 0.72, depthWrite: false })
   );
   shadow.rotation.x = -Math.PI / 2;
-  shadow.position.y = 0.02;
+  shadow.position.y = 0.025;
+  shadow.userData.noShadow = true;
   root.add(shadow);
+
+  const castShadowMesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(2.3, 4.6),
+    new THREE.MeshBasicMaterial({ map: texLib.dirShadow, transparent: true, opacity: 0.56, depthWrite: false })
+  );
+  castShadowMesh.rotation.x = -Math.PI / 2;
+  castShadowMesh.position.set(-0.9, 0.022, -1.2);
+  castShadowMesh.userData.noShadow = true;
+  root.add(castShadowMesh);
 
   const body = new THREE.Group();
   root.add(body);
 
+  // True pitch-black obsidian suit contrast via low-specular MeshPhysicalMaterial (eliminates grey dielectric wash!)
+  const isPitchBlack = Boolean(cfg.pitchBlackSuit);
   const suitMat = cfg.torsoTex
-    ? new THREE.MeshStandardMaterial({ map: cfg.torsoTex, color: 0xffffff, roughness: 0.72, metalness: 0.02, envMapIntensity: 0.04 })
-    : new THREE.MeshStandardMaterial({ color: cfg.suitColor, roughness: 0.66, metalness: 0.04, envMapIntensity: 0.06 });
+    ? new THREE.MeshPhysicalMaterial({
+        map: cfg.torsoTex,
+        color: 0xffffff,
+        roughness: isPitchBlack ? 0.92 : 0.72,
+        metalness: 0.0,
+        specularIntensity: isPitchBlack ? 0.05 : 0.22,
+        envMapIntensity: isPitchBlack ? 0.0 : 0.05
+      })
+    : new THREE.MeshPhysicalMaterial({
+        color: cfg.suitColor,
+        roughness: isPitchBlack ? 0.92 : 0.56,
+        metalness: 0.02,
+        specularIntensity: isPitchBlack ? 0.06 : 0.32,
+        envMapIntensity: isPitchBlack ? 0.01 : 0.10
+      });
+
   const trimMat = cfg.trimTex
-    ? new THREE.MeshStandardMaterial({
+    ? new THREE.MeshPhysicalMaterial({
         map: cfg.trimTex,
         color: 0xffffff,
         emissive: cfg.trimEmissive || 0x000000,
         emissiveIntensity: cfg.trimEmissiveInt || 0,
-        roughness: 0.34,
+        roughness: 0.32,
         metalness: 0.14,
-        envMapIntensity: 0.22
+        specularIntensity: 0.48,
+        clearcoat: 0.22,
+        clearcoatRoughness: 0.34,
+        envMapIntensity: 0.20
       })
-    : new THREE.MeshStandardMaterial({
+    : new THREE.MeshPhysicalMaterial({
         color: cfg.trimColor,
         emissive: cfg.trimEmissive || 0x000000,
         emissiveIntensity: cfg.trimEmissiveInt || 0,
         roughness: 0.32,
-        metalness: 0.16,
-        envMapIntensity: 0.22
+        metalness: 0.14,
+        specularIntensity: 0.42,
+        envMapIntensity: 0.18
       });
-  const skinMat = new THREE.MeshStandardMaterial({
-    color: cfg.skinColor || 0xffc89a,
-    emissive: 0x3b1b06,
-    emissiveIntensity: 0.20,
-    roughness: 0.42,
-    metalness: 0.02,
-    envMapIntensity: 0.12
+
+  // Warm luminous classic Roblox peach skin (no cool grey-beige shadow mud!)
+  const skinMat = new THREE.MeshPhysicalMaterial({
+    color: cfg.skinColor || 0xffd2a0,
+    emissive: 0x461c04,
+    emissiveIntensity: 0.24,
+    roughness: 0.46,
+    metalness: 0.0,
+    specularIntensity: 0.20,
+    specularColor: new THREE.Color(0xffe4c4),
+    envMapIntensity: 0.05
   });
 
-  /* --- LEGS (y = 0..2.0, hip-pivoted at y = 2.0) --- */
+  /* --- BEVELED R6 LEGS (y = 0..2.0, hip-pivoted at y = 2.0) --- */
+  const legUpperGeo = createBeveledBoxGeometry(0.98, 1.18, 0.98, 0.05, 3);
+  const bootGeo = createBeveledBoxGeometry(1.02, 0.82, 1.02, 0.055, 3);
   function makeLeg(sideX) {
     const hip = new THREE.Group();
     hip.position.set(sideX * 0.50, 2.0, 0);
-    const upper = new THREE.Mesh(new THREE.BoxGeometry(0.98, 1.18, 0.98), suitMat);
+    const upper = new THREE.Mesh(legUpperGeo, suitMat);
     upper.position.y = -0.59;
     hip.add(upper);
-    // Segmented armor boot (exact shot_000 & shot_080 orange boots!)
-    const boot = new THREE.Mesh(new THREE.BoxGeometry(1.01, 0.82, 1.01), trimMat);
+    // Segmented beveled armor boot (exact shot_000 & shot_080 orange boots!)
+    const boot = new THREE.Mesh(bootGeo, trimMat);
     boot.position.y = -1.59;
     hip.add(boot);
     return hip;
@@ -870,62 +1165,79 @@ function createRobloxHeroRig(texLib, headGeo, cfg) {
   const legR = makeLeg(1);
   body.add(legL, legR);
 
-  /* --- TORSO (y = 2.0..4.0) --- */
+  /* --- BEVELED R6 TORSO (y = 2.0..4.0) --- */
   const torso = new THREE.Group();
   torso.position.set(0, 2.0, 0);
-  const torsoBox = new THREE.Mesh(new THREE.BoxGeometry(2.0, 2.0, 1.02), suitMat);
+  const torsoBox = new THREE.Mesh(createBeveledBoxGeometry(2.0, 2.0, 1.02, 0.06, 4), suitMat);
   torsoBox.position.y = 1.0;
   torso.add(torsoBox);
 
+  // Subtle dark neck-base shadow collar ring for clean head-to-torso separation
+  const neckShadow = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.42, 0.46, 0.05, 20),
+    new THREE.MeshBasicMaterial({ color: 0x050304 })
+  );
+  neckShadow.position.set(0, 2.005, 0);
+  torso.add(neckShadow);
+
   // Glowing chest emblem disc (exact shot_040 / shot_055 / shot_045!)
   if (cfg.emblem === 'orange_orb') {
+    texLib.chestEmblem.center.set(0.5, 0.5);
+    texLib.chestEmblem.rotation = Math.PI / 2;
     const orb = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.54, 0.54, 0.08, 28),
-      new THREE.MeshStandardMaterial({
+      new THREE.CylinderGeometry(0.55, 0.55, 0.07, 32),
+      new THREE.MeshPhysicalMaterial({
         map: texLib.chestEmblem,
         color: 0xffffff,
-        emissive: 0xff8000,
-        emissiveIntensity: 0.72,
-        roughness: 0.24,
-        metalness: 0.25,
-        envMapIntensity: 0.35
+        emissive: 0xff8c00,
+        emissiveIntensity: 0.78,
+        roughness: 0.22,
+        metalness: 0.16,
+        clearcoat: 0.40,
+        clearcoatRoughness: 0.22,
+        envMapIntensity: 0.28
       })
     );
-    orb.rotation.x = Math.PI / 2;
-    orb.position.set(0, 1.10, 0.50);
+    orb.rotation.set(Math.PI / 2, 0, 0);
+    orb.position.set(0, 1.06, 0.505);
     torso.add(orb);
   } else if (cfg.emblem === 'emerald_ring') {
-    const whiteMat = new THREE.MeshStandardMaterial({ color: 0xf4f6f8, roughness: 0.38, metalness: 0.05, envMapIntensity: 0.2 });
-    const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.48, 0.08, 24), whiteMat);
+    const whiteMat = new THREE.MeshPhysicalMaterial({ color: 0xf6f8fa, roughness: 0.34, metalness: 0.04, specularIntensity: 0.30, envMapIntensity: 0.15 });
+    const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.48, 0.08, 28), whiteMat);
     ring.rotation.x = Math.PI / 2;
     ring.position.set(0, 1.18, 0.50);
     torso.add(ring);
     const bar = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.20, 0.11), suitMat);
     bar.position.set(0, 1.18, 0.51);
     torso.add(bar);
-    const sideL = new THREE.Mesh(new THREE.BoxGeometry(0.24, 1.98, 1.05), whiteMat);
+    const sideL = new THREE.Mesh(createBeveledBoxGeometry(0.24, 1.98, 1.05, 0.04, 3), whiteMat);
     sideL.position.set(-0.88, 1.0, 0);
-    const sideR = new THREE.Mesh(new THREE.BoxGeometry(0.24, 1.98, 1.05), whiteMat);
+    const sideR = new THREE.Mesh(createBeveledBoxGeometry(0.24, 1.98, 1.05, 0.04, 3), whiteMat);
     sideR.position.set(0.88, 1.0, 0);
-    const belt = new THREE.Mesh(new THREE.BoxGeometry(2.04, 0.24, 1.06), whiteMat);
+    const belt = new THREE.Mesh(createBeveledBoxGeometry(2.04, 0.24, 1.06, 0.04, 3), whiteMat);
     belt.position.set(0, 0.14, 0);
     torso.add(sideL, sideR, belt);
   } else if (cfg.emblem === 'volt_stripes') {
-    const goldMat = new THREE.MeshStandardMaterial({ color: 0xffdc00, emissive: 0xcc8800, emissiveIntensity: 0.45, roughness: 0.25, metalness: 0.5 });
-    const stripeL = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.98, 1.05), goldMat);
+    const goldMat = new THREE.MeshPhysicalMaterial({ color: 0xffdc00, emissive: 0xcc8800, emissiveIntensity: 0.48, roughness: 0.24, metalness: 0.45 });
+    const stripeL = new THREE.Mesh(createBeveledBoxGeometry(0.14, 1.98, 1.05, 0.03, 3), goldMat);
     stripeL.position.set(-0.56, 1.0, 0);
-    const stripeR = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.98, 1.05), goldMat);
+    const stripeR = new THREE.Mesh(createBeveledBoxGeometry(0.14, 1.98, 1.05, 0.03, 3), goldMat);
     stripeR.position.set(0.56, 1.0, 0);
     torso.add(stripeL, stripeR);
   }
 
-  /* --- ARTICULATED R6 ARMS (Shoulder + Forearm Elbow Hinge for authentic clasped fists!) --- */
+  /* --- ARTICULATED BEVELED R6 ARMS (Shoulder + Forearm Elbow Hinge) --- */
+  const armUpperGeo = createBeveledBoxGeometry(0.96, 1.02, 0.96, 0.05, 3);
+  const cuffGeo = createBeveledBoxGeometry(1.02, 0.78, 1.02, 0.055, 3);
+  const handGeo = createBeveledBoxGeometry(0.92, 0.26, 0.92, 0.05, 3);
+  const lowerArmGeo = createBeveledBoxGeometry(0.96, 1.0, 0.96, 0.05, 3);
+
   function makeArm(sideX) {
     const sh = new THREE.Group();
     sh.rotation.order = 'YXZ';
     sh.position.set(sideX * 1.48, 1.88, 0);
 
-    const upper = new THREE.Mesh(new THREE.BoxGeometry(0.96, 1.02, 0.96), suitMat);
+    const upper = new THREE.Mesh(armUpperGeo, suitMat);
     upper.position.y = -0.38;
     sh.add(upper);
 
@@ -935,14 +1247,14 @@ function createRobloxHeroRig(texLib, headGeo, cfg) {
     sh.add(elbow);
 
     if (cfg.hasGauntlets) {
-      const cuff = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.78, 1.02), trimMat);
+      const cuff = new THREE.Mesh(cuffGeo, trimMat);
       cuff.position.y = -0.39;
       elbow.add(cuff);
-      const hand = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.26, 0.92), skinMat);
+      const hand = new THREE.Mesh(handGeo, skinMat);
       hand.position.y = -0.90;
       elbow.add(hand);
     } else {
-      const lower = new THREE.Mesh(new THREE.BoxGeometry(0.96, 1.0, 0.96), cfg.bareForearms ? skinMat : trimMat);
+      const lower = new THREE.Mesh(lowerArmGeo, cfg.bareForearms ? skinMat : trimMat);
       lower.position.y = -0.50;
       elbow.add(lower);
     }
@@ -959,7 +1271,7 @@ function createRobloxHeroRig(texLib, headGeo, cfg) {
   const headMesh = new THREE.Mesh(headGeo, skinMat);
   neck.add(headMesh);
 
-  // Curved face decal flush to front of Roblox cylinder head
+  // Curved face decal flush to front of beveled Roblox cylinder head
   const faceMat = new THREE.MeshBasicMaterial({
     map: texLib.faces.smile,
     transparent: true,
@@ -967,13 +1279,13 @@ function createRobloxHeroRig(texLib, headGeo, cfg) {
     polygonOffset: true,
     polygonOffsetFactor: -2
   });
-  const faceGeo = new THREE.CylinderGeometry(0.635, 0.635, 1.02, 20, 1, true, -0.78, 1.56);
+  const faceGeo = new THREE.CylinderGeometry(0.638, 0.638, 1.02, 24, 1, true, -0.78, 1.56);
   const faceMesh = new THREE.Mesh(faceGeo, faceMat);
   faceMesh.position.y = 0.56;
   neck.add(faceMesh);
 
-  // Sculpted 3D Roblox Hair
-  const hair = buildRobloxHair(cfg.hairColor, cfg.hairEmissive, cfg.hairEmissiveInt, cfg.hairStyle);
+  // Sculpted 3D Roblox Hair with tinted speculars
+  const hair = buildRobloxHair(cfg.hairColor, cfg.hairEmissive, cfg.hairEmissiveInt, cfg.hairStyle, cfg.hairSpecular);
   neck.add(hair);
   torso.add(neck);
 
@@ -997,6 +1309,9 @@ function createRobloxHeroRig(texLib, headGeo, cfg) {
     legR,
     faceMat,
     cape,
+    contactShadow: shadow,
+    castShadowMesh,
+    shadowScale: 1.0,
     setFace(expr) {
       faceMat.map = texLib.faces[expr] || texLib.faces.smile;
       faceMat.needsUpdate = true;
@@ -1004,78 +1319,125 @@ function createRobloxHeroRig(texLib, headGeo, cfg) {
   };
 }
 
-/* Giant Red Mech Suit Villain (exact shot_030: deep crimson faceted armor + huge snarling brown-haired head!) */
+/* Giant Red Mech Suit Villain (exact shot_030: glossy candy-crimson beveled armor + huge snarling espresso-haired head!) */
 function createGiantMechRig(texLib, headGeo) {
   const root = new THREE.Group();
   const shadow = new THREE.Mesh(
-    new THREE.CircleGeometry(4.4, 24),
-    new THREE.MeshBasicMaterial({ map: texLib.contactShadow, transparent: true, opacity: 0.72, depthWrite: false })
+    new THREE.CircleGeometry(4.6, 24),
+    new THREE.MeshBasicMaterial({ map: texLib.contactShadow, transparent: true, opacity: 0.78, depthWrite: false })
   );
   shadow.rotation.x = -Math.PI / 2;
-  shadow.position.y = 0.02;
+  shadow.position.y = 0.025;
+  shadow.userData.noShadow = true;
   root.add(shadow);
+
+  const castShadowMesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(6.8, 12.2),
+    new THREE.MeshBasicMaterial({ map: texLib.dirShadow, transparent: true, opacity: 0.62, depthWrite: false })
+  );
+  castShadowMesh.rotation.x = -Math.PI / 2;
+  castShadowMesh.position.set(-2.4, 0.022, -3.2);
+  castShadowMesh.userData.noShadow = true;
+  root.add(castShadowMesh);
 
   const body = new THREE.Group();
   root.add(body);
 
-  const redArmor = new THREE.MeshStandardMaterial({ color: 0x990606, roughness: 0.30, metalness: 0.25, envMapIntensity: 0.30 });
-  const redDeep = new THREE.MeshStandardMaterial({ color: 0x620404, roughness: 0.42, metalness: 0.32, envMapIntensity: 0.22 });
-  const darkMetal = new THREE.MeshStandardMaterial({ color: 0x1a0c0e, roughness: 0.48, metalness: 0.52, envMapIntensity: 0.25 });
-  const skinMat = new THREE.MeshStandardMaterial({ color: 0xefb182, roughness: 0.44, metalness: 0.02, envMapIntensity: 0.22 });
+  const redArmor = new THREE.MeshPhysicalMaterial({
+    color: 0xb00505,
+    emissive: 0x260000,
+    emissiveIntensity: 0.22,
+    roughness: 0.28,
+    metalness: 0.18,
+    clearcoat: 0.52,
+    clearcoatRoughness: 0.24,
+    specularIntensity: 0.55,
+    envMapIntensity: 0.24
+  });
+  const redDeep = new THREE.MeshPhysicalMaterial({
+    color: 0x6c0303,
+    roughness: 0.38,
+    metalness: 0.26,
+    clearcoat: 0.25,
+    envMapIntensity: 0.18
+  });
+  const darkMetal = new THREE.MeshPhysicalMaterial({
+    color: 0x160a0c,
+    roughness: 0.44,
+    metalness: 0.48,
+    envMapIntensity: 0.22
+  });
+  const skinMat = new THREE.MeshPhysicalMaterial({
+    color: 0xffcaa0,
+    emissive: 0x421a04,
+    emissiveIntensity: 0.22,
+    roughness: 0.46,
+    metalness: 0.0,
+    specularIntensity: 0.18,
+    envMapIntensity: 0.05
+  });
 
-  // Massive armored mech legs
+  // Massive beveled armored mech legs
   const legL = new THREE.Group(); legL.position.set(-1.55, 3.2, 0);
   const legR = new THREE.Group(); legR.position.set(1.55, 3.2, 0);
+  const thighGeo = createBeveledBoxGeometry(2.0, 3.2, 2.1, 0.14, 3);
+  const kneeGeo = createBeveledBoxGeometry(2.2, 0.72, 2.3, 0.10, 3);
   for (const lg of [legL, legR]) {
-    const thigh = new THREE.Mesh(new THREE.BoxGeometry(2.0, 3.2, 2.1), redArmor);
+    const thigh = new THREE.Mesh(thighGeo, redArmor);
     thigh.position.y = -1.6;
-    const knee = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.72, 2.3), redDeep);
+    const knee = new THREE.Mesh(kneeGeo, redDeep);
     knee.position.y = -1.5;
     lg.add(thigh, knee);
   }
   body.add(legL, legR);
 
-  // Towering deep-crimson faceted armor torso (exact shot_030!)
+  // Towering glossy crimson beveled armor torso (exact shot_030!)
   const torso = new THREE.Group();
   torso.position.set(0, 3.2, 0);
-  const chest = new THREE.Mesh(new THREE.BoxGeometry(5.6, 4.6, 3.5), redArmor);
+  const chest = new THREE.Mesh(createBeveledBoxGeometry(5.6, 4.6, 3.5, 0.22, 4), redArmor);
   chest.position.y = 2.3;
   torso.add(chest);
 
   // Beveled front chest breastplate & dark recessed armor vents
-  const breast = new THREE.Mesh(new THREE.BoxGeometry(4.4, 2.4, 0.55), redArmor);
+  const breast = new THREE.Mesh(createBeveledBoxGeometry(4.4, 2.4, 0.58, 0.12, 3), redArmor);
   breast.position.set(0, 2.8, 1.85);
   breast.rotation.x = -0.14;
   torso.add(breast);
   for (let i = 0; i < 3; i++) {
-    const vent = new THREE.Mesh(new THREE.BoxGeometry(2.8 - i * 0.4, 0.28, 0.30), redDeep);
+    const vent = new THREE.Mesh(createBeveledBoxGeometry(2.8 - i * 0.4, 0.28, 0.30, 0.05, 2), redDeep);
     vent.position.set(0, 1.05 + i * 0.52, 1.82);
     torso.add(vent);
   }
 
-  // High angled crimson collar framing the giant snarling Roblox head (exact shot_030!)
-  const collarBack = new THREE.Mesh(new THREE.BoxGeometry(5.2, 2.9, 1.4), redArmor);
+  // High angled beveled crimson cowl collar framing the giant snarling Roblox head (exact shot_030!)
+  const collarBack = new THREE.Mesh(createBeveledBoxGeometry(5.3, 2.9, 1.4, 0.18, 3), redArmor);
   collarBack.position.set(0, 5.2, -1.05);
   collarBack.rotation.x = 0.12;
-  const collarL = new THREE.Mesh(new THREE.BoxGeometry(1.4, 2.5, 3.2), redArmor);
+  const collarSideGeo = createBeveledBoxGeometry(1.45, 2.55, 3.2, 0.16, 3);
+  const collarL = new THREE.Mesh(collarSideGeo, redArmor);
   collarL.position.set(-2.45, 5.0, -0.05);
   collarL.rotation.z = -0.18;
-  const collarR = new THREE.Mesh(new THREE.BoxGeometry(1.4, 2.5, 3.2), redArmor);
+  const collarR = new THREE.Mesh(collarSideGeo, redArmor);
   collarR.position.set(2.45, 5.0, -0.05);
   collarR.rotation.z = 0.18;
   torso.add(collarBack, collarL, collarR);
 
-  // Heavy mech shoulder pauldrons & armored arms
+  // Heavy beveled mech shoulder pauldrons & armored arms
+  const pauldronGeo = createBeveledBoxGeometry(2.35, 2.05, 2.65, 0.18, 3);
+  const pauldronTrimGeo = createBeveledBoxGeometry(2.42, 0.36, 2.72, 0.08, 2);
+  const forearmGeo = createBeveledBoxGeometry(1.78, 3.6, 1.98, 0.14, 3);
+  const fistGeo = createBeveledBoxGeometry(1.88, 1.22, 1.98, 0.12, 3);
+
   function makeMechArm(sideX) {
     const sh = new THREE.Group();
     sh.position.set(sideX * 3.65, 3.7, 0);
-    const pauldron = new THREE.Mesh(new THREE.BoxGeometry(2.3, 2.0, 2.6), redArmor);
+    const pauldron = new THREE.Mesh(pauldronGeo, redArmor);
     pauldron.position.y = 0.25;
-    const trim = new THREE.Mesh(new THREE.BoxGeometry(2.38, 0.35, 2.68), redDeep);
+    const trim = new THREE.Mesh(pauldronTrimGeo, redDeep);
     trim.position.y = -0.6;
-    const forearm = new THREE.Mesh(new THREE.BoxGeometry(1.75, 3.6, 1.95), redArmor);
+    const forearm = new THREE.Mesh(forearmGeo, redArmor);
     forearm.position.y = -2.0;
-    const fist = new THREE.Mesh(new THREE.BoxGeometry(1.85, 1.2, 1.95), darkMetal);
+    const fist = new THREE.Mesh(fistGeo, darkMetal);
     fist.position.y = -3.9;
     sh.add(pauldron, trim, forearm, fist);
     return sh;
@@ -1084,7 +1446,7 @@ function createGiantMechRig(texLib, headGeo) {
   const armR = makeMechArm(1);
   torso.add(armL, armR);
 
-  // Giant snarling dark-brown-haired Roblox head nested inside crimson collar (exact shot_030!)
+  // Giant snarling dark-brown-haired Roblox head nested inside crimson cowl (exact shot_030!)
   const neck = new THREE.Group();
   neck.position.set(0, 4.15, 0.30);
   neck.scale.setScalar(2.35);
@@ -1098,12 +1460,12 @@ function createGiantMechRig(texLib, headGeo) {
     polygonOffsetFactor: -2
   });
   const faceMesh = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.635, 0.635, 1.02, 20, 1, true, -0.78, 1.56),
+    new THREE.CylinderGeometry(0.638, 0.638, 1.02, 24, 1, true, -0.78, 1.56),
     faceMat
   );
   faceMesh.position.y = 0.56;
   neck.add(faceMesh);
-  const hair = buildRobloxHair(0x280e06, 0x0a0200, 0.08, 'spiky');
+  const hair = buildRobloxHair(0x361408, 0x0e0401, 0.10, 'swept_short', 0x6e361c);
   neck.add(hair);
   torso.add(neck);
 
@@ -1119,6 +1481,9 @@ function createGiantMechRig(texLib, headGeo) {
     legR,
     faceMat,
     cape: null,
+    contactShadow: shadow,
+    castShadowMesh,
+    shadowScale: 2.6,
     isMech: true,
     setFace(expr) {
       faceMat.map = texLib.faces[expr] || texLib.faces.angry_teeth;
@@ -1233,9 +1598,83 @@ function createRobloxCrowd(count = 108) {
 }
 
 /* ============================================================================
+ * VOLUMETRIC HALO, LIGHT CONE, AMBIENT OCCLUSION & SHADOW HELPERS
+ * ============================================================================ */
+function createHaloSprite(haloTex, colorHex, scaleX, scaleY, opacity) {
+  const mat = new THREE.SpriteMaterial({
+    map: haloTex,
+    color: colorHex,
+    transparent: true,
+    opacity: opacity != null ? opacity : 0.72,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+  const sp = new THREE.Sprite(mat);
+  sp.scale.set(scaleX, scaleY != null ? scaleY : scaleX, 1);
+  sp.userData.noShadow = true;
+  return sp;
+}
+
+function createLightCone(coneTex, rTop, rBot, height, colorHex, opacity) {
+  const geo = new THREE.CylinderGeometry(rTop, rBot, height, 18, 1, true);
+  const mat = new THREE.MeshBasicMaterial({
+    map: coneTex,
+    color: colorHex,
+    transparent: true,
+    opacity: opacity != null ? opacity : 0.16,
+    blending: THREE.AdditiveBlending,
+    side: THREE.DoubleSide,
+    depthWrite: false
+  });
+  const cone = new THREE.Mesh(geo, mat);
+  cone.userData.noShadow = true;
+  return cone;
+}
+
+function createGroundAO(contactTex, rx, rz, opacity = 0.62) {
+  const m = new THREE.Mesh(
+    new THREE.PlaneGeometry(rx * 2, rz * 2),
+    new THREE.MeshBasicMaterial({ map: contactTex, transparent: true, opacity, depthWrite: false })
+  );
+  m.rotation.x = -Math.PI / 2;
+  m.position.y = 0.022;
+  m.userData.noShadow = true;
+  return m;
+}
+
+function createEdgeAOStrip(edgeAOTex, length, depth, opacity = 0.56) {
+  const m = new THREE.Mesh(
+    new THREE.PlaneGeometry(length, depth),
+    new THREE.MeshBasicMaterial({ map: edgeAOTex, transparent: true, opacity, depthWrite: false })
+  );
+  m.rotation.x = -Math.PI / 2;
+  m.userData.noShadow = true;
+  return m;
+}
+
+function configureShadows(rootObj, cast, receive) {
+  rootObj.traverse((o) => {
+    if (!o.isMesh) return;
+    if (o.userData && o.userData.noShadow) {
+      o.castShadow = false;
+      o.receiveShadow = false;
+      return;
+    }
+    const mat = Array.isArray(o.material) ? o.material[0] : o.material;
+    if (mat && (mat.isMeshBasicMaterial || mat.transparent || mat.blending === THREE.AdditiveBlending)) {
+      o.castShadow = false;
+      o.receiveShadow = false;
+      return;
+    }
+    o.castShadow = Boolean(cast);
+    o.receiveShadow = Boolean(receive);
+  });
+}
+
+/* ============================================================================
  * COMPOSITE 3D CITY PROPS (Streetlamps, Lush Trees, Bollards, Cars, Merch, HQ)
  * ============================================================================ */
-function createStreetlamp(glowMat, poolTex) {
+function createStreetlamp(glowMat, poolTex, texLib) {
   const g = new THREE.Group();
   const iron = new THREE.MeshStandardMaterial({ color: 0x0e1014, roughness: 0.42, metalness: 0.65, envMapIntensity: 0.25 });
   const base = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.34, 0.85, 8), iron);
@@ -1246,33 +1685,46 @@ function createStreetlamp(glowMat, poolTex) {
   lanternFrame.position.y = 6.2;
   const lanternGlass = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.22, 0.80, 6), glowMat);
   lanternGlass.position.y = 6.64;
+  lanternGlass.userData.noShadow = true;
   const cap = new THREE.Mesh(new THREE.ConeGeometry(0.46, 0.36, 6), iron);
   cap.position.y = 7.20;
   g.add(base, pole, lanternFrame, lanternGlass, cap);
 
-  // Vivid glowing yellow-gold streetlamp pool projected onto ground (exact shot_000, shot_020, shot_045!)
+  // Soft volumetric golden halo around lantern + downward atmospheric light cone
+  const halo = createHaloSprite(texLib.volumetricHalo, 0xffe466, 3.6, 3.6, 0.72);
+  halo.position.set(0, 6.64, 0);
+  const coreHalo = createHaloSprite(texLib.volumetricHalo, 0xffffe8, 1.5, 1.5, 0.82);
+  coreHalo.position.set(0, 6.64, 0);
+  const cone = createLightCone(texLib.lightCone, 0.32, 3.1, 6.45, 0xffe054, 0.15);
+  cone.position.y = 3.25;
+  g.add(halo, coreHalo, cone);
+
+  // Vivid glowing yellow-gold streetlamp pool projected onto ground + subtle pole base AO
   const pool = new THREE.Mesh(
-    new THREE.CircleGeometry(4.4, 24),
+    new THREE.CircleGeometry(4.8, 24),
     new THREE.MeshBasicMaterial({
-      color: 0xfff038,
+      color: 0xffea38,
       alphaMap: poolTex,
       transparent: true,
       opacity: 0.82,
+      blending: THREE.AdditiveBlending,
       depthWrite: false
     })
   );
   pool.rotation.x = -Math.PI / 2;
   pool.position.y = 0.04;
-  g.add(pool);
+  pool.userData.noShadow = true;
+  const baseAO = createGroundAO(texLib.contactShadow, 0.95, 0.95, 0.65);
+  g.add(pool, baseAO);
   return g;
 }
 
-function createRobloxTree(foliageTex) {
+function createRobloxTree(texLib) {
   // Lush multi-cluster leafy dark-green Roblox tree (exact shot_000, shot_001, shot_045!)
   const g = new THREE.Group();
-  const bark = new THREE.MeshStandardMaterial({ color: 0x2e1e14, roughness: 0.90, metalness: 0.0, envMapIntensity: 0.12 });
-  const leaf1 = new THREE.MeshStandardMaterial({ map: foliageTex, color: 0x90b87a, roughness: 0.86, metalness: 0.0, envMapIntensity: 0.12 });
-  const leaf2 = new THREE.MeshStandardMaterial({ map: foliageTex, color: 0x6a9658, roughness: 0.88, metalness: 0.0, envMapIntensity: 0.12 });
+  const bark = new THREE.MeshStandardMaterial({ color: 0x2a1a10, roughness: 0.90, metalness: 0.0, envMapIntensity: 0.10 });
+  const leaf1 = new THREE.MeshStandardMaterial({ map: texLib.foliage, color: 0x8cb474, roughness: 0.86, metalness: 0.0, envMapIntensity: 0.10 });
+  const leaf2 = new THREE.MeshStandardMaterial({ map: texLib.foliage, color: 0x5c884a, roughness: 0.88, metalness: 0.0, envMapIntensity: 0.10 });
 
   const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.42, 3.4, 7), bark);
   trunk.position.y = 1.7;
@@ -1298,21 +1750,25 @@ function createRobloxTree(foliageTex) {
     s.rotation.set(x * 0.7, y * 0.5, z * 0.6);
     g.add(s);
   }
+
+  // Soft canopy ground shadow under tree
+  const treeAO = createGroundAO(texLib.contactShadow, 3.1, 3.1, 0.64);
+  g.add(treeAO);
   return g;
 }
 
-function createBollard() {
+function createBollard(texLib) {
   const g = new THREE.Group();
   const blk = new THREE.MeshStandardMaterial({ color: 0x0b0c10, roughness: 0.45, metalness: 0.45, envMapIntensity: 0.22 });
   const yel = new THREE.MeshStandardMaterial({ color: 0xffc800, emissive: 0x664400, emissiveIntensity: 0.3, roughness: 0.35, metalness: 0.2 });
   const p1 = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.21, 1.25, 10), blk); p1.position.y = 0.625;
   const b1 = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.20, 0.24, 10), yel); b1.position.y = 0.30;
   const b2 = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.20, 0.24, 10), yel); b2.position.y = 0.92;
-  g.add(p1, b1, b2);
+  g.add(p1, b1, b2, createGroundAO(texLib.contactShadow, 0.65, 0.65, 0.58));
   return g;
 }
 
-function createGoldenCar() {
+function createGoldenCar(texLib) {
   // Blazing glowing neon-gold SUV + adjacent silver sedan (exact shot_015!)
   const g = new THREE.Group();
   const goldGlow = new THREE.MeshBasicMaterial({ color: 0xffee18 });
@@ -1327,6 +1783,24 @@ function createGoldenCar() {
   const mirrorR = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.26, 0.28), goldGlow);
   mirrorR.position.set(1.85, 1.85, 0.9);
   g.add(hull, cabin, mirrorL, mirrorR);
+
+  // Soft dark under-chassis AO + warm radiant golden glow spill onto asphalt
+  const carAO = createGroundAO(texLib.contactShadow, 2.4, 3.8, 0.72);
+  const carGlow = new THREE.Mesh(
+    new THREE.PlaneGeometry(6.8, 9.6),
+    new THREE.MeshBasicMaterial({
+      map: texLib.volumetricHalo,
+      color: 0xffd824,
+      transparent: true,
+      opacity: 0.46,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    })
+  );
+  carGlow.rotation.x = -Math.PI / 2;
+  carGlow.position.y = 0.032;
+  carGlow.userData.noShadow = true;
+  g.add(carAO, carGlow);
 
   const wGeo = new THREE.CylinderGeometry(0.54, 0.54, 0.44, 12);
   wGeo.rotateZ(Math.PI / 2);
@@ -1343,7 +1817,9 @@ function createGoldenCar() {
   sHull.position.set(4.6, 0.95, -5.2);
   const sCab = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.9, 2.8), winMat);
   sCab.position.set(4.6, 1.85, -5.5);
-  g.add(sHull, sCab);
+  const sAO = createGroundAO(texLib.contactShadow, 2.1, 3.3, 0.68);
+  sAO.position.set(4.6, 0.022, -5.2);
+  g.add(sHull, sCab, sAO);
 
   return g;
 }
@@ -1378,33 +1854,34 @@ function createMerchTable(texLib) {
     hnd.position.set(bx, by + 0.48, bz);
     g.add(box, hnd);
   }
+  g.add(createGroundAO(texLib.contactShadow, 3.8, 1.8, 0.68));
   return g;
 }
 
 function createAshPile(texLib) {
   // Exact shot_055 textured conical grey ash mound + charred dark cape debris blocks!
   const g = new THREE.Group();
-  const mat = new THREE.MeshStandardMaterial({ map: texLib.ashTex, color: 0xffffff, roughness: 0.94, metalness: 0.0, envMapIntensity: 0.12 });
+  const mat = new THREE.MeshStandardMaterial({ map: texLib.ashTex, color: 0xffffff, roughness: 0.94, metalness: 0.0, envMapIntensity: 0.10 });
   const cone = new THREE.Mesh(new THREE.ConeGeometry(1.75, 1.35, 22), mat);
   cone.position.y = 0.66;
   g.add(cone);
 
-  const charred = new THREE.MeshStandardMaterial({ color: 0x0b0b0e, roughness: 0.9, envMapIntensity: 0.1 });
+  const charred = new THREE.MeshStandardMaterial({ color: 0x0b0b0e, roughness: 0.9, envMapIntensity: 0.08 });
   const scrap1 = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.18, 0.9), charred);
   scrap1.position.set(1.25, 0.10, 0.85);
   scrap1.rotation.y = 0.22;
   const scrap2 = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.14, 0.7), new THREE.MeshStandardMaterial({ color: 0xdca400, roughness: 0.7 }));
   scrap2.position.set(2.05, 0.08, -0.2);
   scrap2.rotation.y = -0.35;
-  g.add(scrap1, scrap2);
+  g.add(scrap1, scrap2, createGroundAO(texLib.contactShadow, 2.4, 2.2, 0.72));
   return g;
 }
 
-function createOfficeChair() {
+function createOfficeChair(texLib) {
   // Exact shot_055 blocky Roblox grey swivel chair!
   const g = new THREE.Group();
-  const seatMat = new THREE.MeshStandardMaterial({ color: 0x8e9098, roughness: 0.65, metalness: 0.08, envMapIntensity: 0.18 });
-  const darkMat = new THREE.MeshStandardMaterial({ color: 0x16181e, roughness: 0.45, metalness: 0.45, envMapIntensity: 0.2 });
+  const seatMat = new THREE.MeshStandardMaterial({ color: 0x7e808a, roughness: 0.65, metalness: 0.08, envMapIntensity: 0.14 });
+  const darkMat = new THREE.MeshStandardMaterial({ color: 0x16181e, roughness: 0.45, metalness: 0.45, envMapIntensity: 0.18 });
   const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 1.25, 8), darkMat); stem.position.y = 0.72;
   const seat = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.28, 1.65), seatMat); seat.position.y = 1.44;
   const back = new THREE.Mesh(new THREE.BoxGeometry(1.65, 1.95, 0.26), seatMat); back.position.set(0, 2.45, -0.72);
@@ -1412,14 +1889,14 @@ function createOfficeChair() {
   const armR = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.68, 1.25), seatMat); armR.position.set(0.84, 1.85, -0.05);
   const base1 = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.14, 0.22), seatMat); base1.position.y = 0.18;
   const base2 = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.14, 1.55), seatMat); base2.position.y = 0.18;
-  g.add(stem, seat, back, armL, armR, base1, base2);
+  g.add(stem, seat, back, armL, armR, base1, base2, createGroundAO(texLib.contactShadow, 1.35, 1.35, 0.70));
   return g;
 }
 
 function createEnergyCube(texLib) {
-  // Exact shot_080 orange-gold metallic cube with blazing cyan-white glowing core top + blue foreground shoulder/pillar!
+  // Exact shot_080 orange-gold metallic cube with blazing cyan-white glowing core top + volumetric halo!
   const g = new THREE.Group();
-  const sideMat = new THREE.MeshStandardMaterial({ map: texLib.cubeSide, color: 0xffffff, emissive: 0x662c00, emissiveIntensity: 0.38, roughness: 0.28, metalness: 0.22 });
+  const sideMat = new THREE.MeshStandardMaterial({ map: texLib.cubeSide, color: 0xffffff, emissive: 0x773200, emissiveIntensity: 0.42, roughness: 0.28, metalness: 0.22 });
   const topMat = new THREE.MeshBasicMaterial({ map: texLib.cubeTopGlow, color: 0xffffff });
   const cube = new THREE.Mesh(
     new THREE.BoxGeometry(0.84, 0.84, 0.84),
@@ -1427,6 +1904,13 @@ function createEnergyCube(texLib) {
   );
   cube.rotation.set(0.32, 0.55, -0.18);
   g.add(cube);
+
+  // Tight radiant cyan-turquoise volumetric aura right on cube core (keeps Captain's face warm peach!)
+  const cubeHalo = createHaloSprite(texLib.volumetricHalo, 0x2cffea, 1.55, 1.55, 0.52);
+  cubeHalo.position.set(0.04, 0.36, 0.10);
+  const coreSpark = createHaloSprite(texLib.volumetricHalo, 0xe8ffff, 0.82, 0.82, 0.56);
+  coreSpark.position.set(0.04, 0.38, 0.14);
+  g.add(cubeHalo, coreSpark);
 
   // Foreground blue armored hero shoulder/pillar framing the left edge (exact shot_080!)
   const bluePillar = new THREE.Mesh(
@@ -1462,7 +1946,126 @@ function createShockwaveProp() {
 }
 
 /* ============================================================================
- * THE 6 EXACT CAPTAIN INSTANT 3D SETS (Deep Roblox Lighting & Architecture!)
+ * DETERMINISTIC 3D MULTI-LAYERED CINEMA PARTICLE VFX (100% Scrub-Safe!)
+ * Adapts automatically to shockwaves, launches, energy cube, sunset embers,
+ * ash motes, and twilight streetlamp dust across every episode!
+ * ============================================================================ */
+function createCinemaParticles(texLib, count = 48) {
+  const group = new THREE.Group();
+  const sprites = [];
+  const seeds = [];
+  for (let i = 0; i < count; i++) {
+    const mat = new THREE.SpriteMaterial({
+      map: texLib.volumetricHalo,
+      color: 0xffd850,
+      transparent: true,
+      opacity: 0.0,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    const sp = new THREE.Sprite(mat);
+    sp.userData.noShadow = true;
+    sp.visible = false;
+    group.add(sp);
+    sprites.push(sp);
+    seeds.push({
+      a: ((i * 137.508) % 360) * Math.PI / 180,
+      r: 0.25 + ((i * 29) % 100) / 100,
+      h: ((i * 47) % 100) / 100,
+      spd: 0.65 + ((i * 19) % 100) / 100,
+      sz: 0.14 + ((i * 13) % 100) / 420,
+      alt: i % 3
+    });
+  }
+
+  function updateParticles(timeSec, uEff, mode, origin, impactPulse) {
+    if (!mode || mode === 'none') {
+      group.visible = false;
+      return;
+    }
+    group.visible = true;
+    const ox = origin[0], oy = origin[1], oz = origin[2];
+
+    for (let i = 0; i < count; i++) {
+      const sp = sprites[i];
+      const s = seeds[i];
+
+      if (mode === 'shockwave') {
+        // Explosive radial sparks bursting outward from impact center
+        const burst = Math.min(1, uEff * 1.45 + (impactPulse || 0) * 0.25);
+        const rad = 0.6 + burst * (3.2 + s.r * 5.8);
+        const ang = s.a + timeSec * (s.alt === 0 ? 1.8 : -1.4);
+        const elev = (s.h - 0.5) * 4.4 * burst;
+        sp.position.set(ox + Math.cos(ang) * rad, Math.max(0.15, oy + elev), oz + Math.sin(ang) * rad * 0.55);
+        const sc = (0.28 + s.sz * 1.4) * (1.15 - burst * 0.55);
+        sp.scale.set(sc, sc, 1);
+        sp.material.color.setHex(s.alt === 0 ? 0xffe448 : s.alt === 1 ? 0x28fff0 : 0xff7a18);
+        sp.material.opacity = Math.max(0, (1 - burst * 0.72) * 0.88);
+        sp.visible = sp.material.opacity > 0.03;
+      } else if (mode === 'launch') {
+        // Fiery gold upward thruster sparks & exhaust trail behind launching hero
+        const cycle = (timeSec * (1.2 + s.spd) + s.h) % 1;
+        const rad = 0.35 + cycle * (1.4 + s.r * 1.4);
+        const ang = s.a + timeSec * 4.2;
+        sp.position.set(ox + Math.cos(ang) * rad, Math.max(0.08, oy - cycle * 4.2 + 0.6), oz + Math.sin(ang) * rad);
+        const sc = (0.24 + s.sz) * (1 - cycle * 0.65);
+        sp.scale.set(sc, sc * 1.8, 1);
+        sp.material.color.setHex(s.alt === 0 ? 0xffd22a : 0xff6a14);
+        sp.material.opacity = (1 - cycle) * 0.82;
+        sp.visible = true;
+      } else if (mode === 'energy_cube') {
+        // Tight sparkling cyan plasma motes orbiting & rising softly around the energy cube
+        if (i >= 24) { sp.visible = false; continue; }
+        const cycle = (timeSec * (0.45 + s.spd * 0.35) + s.h) % 1;
+        const rad = 0.42 + s.r * 0.68;
+        const ang = s.a + timeSec * (1.6 + s.spd * 0.6);
+        sp.position.set(ox + Math.cos(ang) * rad, oy + (cycle - 0.25) * 1.4, oz + Math.sin(ang) * rad * 0.7);
+        const sc = (0.10 + s.sz * 0.5) * Math.sin(cycle * Math.PI);
+        sp.scale.set(sc, sc, 1);
+        sp.material.color.setHex(s.alt === 0 ? 0x38fff0 : 0xd8ffff);
+        sp.material.opacity = Math.sin(cycle * Math.PI) * 0.72;
+        sp.visible = sp.material.opacity > 0.03;
+      } else if (mode === 'sunset_embers') {
+        // Subtle glowing warm sunset embers drifting gently over helipad
+        if (i >= 22) { sp.visible = false; continue; }
+        const cycle = (timeSec * (0.22 + s.spd * 0.16) + s.h) % 1;
+        const rad = 1.6 + s.r * 5.2;
+        const ang = s.a + timeSec * 0.35;
+        sp.position.set(ox + Math.cos(ang) * rad, 0.2 + cycle * 6.5, oz + Math.sin(ang) * rad);
+        const sc = 0.12 + s.sz * 0.45;
+        sp.scale.set(sc, sc, 1);
+        sp.material.color.setHex(s.alt === 0 ? 0xff8c32 : 0xffd068);
+        sp.material.opacity = Math.sin(cycle * Math.PI) * 0.45;
+        sp.visible = sp.material.opacity > 0.03;
+      } else if (mode === 'ash_motes') {
+        // Quiet drifting dust motes rising in HQ sconce light
+        if (i >= 18) { sp.visible = false; continue; }
+        const cycle = (timeSec * (0.15 + s.spd * 0.12) + s.h) % 1;
+        sp.position.set(ox + Math.cos(s.a + timeSec * 0.3) * (1.0 + s.r * 2.8), 0.3 + cycle * 4.8, oz + Math.sin(s.a) * (0.8 + s.r * 2.2));
+        const sc = 0.09 + s.sz * 0.32;
+        sp.scale.set(sc, sc, 1);
+        sp.material.color.setHex(0xffe8c2);
+        sp.material.opacity = Math.sin(cycle * Math.PI) * 0.32;
+        sp.visible = sp.material.opacity > 0.02;
+      } else {
+        // Subtle ambient golden streetlamp light motes
+        if (i >= 16) { sp.visible = false; continue; }
+        const cycle = (timeSec * (0.14 + s.spd * 0.10) + s.h) % 1;
+        sp.position.set(ox + Math.cos(s.a + timeSec * 0.25) * (2.5 + s.r * 6.5), 0.8 + cycle * 6.0, oz + Math.sin(s.a) * (2.5 + s.r * 6.5));
+        const sc = 0.10 + s.sz * 0.36;
+        sp.scale.set(sc, sc, 1);
+        sp.material.color.setHex(0xffe680);
+        sp.material.opacity = Math.sin(cycle * Math.PI) * 0.24;
+        sp.visible = sp.material.opacity > 0.02;
+      }
+    }
+  }
+
+  return { group, updateParticles };
+}
+
+/* ============================================================================
+ * THE 6 EXACT CAPTAIN INSTANT 3D SETS (Deep Roblox Lighting, AO & Halos!)
  * ============================================================================ */
 function buildAllSets(texLib) {
   const sets = {};
@@ -1477,18 +2080,19 @@ function buildAllSets(texLib) {
     ctx.fillRect(0, 0, w, h);
   }, 1, 1, 1);
 
-  const glassMat = new THREE.MeshStandardMaterial({ map: texLib.glassTower, color: 0xffffff, roughness: 0.32, metalness: 0.22, envMapIntensity: 0.30 });
-  const paleGlassMat = new THREE.MeshStandardMaterial({ map: texLib.paleTower, color: 0xd8dfee, roughness: 0.45, metalness: 0.12, envMapIntensity: 0.20 });
-  const brickWallMat = new THREE.MeshStandardMaterial({ map: texLib.brownstone, color: 0xffffff, roughness: 0.76, metalness: 0.04, envMapIntensity: 0.16 });
-  const sandstoneMat = new THREE.MeshStandardMaterial({ map: texLib.sandstoneTower, color: 0xffffff, roughness: 0.68, metalness: 0.04, envMapIntensity: 0.18 });
-  const paverMat = new THREE.MeshStandardMaterial({ map: texLib.brickPaver, color: 0xb6b2aa, roughness: 0.80, metalness: 0.04, envMapIntensity: 0.15 });
-  const asphaltMat = new THREE.MeshStandardMaterial({ map: texLib.asphaltRoad, color: 0xffffff, roughness: 0.88, metalness: 0.02, envMapIntensity: 0.10 });
-  const darkAsphaltMat = new THREE.MeshStandardMaterial({ map: texLib.darkAsphalt, color: 0xffffff, roughness: 0.90, metalness: 0.02, envMapIntensity: 0.10 });
+  const glassMat = new THREE.MeshStandardMaterial({ map: texLib.glassTower, color: 0xffffff, roughness: 0.32, metalness: 0.22, envMapIntensity: 0.28 });
+  const paleGlassMat = new THREE.MeshStandardMaterial({ map: texLib.paleTower, color: 0xd8dfee, roughness: 0.45, metalness: 0.12, envMapIntensity: 0.18 });
+  const brickWallMat = new THREE.MeshStandardMaterial({ map: texLib.brownstone, color: 0xffffff, roughness: 0.78, metalness: 0.04, envMapIntensity: 0.14 });
+  const sandstoneMat = new THREE.MeshStandardMaterial({ map: texLib.sandstoneTower, color: 0xffffff, roughness: 0.68, metalness: 0.04, envMapIntensity: 0.16 });
+  const paverMat = new THREE.MeshStandardMaterial({ map: texLib.brickPaver, color: 0xa8a49c, roughness: 0.82, metalness: 0.04, envMapIntensity: 0.12 });
+  const asphaltMat = new THREE.MeshStandardMaterial({ map: texLib.asphaltRoad, color: 0xffffff, roughness: 0.90, metalness: 0.02, envMapIntensity: 0.08 });
+  const darkAsphaltMat = new THREE.MeshStandardMaterial({ map: texLib.darkAsphalt, color: 0xffffff, roughness: 0.92, metalness: 0.02, envMapIntensity: 0.08 });
 
   /* ---------- SET 1: plaza_dusk (exact shot_000, shot_001, shot_020, shot_030, shot_040!) ---------- */
   {
     const g = new THREE.Group();
     const sky = new THREE.Mesh(new THREE.SphereGeometry(140, 22, 16), new THREE.MeshBasicMaterial({ map: texLib.skyDusk, side: THREE.BackSide }));
+    sky.userData.noShadow = true;
     g.add(sky);
 
     // Dark twilight plaza asphalt + flanking brick sidewalks
@@ -1501,6 +2105,17 @@ function buildAllSets(texLib) {
     const swL = new THREE.Mesh(swGeo, paverMat); swL.position.set(-18.5, -0.06, -10);
     const swR = new THREE.Mesh(swGeo, paverMat); swR.position.set(18.5, -0.06, -10);
     g.add(swL, swR);
+
+    // Curb & building-base Ambient Occlusion strips for crisp architectural grounding
+    const aoCurbL = createEdgeAOStrip(texLib.edgeAO, 120, 1.8, 0.56);
+    aoCurbL.rotation.z = -Math.PI / 2; aoCurbL.position.set(-9.7, 0.02, -10);
+    const aoCurbR = createEdgeAOStrip(texLib.edgeAO, 120, 1.8, 0.56);
+    aoCurbR.rotation.z = Math.PI / 2; aoCurbR.position.set(9.7, 0.02, -10);
+    const aoBldL = createEdgeAOStrip(texLib.edgeAO, 64, 2.2, 0.62);
+    aoBldL.rotation.z = -Math.PI / 2; aoBldL.position.set(-12.4, 0.075, -2);
+    const aoBldR = createEdgeAOStrip(texLib.edgeAO, 64, 2.2, 0.62);
+    aoBldR.rotation.z = Math.PI / 2; aoBldR.position.set(12.4, 0.075, -2);
+    g.add(aoCurbL, aoCurbR, aoBldL, aoBldR);
 
     // Towering hero steel-blue glass skyscraper directly behind plaza (exact shot_000 & shot_001!)
     const mainTower = new THREE.Mesh(new THREE.BoxGeometry(18, 68, 16), glassMat);
@@ -1533,30 +2148,32 @@ function buildAllSets(texLib) {
 
     // Lush multi-cluster leafy trees & glowing Victorian streetlamps + bollards (exact shot_000 / shot_001!)
     for (const [tx, tz, sc] of [[4.2, -5.8, 1.15], [8.8, -13, 1.35], [-9.2, -13, 1.25], [8.5, -22, 1.15], [-7.5, -22, 1.15]]) {
-      const t = createRobloxTree(texLib.foliage);
+      const t = createRobloxTree(texLib);
       t.position.set(tx, 0, tz);
       t.scale.setScalar(sc);
       g.add(t);
     }
     for (const [lx, lz] of [[4.8, -3.4], [-9.2, -4.5], [9.2, -12.0], [-9.2, -14.0], [9.2, 4.0], [-9.2, 4.0]]) {
-      const lp = createStreetlamp(lampGlow, poolTex);
+      const lp = createStreetlamp(lampGlow, poolTex, texLib);
       lp.position.set(lx, 0, lz);
       g.add(lp);
     }
     for (const bz of [-8, -2, 4, 10]) {
-      const bl = createBollard(); bl.position.set(-9.6, 0, bz);
-      const br = createBollard(); br.position.set(9.6, 0, bz);
+      const bl = createBollard(texLib); bl.position.set(-9.6, 0, bz);
+      const br = createBollard(texLib); br.position.set(9.6, 0, bz);
       g.add(bl, br);
     }
 
+    configureShadows(g, true, true);
     sets.plaza_dusk = {
       group: g,
-      fogColor: 0x242c4c,
-      fogDensity: 0.0055,
-      hemi: [0x7e92cc, 0x3b2d18, 0.48],
-      key: [0xffe4b8, 1.35, [12, 22, 18]],
-      rim: [0x4c7eff, 0.65, [-14, 14, -18]],
-      pt: [0xffe048, 2.6, [4.6, 4.8, -2.5]]
+      fogColor: 0x252e4f,
+      fogDensity: 0.0052,
+      hemi: [0x8296d0, 0x352818, 0.47],
+      key: [0xffe2b4, 1.42, [12, 22, 18]],
+      fill: [0x768ecc, 0.24, [-12, 8, 14]],
+      rim: [0x588cff, 0.80, [-14, 14, -18]],
+      pt: [0xffe048, 2.8, [4.6, 5.2, -2.6]]
     };
   }
 
@@ -1564,6 +2181,7 @@ function buildAllSets(texLib) {
   {
     const g = new THREE.Group();
     const sky = new THREE.Mesh(new THREE.SphereGeometry(140, 20, 14), new THREE.MeshBasicMaterial({ map: texLib.skyDusk, side: THREE.BackSide }));
+    sky.userData.noShadow = true;
     g.add(sky);
 
     const road = new THREE.Mesh(new THREE.PlaneGeometry(20, 140), asphaltMat);
@@ -1574,6 +2192,13 @@ function buildAllSets(texLib) {
     const swR = new THREE.Mesh(new THREE.BoxGeometry(16, 0.24, 140), paverMat); swR.position.set(18, -0.06, 0);
     g.add(swL, swR);
 
+    // Curb AO strips along avenue edges
+    const aoCurbL = createEdgeAOStrip(texLib.edgeAO, 120, 1.8, 0.62);
+    aoCurbL.rotation.z = -Math.PI / 2; aoCurbL.position.set(-9.1, 0.02, 0);
+    const aoCurbR = createEdgeAOStrip(texLib.edgeAO, 120, 1.8, 0.62);
+    aoCurbR.rotation.z = Math.PI / 2; aoCurbR.position.set(9.1, 0.02, 0);
+    g.add(aoCurbL, aoCurbR);
+
     const backFacade = new THREE.Mesh(new THREE.BoxGeometry(56, 36, 10), brickWallMat);
     backFacade.position.set(0, 18, -28);
     const sideL = new THREE.Mesh(new THREE.BoxGeometry(12, 40, 70), brickWallMat); sideL.position.set(-22, 20, 0);
@@ -1581,24 +2206,26 @@ function buildAllSets(texLib) {
     g.add(backFacade, sideL, sideR);
 
     for (const [lx, lz] of [[-10.2, -10], [10.2, -10], [-10.2, 4], [10.2, 4]]) {
-      const lp = createStreetlamp(lampGlow, poolTex);
+      const lp = createStreetlamp(lampGlow, poolTex, texLib);
       lp.position.set(lx, 0, lz);
       g.add(lp);
     }
     for (const bz of [-12, -4, 4, 12]) {
-      const bl = createBollard(); bl.position.set(-9.5, 0, bz);
-      const br = createBollard(); br.position.set(9.5, 0, bz);
+      const bl = createBollard(texLib); bl.position.set(-9.5, 0, bz);
+      const br = createBollard(texLib); br.position.set(9.5, 0, bz);
       g.add(bl, br);
     }
 
+    configureShadows(g, true, true);
     sets.avenue_crowd = {
       group: g,
-      fogColor: 0x161824,
-      fogDensity: 0.005,
-      hemi: [0x8894be, 0x35281a, 0.52],
-      key: [0xffe2a8, 1.45, [10, 26, 16]],
-      rim: [0x7898ff, 0.55, [-16, 12, -14]],
-      pt: [0xffd840, 2.2, [0, 8.0, -2]]
+      fogColor: 0x10131e,
+      fogDensity: 0.0055,
+      hemi: [0x6c7ba8, 0x1c1510, 0.36],
+      key: [0xffda94, 1.48, [10, 26, 16]],
+      fill: [0x506290, 0.18, [-10, 8, 12]],
+      rim: [0x6e92ff, 0.72, [-16, 12, -14]],
+      pt: [0xffd840, 2.4, [0, 8.0, -2]]
     };
   }
 
@@ -1606,6 +2233,7 @@ function buildAllSets(texLib) {
   {
     const g = new THREE.Group();
     const sky = new THREE.Mesh(new THREE.SphereGeometry(140, 20, 14), new THREE.MeshBasicMaterial({ map: texLib.skyGolden, side: THREE.BackSide }));
+    sky.userData.noShadow = true;
     g.add(sky);
 
     const road = new THREE.Mesh(new THREE.PlaneGeometry(18, 140), asphaltMat);
@@ -1613,7 +2241,7 @@ function buildAllSets(texLib) {
     g.add(road);
 
     // Crisp bright white zebra crosswalks (exact shot_015!)
-    const cwMat = new THREE.MeshStandardMaterial({ map: texLib.crosswalk, color: 0xffffff, roughness: 0.85, envMapIntensity: 0.1 });
+    const cwMat = new THREE.MeshStandardMaterial({ map: texLib.crosswalk, color: 0xffffff, roughness: 0.85, envMapIntensity: 0.08 });
     const cw1 = new THREE.Mesh(new THREE.PlaneGeometry(17.5, 5.4), cwMat);
     cw1.rotation.x = -Math.PI / 2; cw1.position.set(0, 0.03, 3.8);
     const cw2 = new THREE.Mesh(new THREE.PlaneGeometry(17.5, 5.4), cwMat);
@@ -1622,13 +2250,20 @@ function buildAllSets(texLib) {
 
     // Vivid golden-yellow illuminated running-bond brick sidewalks (exact shot_045!)
     const goldBrickMat = new THREE.MeshStandardMaterial({
-      map: texLib.brickPaver, color: 0xffe84a,
-      emissive: 0x483800, emissiveIntensity: 0.35,
-      roughness: 0.68, envMapIntensity: 0.15
+      map: texLib.brickPaver, color: 0xffe446,
+      emissive: 0x523c00, emissiveIntensity: 0.34,
+      roughness: 0.68, envMapIntensity: 0.12
     });
     const swL = new THREE.Mesh(new THREE.BoxGeometry(16, 0.24, 140), goldBrickMat); swL.position.set(-16.5, -0.05, 0);
     const swR = new THREE.Mesh(new THREE.BoxGeometry(16, 0.24, 140), goldBrickMat); swR.position.set(16.5, -0.05, 0);
     g.add(swL, swR);
+
+    // Curb & building-base AO strips for warm golden-hour contrast
+    const aoCurbL = createEdgeAOStrip(texLib.edgeAO, 120, 1.6, 0.54);
+    aoCurbL.rotation.z = -Math.PI / 2; aoCurbL.position.set(-8.2, 0.02, 0);
+    const aoCurbR = createEdgeAOStrip(texLib.edgeAO, 120, 1.6, 0.54);
+    aoCurbR.rotation.z = Math.PI / 2; aoCurbR.position.set(8.2, 0.02, 0);
+    g.add(aoCurbL, aoCurbR);
 
     // Sunlit Manhattan sandstone & brownstone towers flanking the golden canyon (leaving wide open yellow sidewalk x = 9..15!)
     for (let i = 0; i < 5; i++) {
@@ -1641,12 +2276,11 @@ function buildAllSets(texLib) {
     }
 
     // Grand Neoclassical Stone Bank with pediment, Ionic columns & US Flags (exact shot_015!)
-    const marbleMat = new THREE.MeshStandardMaterial({ color: 0xdec4ac, roughness: 0.62, envMapIntensity: 0.18 });
+    const marbleMat = new THREE.MeshStandardMaterial({ color: 0xdec4ac, roughness: 0.62, envMapIntensity: 0.16 });
     const bankBody = new THREE.Mesh(new THREE.BoxGeometry(8, 13, 20), marbleMat);
     bankBody.position.set(17.5, 6.5, -16);
     const entablature = new THREE.Mesh(new THREE.BoxGeometry(7, 2.4, 20), marbleMat);
     entablature.position.set(14.8, 11.8, -16);
-    // Triangular roof pediment
     const pedGeo = new THREE.CylinderGeometry(0, 6.2, 3.2, 4);
     pedGeo.rotateY(Math.PI / 4);
     const pediment = new THREE.Mesh(pedGeo, marbleMat);
@@ -1666,7 +2300,7 @@ function buildAllSets(texLib) {
     flag2.position.set(11.6, 6.8, -16.5); flag2.rotation.y = -0.35;
     g.add(flag1, flag2);
 
-    // Overhead silver traffic signal gantry with blazing white light & crisp red traffic light (shot_015!)
+    // Overhead silver traffic signal gantry with blazing white light + volumetric glare halo (exact shot_015!)
     const poleMat = new THREE.MeshStandardMaterial({ color: 0xa2a8b2, roughness: 0.35, metalness: 0.65 });
     const gantryPost = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 12.2, 8), poleMat);
     gantryPost.position.set(-8.6, 6.1, -6.5);
@@ -1677,27 +2311,32 @@ function buildAllSets(texLib) {
     sigBox.position.set(3.0, 10.3, -6.5);
     const redLight = new THREE.Mesh(new THREE.CircleGeometry(0.30, 12), new THREE.MeshBasicMaterial({ color: 0xff1c1c }));
     redLight.position.set(3.0, 11.0, -6.12);
-    // Blazing white overhead streetlight bulb on left (creates exact shot_015 white bloom flare!)
+    const redHalo = createHaloSprite(texLib.volumetricHalo, 0xff2818, 1.4, 1.4, 0.58);
+    redHalo.position.set(3.0, 11.0, -6.05);
     const glareBulb = new THREE.Mesh(new THREE.SphereGeometry(0.85, 12, 10), new THREE.MeshBasicMaterial({ color: 0xffffff }));
     glareBulb.position.set(-5.6, 10.6, -6.5);
-    g.add(gantryPost, gantryArm, sigBox, redLight, glareBulb);
+    const glareHalo = createHaloSprite(texLib.volumetricHalo, 0xfff8dc, 6.4, 6.4, 0.88);
+    glareHalo.position.set(-5.6, 10.6, -6.2);
+    g.add(gantryPost, gantryArm, sigBox, redLight, redHalo, glareBulb, glareHalo);
 
     // Vintage streetlamps + lush leafy trees (including right golden brick sidewalk for exact shot_045!)
-    const lp1 = createStreetlamp(lampGlow, poolTex); lp1.position.set(3.8, 0, -2.5);
-    const lp2 = createStreetlamp(lampGlow, poolTex); lp2.position.set(-8.5, 0, -12);
-    const lp3 = createStreetlamp(lampGlow, poolTex); lp3.position.set(14.0, 0, -2.2);
-    const tr = createRobloxTree(texLib.foliage); tr.position.set(5.4, 0, -4.8); tr.scale.setScalar(1.25);
-    const tr2 = createRobloxTree(texLib.foliage); tr2.position.set(15.2, 0, -5.8); tr2.scale.setScalar(1.3);
+    const lp1 = createStreetlamp(lampGlow, poolTex, texLib); lp1.position.set(3.8, 0, -2.5);
+    const lp2 = createStreetlamp(lampGlow, poolTex, texLib); lp2.position.set(-8.5, 0, -12);
+    const lp3 = createStreetlamp(lampGlow, poolTex, texLib); lp3.position.set(14.0, 0, -2.2);
+    const tr = createRobloxTree(texLib); tr.position.set(5.4, 0, -4.8); tr.scale.setScalar(1.25);
+    const tr2 = createRobloxTree(texLib); tr2.position.set(15.2, 0, -5.8); tr2.scale.setScalar(1.3);
     g.add(lp1, lp2, lp3, tr, tr2);
 
+    configureShadows(g, true, true);
     sets.intersection_golden = {
       group: g,
-      fogColor: 0xc99c84,
-      fogDensity: 0.0045,
-      hemi: [0xffe0bc, 0x5c3e26, 0.62],
-      key: [0xffd28e, 1.55, [16, 22, 16]],
-      rim: [0xff9654, 0.65, [-16, 10, -18]],
-      pt: [0xffe640, 2.8, [3.6, 5.5, -2.0]]
+      fogColor: 0xc29274,
+      fogDensity: 0.0042,
+      hemi: [0xffd8aa, 0x482d18, 0.52],
+      key: [0xffcc78, 1.68, [16, 20, 16]],
+      fill: [0xffa860, 0.24, [-12, 8, 14]],
+      rim: [0xff9c3c, 0.92, [-16, 10, -18]],
+      pt: [0xffe640, 3.2, [13.5, 5.6, -2.0]]
     };
   }
 
@@ -1705,6 +2344,7 @@ function buildAllSets(texLib) {
   {
     const g = new THREE.Group();
     const sky = new THREE.Mesh(new THREE.SphereGeometry(140, 20, 14), new THREE.MeshBasicMaterial({ map: texLib.skyDusk, side: THREE.BackSide }));
+    sky.userData.noShadow = true;
     g.add(sky);
 
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), darkAsphaltMat);
@@ -1718,7 +2358,7 @@ function buildAllSets(texLib) {
 
     // Exact JET-BLACK & RICH GOLD hanging LEAGUE OF GREATNESS banner (MeshBasicMaterial keeps blacks pure #020203!)
     const poleMat = new THREE.MeshStandardMaterial({ color: 0x0a0b10, roughness: 0.35, metalness: 0.65 });
-    const goldMat = new THREE.MeshStandardMaterial({ color: 0xf4b600, emissive: 0x553800, emissiveIntensity: 0.3, roughness: 0.25, metalness: 0.5 });
+    const goldMat = new THREE.MeshStandardMaterial({ color: 0xf4b600, emissive: 0x553800, emissiveIntensity: 0.32, roughness: 0.25, metalness: 0.5 });
     const poleL = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 15.8, 10), poleMat); poleL.position.set(-4.35, 7.9, -2.6);
     const poleR = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 15.8, 10), poleMat); poleR.position.set(4.35, 7.9, -2.6);
     const finL = new THREE.Mesh(new THREE.SphereGeometry(0.32, 10, 8), goldMat); finL.position.set(-4.35, 15.85, -2.6);
@@ -1734,23 +2374,27 @@ function buildAllSets(texLib) {
     bannerPlane.position.set(0, 9.4, -2.6);
     g.add(poleL, poleR, finL, finR, crossbar, bannerPlane);
 
-    // Glossy red speaker podium in front (exact shot_065!)
+    // Glossy red speaker podium in front + soft floor AO (exact shot_065!)
     const woodMat = new THREE.MeshStandardMaterial({ color: 0x9e120e, roughness: 0.44, metalness: 0.08, envMapIntensity: 0.22 });
     const podium = new THREE.Mesh(new THREE.BoxGeometry(1.65, 2.45, 1.05), woodMat);
     podium.position.set(0, 1.225, 1.45);
     const podiumTop = new THREE.Mesh(new THREE.BoxGeometry(1.98, 0.18, 1.25), woodMat);
     podiumTop.position.set(0, 2.50, 1.45);
     podiumTop.rotation.x = 0.15;
-    g.add(podium, podiumTop);
+    const podAO = createGroundAO(texLib.contactShadow, 1.6, 1.2, 0.72);
+    podAO.position.set(0, 0.022, 1.45);
+    g.add(podium, podiumTop, podAO);
 
+    configureShadows(g, true, true);
     sets.league_stage = {
       group: g,
-      fogColor: 0x161d36,
+      fogColor: 0x131930,
       fogDensity: 0.005,
-      hemi: [0x788cc4, 0x261d18, 0.50],
-      key: [0xffe0a0, 1.45, [8, 18, 16]],
-      rim: [0xffaa00, 0.65, [-10, 12, -8]],
-      pt: [0xffe07d, 1.8, [0, 7.5, 4.5]]
+      hemi: [0x6e82ba, 0x1c1512, 0.44],
+      key: [0xffde98, 1.54, [8, 18, 16]],
+      fill: [0x647ab8, 0.22, [-10, 8, 12]],
+      rim: [0xffb424, 0.86, [-10, 12, -8]],
+      pt: [0xffe07d, 2.2, [0, 7.5, 4.5]]
     };
   }
 
@@ -1758,6 +2402,7 @@ function buildAllSets(texLib) {
   {
     const g = new THREE.Group();
     const sky = new THREE.Mesh(new THREE.SphereGeometry(140, 24, 16), new THREE.MeshBasicMaterial({ map: texLib.skySunset, side: THREE.BackSide }));
+    sky.userData.noShadow = true;
     g.add(sky);
 
     // Pitch-black rooftop deck (exact shot_075!)
@@ -1768,7 +2413,7 @@ function buildAllSets(texLib) {
     roof.position.y = -1.0;
     g.add(roof);
 
-    // Blazing glowing orange-red circular helipad ring (exact shot_075!)
+    // Blazing glowing orange-red circular helipad ring + soft radial up-glow haze (exact shot_075!)
     const ring = new THREE.Mesh(
       new THREE.RingGeometry(4.0, 5.1, 44),
       new THREE.MeshBasicMaterial({ color: 0xff5a00, side: THREE.DoubleSide })
@@ -1785,20 +2430,38 @@ function buildAllSets(texLib) {
     outerRing.position.y = 0.03;
     g.add(outerRing);
 
+    const padGlow = new THREE.Mesh(
+      new THREE.PlaneGeometry(14.5, 14.5),
+      new THREE.MeshBasicMaterial({
+        map: texLib.volumetricHalo,
+        color: 0xff5400,
+        transparent: true,
+        opacity: 0.34,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      })
+    );
+    padGlow.rotation.x = -Math.PI / 2;
+    padGlow.position.y = 0.035;
+    padGlow.userData.noShadow = true;
+    g.add(padGlow);
+
     // Silhouetted dusk glass skyscraper rising on left background (exact shot_075!)
-    const duskGlass = new THREE.MeshStandardMaterial({ map: texLib.glassTower, color: 0x9e6878, roughness: 0.45, metalness: 0.15, envMapIntensity: 0.18 });
+    const duskGlass = new THREE.MeshStandardMaterial({ map: texLib.glassTower, color: 0x865668, roughness: 0.45, metalness: 0.15, envMapIntensity: 0.14 });
     const distTower = new THREE.Mesh(new THREE.BoxGeometry(13, 30, 13), duskGlass);
     distTower.position.set(-14, -4, -22);
     g.add(distTower);
 
+    configureShadows(g, true, true);
     sets.rooftop_sunset = {
       group: g,
-      fogColor: 0x481a24,
-      fogDensity: 0.0045,
-      hemi: [0xff7862, 0x1e080e, 0.55],
-      key: [0xff8638, 1.75, [16, 10, 14]],
-      rim: [0xff3248, 1.05, [-14, 14, -16]],
-      pt: [0xff6000, 2.6, [0, 2.2, 2.5]]
+      fogColor: 0x4a2434,
+      fogDensity: 0.0040,
+      hemi: [0xd48288, 0x1a0810, 0.50],
+      key: [0xff904a, 1.72, [16, 10, 14]],
+      fill: [0x6e5478, 0.24, [-14, 6, 12]],
+      rim: [0xff4458, 1.05, [-14, 14, -16]],
+      pt: [0xff5c00, 2.8, [0, 2.0, 2.5]]
     };
   }
 
@@ -1806,7 +2469,7 @@ function buildAllSets(texLib) {
   {
     const g = new THREE.Group();
     const darkWall = new THREE.MeshBasicMaterial({ color: 0x030305 });
-    const floorMat = new THREE.MeshStandardMaterial({ color: 0x3b3d4a, roughness: 0.78, metalness: 0.04, envMapIntensity: 0.12 });
+    const floorMat = new THREE.MeshStandardMaterial({ color: 0x252732, roughness: 0.80, metalness: 0.04, envMapIntensity: 0.08 });
 
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(34, 34), floorMat);
     floor.rotation.x = -Math.PI / 2;
@@ -1820,22 +2483,45 @@ function buildAllSets(texLib) {
     rightWall.position.set(12, 10, 0);
     g.add(backWall, leftWall, rightWall);
 
-    // Blazing white wall sconce orb right behind hero (exact shot_055 bloom halo!)
+    // Wall-to-floor AO strips so dark HQ floor meets walls seamlessly
+    const backAO = createEdgeAOStrip(texLib.edgeAO, 32, 3.2, 0.82);
+    backAO.position.set(0, 0.02, -6.2);
+    g.add(backAO);
+
+    // Blazing white wall sconce orb + large soft volumetric halo + warm floor spill (exact shot_055!)
     const sconce = new THREE.Mesh(
       new THREE.SphereGeometry(0.95, 16, 12),
       new THREE.MeshBasicMaterial({ color: 0xffffff })
     );
     sconce.position.set(0.75, 4.4, -6.2);
-    g.add(sconce);
+    const sconceHalo = createHaloSprite(texLib.volumetricHalo, 0xfff5e4, 4.8, 4.8, 0.78);
+    sconceHalo.position.set(0.75, 4.4, -5.85);
+    const sconcePool = new THREE.Mesh(
+      new THREE.CircleGeometry(4.6, 24),
+      new THREE.MeshBasicMaterial({
+        color: 0xffecc8,
+        alphaMap: poolTex,
+        transparent: true,
+        opacity: 0.24,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      })
+    );
+    sconcePool.rotation.x = -Math.PI / 2;
+    sconcePool.position.set(0.35, 0.028, 0.4);
+    sconcePool.userData.noShadow = true;
+    g.add(sconce, sconceHalo, sconcePool);
 
+    configureShadows(g, true, true);
     sets.hq_interior = {
       group: g,
-      fogColor: 0x040407,
-      fogDensity: 0.010,
-      hemi: [0x4c5674, 0x201d24, 0.36],
-      key: [0xffe8cc, 1.45, [6, 10, 12]],
-      rim: [0x00e5ff, 0.55, [-8, 8, -4]],
-      pt: [0xfff6dd, 3.2, [0.75, 4.4, -4.2]]
+      fogColor: 0x030306,
+      fogDensity: 0.011,
+      hemi: [0x3c4560, 0x121016, 0.30],
+      key: [0xffe6c4, 1.56, [6, 10, 12]],
+      fill: [0x323b56, 0.16, [-8, 6, 10]],
+      rim: [0x58a8ff, 0.72, [-8, 8, -4]],
+      pt: [0xfff4d8, 3.6, [0.75, 4.4, -4.2]]
     };
   }
 
@@ -1853,9 +2539,18 @@ function setArmPose(arm, shRot, elRot) {
   }
 }
 
-function applyActorPose(rig, poseName, t, capeBoost = 1.0) {
-  const breathe = Math.sin(t * 2.8) * 0.03;
-  rig.body.position.set(0, 0, 0);
+function applyActorPose(rig, poseName, t, capeBoost = 1.0, uEff = 0.5, impactPulse = 0) {
+  const Anim = window.CIAnim;
+  const breathe = Math.sin(t * 2.6) * 0.028;
+  const headDrift = Math.sin(t * 1.55) * 0.045;
+
+  // Volume-preserving squash & stretch + anticipation vertical offset
+  const sq = Anim
+    ? Anim.computeSquashStretch(poseName, uEff, t, impactPulse)
+    : { sx: 1, sy: 1, sz: 1, dy: 0 };
+
+  rig.body.position.set(0, sq.dy, 0);
+  rig.body.scale.set(sq.sx, sq.sy, sq.sz);
   rig.body.rotation.set(0, 0, 0);
   rig.torso.rotation.set(0, 0, 0);
   rig.neck.rotation.set(0, 0, 0);
@@ -1866,104 +2561,149 @@ function applyActorPose(rig, poseName, t, capeBoost = 1.0) {
 
   if (rig.isMech) {
     if (poseName === 'mech_roar') {
-      rig.armL.rotation.set(-0.85 - Math.sin(t * 4) * 0.12, 0, 0.45);
-      rig.armR.rotation.set(-0.85 + Math.sin(t * 4) * 0.12, 0, -0.45);
-      rig.neck.rotation.x = -0.05 + Math.sin(t * 5) * 0.04;
+      const heave = Math.sin(t * 3.6);
+      rig.torso.rotation.x = 0.06 + heave * 0.035;
+      rig.armL.rotation.set(-0.85 - heave * 0.14, 0, 0.45 + heave * 0.05);
+      rig.armR.rotation.set(-0.85 + heave * 0.14, 0, -0.45 - heave * 0.05);
+      rig.neck.rotation.set(-0.06 + Math.sin(t * 5.2) * 0.045, Math.sin(t * 2.1) * 0.05, 0);
     } else if (poseName === 'mech_slam') {
-      const slam = Math.sin(t * 5.2);
-      rig.armL.rotation.set(-1.55 + slam * 0.65, 0, 0.25);
-      rig.armR.rotation.set(-1.55 + slam * 0.65, 0, -0.25);
-      rig.torso.rotation.x = 0.12 + slam * 0.08;
+      // Heavy wind-up anticipation -> explosive downward slam follow-through
+      const cyc = (uEff * 1.6) % 1;
+      const slamWave = cyc < 0.35
+        ? -Math.sin((cyc / 0.35) * Math.PI * 0.5) * 0.72
+        : Math.sin(((cyc - 0.35) / 0.65) * Math.PI) * 0.85;
+      rig.armL.rotation.set(-1.55 + slamWave, 0, 0.25);
+      rig.armR.rotation.set(-1.55 + slamWave, 0, -0.25);
+      rig.torso.rotation.x = 0.12 + slamWave * 0.14;
+      rig.neck.rotation.x = -0.08 + slamWave * 0.06;
     } else if (poseName === 'mech_hit') {
-      rig.torso.rotation.x = -0.32;
-      rig.torso.rotation.z = -0.16;
-      rig.armL.rotation.set(-1.1, 0, 0.85);
-      rig.armR.rotation.set(-0.8, 0, -0.90);
+      const recoil = Anim ? Anim.easeOutBack(Math.min(1, uEff * 1.6), 1.2) : 1.0;
+      const jolt = impactPulse * 0.12;
+      rig.torso.rotation.x = -0.30 * recoil - jolt;
+      rig.torso.rotation.z = -0.15 * recoil;
+      rig.neck.rotation.x = -0.18 * recoil;
+      rig.armL.rotation.set(-1.12 * recoil, 0, 0.88);
+      rig.armR.rotation.set(-0.82 * recoil, 0, -0.92);
     }
     return;
   }
 
   switch (poseName) {
     case 'fist_clasp':
-      // Exact shot_000 iconic hands-clasped-in-front power stance (+Z on armL swings inward toward +X!)
-      setArmPose(rig.armL, [-0.82, 0.08, 0.44], [-0.52, 0.12, 0.92]);
-      setArmPose(rig.armR, [-0.82, -0.08, -0.44], [-0.52, -0.12, -0.92]);
-      rig.neck.rotation.x = 0.04 + breathe;
+      // Exact shot_000 iconic hands-clasped-in-front power stance with living shoulder/breath tension
+      rig.torso.rotation.x = 0.02 + breathe * 0.45;
+      setArmPose(rig.armL, [-0.82 + breathe * 0.4, 0.08, 0.44], [-0.52, 0.12, 0.92]);
+      setArmPose(rig.armR, [-0.82 + breathe * 0.4, -0.08, -0.44], [-0.52, -0.12, -0.92]);
+      rig.neck.rotation.set(0.04 + breathe * 0.8, headDrift * 0.4, 0);
       break;
     case 'hero_hips':
-      setArmPose(rig.armL, [-0.10, 0, -0.22], [-0.20, 0, 0.34]);
-      setArmPose(rig.armR, [-0.10, 0, 0.22], [-0.20, 0, -0.34]);
-      rig.neck.rotation.y = Math.sin(t * 1.4) * 0.06;
+      rig.torso.rotation.z = Math.sin(t * 1.4) * 0.02;
+      setArmPose(rig.armL, [-0.10, 0, -0.22 - breathe * 0.5], [-0.20, 0, 0.34]);
+      setArmPose(rig.armR, [-0.10, 0, 0.22 + breathe * 0.5], [-0.20, 0, -0.34]);
+      rig.neck.rotation.set(breathe * 0.5, headDrift, -0.02 + Math.sin(t * 1.1) * 0.02);
       break;
     case 'arms_crossed':
-      // Exact shot_045 & shot_075 tight folded arms cleanly across front of chest!
+      // Exact shot_045 & shot_075 tight folded arms cleanly across front of chest + confident stance
+      rig.torso.rotation.x = -0.02 + breathe * 0.4;
       setArmPose(rig.armL, [-0.72, 0.08, 0.38], [-0.58, 0.14, 1.05]);
       setArmPose(rig.armR, [-0.78, -0.08, -0.38], [-0.52, -0.14, -1.05]);
+      rig.neck.rotation.set(0.02 + breathe * 0.5, headDrift * 0.5, 0.02);
       break;
-    case 'hover_idle':
-      rig.body.position.y = Math.sin(t * 3.0) * 0.22;
-      setArmPose(rig.armL, [-0.14, 0, -0.28], [-0.12, 0, 0]);
-      setArmPose(rig.armR, [-0.14, 0, 0.28], [-0.12, 0, 0]);
-      rig.legL.rotation.x = 0.20;
-      rig.legR.rotation.x = -0.10;
+    case 'hover_idle': {
+      const bob = Math.sin(t * 2.9) * 0.22 + Math.sin(t * 5.8) * 0.03;
+      rig.body.position.y += bob;
+      rig.torso.rotation.x = 0.06 + Math.cos(t * 2.9) * 0.03;
+      setArmPose(rig.armL, [-0.14 + Math.sin(t * 2.9) * 0.05, 0, -0.28], [-0.12, 0, 0]);
+      setArmPose(rig.armR, [-0.14 + Math.sin(t * 2.9) * 0.05, 0, 0.28], [-0.12, 0, 0]);
+      rig.legL.rotation.x = 0.20 + Math.sin(t * 2.9 - 0.6) * 0.06;
+      rig.legR.rotation.x = -0.10 + Math.cos(t * 2.9 - 0.6) * 0.05;
+      rig.neck.rotation.set(-0.04, headDrift * 0.6, 0);
       break;
-    case 'hover_punch':
-      rig.body.position.y = Math.sin(t * 3.8) * 0.18;
-      rig.torso.rotation.x = 0.18;
-      setArmPose(rig.armL, [-0.55, 0, -0.34], [-0.45, 0, 0]);
-      setArmPose(rig.armR, [-1.62, 0, 0.08], [-0.10, 0, 0]);
+    }
+    case 'hover_punch': {
+      // Anticipation wind-up -> forward kinetic thrust
+      const lunge = Anim ? Anim.easeOutExpo(Math.min(1, Math.max(0, (uEff - 0.18) / 0.55))) : 0.7;
+      rig.body.position.y += Math.sin(t * 3.8) * 0.16;
+      rig.torso.rotation.x = 0.12 + lunge * 0.12;
+      rig.torso.rotation.y = 0.14 - lunge * 0.32;
+      setArmPose(rig.armL, [-0.45 - lunge * 0.18, 0, -0.34], [-0.45, 0, 0]);
+      setArmPose(rig.armR, [-0.75 - lunge * 0.92, 0, 0.08], [-0.35 + lunge * 0.28, 0, 0]);
       rig.legL.rotation.x = 0.32;
+      rig.neck.rotation.y = -rig.torso.rotation.y * 0.65;
       break;
-    case 'punch_impact':
-      rig.torso.rotation.x = 0.28;
-      rig.torso.rotation.y = -0.32;
-      setArmPose(rig.armR, [-1.68, 0.10, 0.05], [0, 0, 0]);
-      setArmPose(rig.armL, [0.55, 0, -0.36], [-0.4, 0, 0]);
-      rig.legL.rotation.x = -0.32;
-      rig.legR.rotation.x = 0.36;
+    }
+    case 'punch_impact': {
+      // Explosive wind-up -> hit-stop punch strike -> follow-through settle
+      const strike = Anim ? Anim.easeOutExpo(Math.min(1, uEff / 0.38)) : 1.0;
+      const follow = 1.0 + impactPulse * 0.14;
+      rig.torso.rotation.x = (0.28 * strike) * follow;
+      rig.torso.rotation.y = (-0.34 * strike) * follow;
+      setArmPose(rig.armR, [-1.72 * strike, 0.10, 0.06], [0, 0, 0]);
+      setArmPose(rig.armL, [0.58 * strike, 0, -0.36], [-0.42, 0, 0]);
+      rig.legL.rotation.x = -0.34 * strike;
+      rig.legR.rotation.x = 0.38 * strike;
+      rig.neck.rotation.set(-0.08, 0.22 * strike, 0);
       break;
-    case 'sky_launch':
-      rig.torso.rotation.x = 0.12;
-      setArmPose(rig.armL, [-2.72, 0, -0.14], [0, 0, 0]);
-      setArmPose(rig.armR, [-2.62, 0, 0.14], [0, 0, 0]);
-      rig.legL.rotation.x = 0.22;
-      rig.legR.rotation.x = 0.08;
+    }
+    case 'sky_launch': {
+      // Anticipation crouch (u < 0.22) -> aerodynamic rocket stretch!
+      const launch = Anim ? Anim.easeOutExpo(Math.max(0, (uEff - 0.18) / 0.55)) : 1.0;
+      const crouch = uEff < 0.22 ? Math.sin((uEff / 0.22) * Math.PI) : 0;
+      rig.torso.rotation.x = 0.18 * crouch + 0.12 * launch;
+      setArmPose(rig.armL, [-0.55 * crouch - 2.75 * launch, 0, -0.14], [0, 0, 0]);
+      setArmPose(rig.armR, [-0.55 * crouch - 2.65 * launch, 0, 0.14], [0, 0, 0]);
+      rig.legL.rotation.x = 0.24 * launch - 0.28 * crouch;
+      rig.legR.rotation.x = 0.10 * launch + 0.22 * crouch;
+      rig.neck.rotation.x = -0.18 * launch;
       break;
+    }
     case 'wave_cheer':
-      // Exact shot_045 Emerald Star upbeat pose without colliding with Captain!
-      setArmPose(rig.armL, [-0.35, 0, -0.52], [-0.55, 0, -0.20]);
+      // Upbeat rhythmic wave with lively wrist/elbow follow-through
+      setArmPose(rig.armL, [-0.38 + Math.sin(t * 5.2) * 0.08, 0, -0.52], [-0.55 + Math.cos(t * 5.2) * 0.12, 0, -0.20]);
       setArmPose(rig.armR, [-0.25, 0, 0.22], [-0.25, 0, 0]);
+      rig.neck.rotation.set(0, headDrift * 0.7, Math.sin(t * 2.6) * 0.04);
       break;
-    case 'victory_arms':
-      setArmPose(rig.armL, [-2.45, 0, -0.32], [0, 0, 0]);
-      setArmPose(rig.armR, [-2.45, 0, 0.32], [0, 0, 0]);
+    case 'victory_arms': {
+      const lift = Math.sin(t * 4.4) * 0.08;
+      setArmPose(rig.armL, [-2.45 + lift, 0, -0.32], [0, 0, 0]);
+      setArmPose(rig.armR, [-2.45 - lift, 0, 0.32], [0, 0, 0]);
+      rig.neck.rotation.x = -0.08 + breathe;
       break;
+    }
     case 'podium_speech':
-      // Exact shot_065 standing confidently behind red podium!
-      setArmPose(rig.armL, [-0.62 + Math.sin(t * 4) * 0.08, 0, 0.14], [-0.42, 0, 0.12]);
-      setArmPose(rig.armR, [-0.66 - Math.sin(t * 4) * 0.08, 0, -0.14], [-0.42, 0, -0.12]);
+      // Exact shot_065 standing confidently behind red podium with rhythmic orator gestures!
+      rig.torso.rotation.y = Math.sin(t * 1.8) * 0.04;
+      setArmPose(rig.armL, [-0.62 + Math.sin(t * 4.0) * 0.10, 0, 0.14], [-0.42 + Math.cos(t * 4.0) * 0.08, 0, 0.12]);
+      setArmPose(rig.armR, [-0.66 - Math.sin(t * 4.0) * 0.10, 0, -0.14], [-0.42 - Math.cos(t * 4.0) * 0.08, 0, -0.12]);
+      rig.neck.rotation.set(breathe, Math.sin(t * 2.2) * 0.07, 0);
       break;
     case 'desk_hands':
-      // Exact shot_020 hands resting forward on merch table!
+      // Exact shot_020 hands resting forward on merch table with weary sigh!
+      rig.torso.rotation.x = 0.06 + breathe * 0.6;
       setArmPose(rig.armL, [-0.74, 0.06, 0.14], [-0.48, 0.08, 0.16]);
       setArmPose(rig.armR, [-0.74, -0.06, -0.14], [-0.48, -0.08, -0.16]);
+      rig.neck.rotation.set(0.06 + breathe, headDrift * 0.4, 0);
       break;
     case 'shrug':
-      setArmPose(rig.armL, [-0.65, 0, -0.52], [-0.55, 0, 0]);
-      setArmPose(rig.armR, [-0.65, 0, 0.52], [-0.55, 0, 0]);
-      rig.neck.rotation.z = 0.10;
+      setArmPose(rig.armL, [-0.65 + breathe * 1.2, 0, -0.52], [-0.55, 0, 0]);
+      setArmPose(rig.armR, [-0.65 + breathe * 1.2, 0, 0.52], [-0.55, 0, 0]);
+      rig.neck.rotation.set(0.04, 0, 0.11 + Math.sin(t * 3.0) * 0.03);
       break;
     case 'point_right':
       setArmPose(rig.armL, [-0.15, 0, -0.16], [0, 0, 0]);
-      setArmPose(rig.armR, [-1.32, 0.12, 0.16], [0, 0, 0]);
+      setArmPose(rig.armR, [-1.32 + Math.sin(t * 4.5) * 0.05, 0.12, 0.16], [0, 0, 0]);
+      rig.neck.rotation.y = -0.10 + headDrift * 0.4;
       break;
     case 'cube_charge':
-      // Exact shot_080 holding glowing cyan-topped orange cube up cleanly in front!
-      setArmPose(rig.armL, [-0.35, 0.08, -0.14], [-0.45, 0, 0.12]);
-      setArmPose(rig.armR, [-0.95, -0.10, -0.22], [-0.55, -0.12, -0.22]);
+      // Exact shot_080: cradles glowing energy cube cleanly from underneath without blocking the glowing cyan top!
+      rig.torso.rotation.x = 0.03 + breathe * 0.4;
+      setArmPose(rig.armL, [-0.32, 0.08, -0.18], [-0.42, 0, 0.10]);
+      setArmPose(rig.armR, [-0.40, -0.10, -0.18], [-0.28, -0.06, -0.10]);
+      rig.neck.rotation.set(0.06 + breathe * 0.5, -0.04, 0);
       break;
     case 'fly_brace':
-      rig.body.position.y = Math.sin(t * 5) * 0.20;
+      rig.body.position.y += Math.sin(t * 5) * 0.20;
+      rig.torso.rotation.x = -0.08;
       setArmPose(rig.armL, [-1.20, 0.18, -0.38], [-0.35, 0, 0]);
       setArmPose(rig.armR, [-1.20, -0.18, 0.38], [-0.35, 0, 0]);
       rig.legL.rotation.x = 0.36;
@@ -1971,11 +2711,13 @@ function applyActorPose(rig, poseName, t, capeBoost = 1.0) {
       break;
     case 'run_flee': {
       const cyc = Math.sin(t * 11);
-      rig.torso.rotation.x = 0.20;
-      setArmPose(rig.armL, [-1.1 + cyc * 0.55, 0, -0.24], [-0.45, 0, 0]);
-      setArmPose(rig.armR, [-1.1 - cyc * 0.55, 0, 0.24], [-0.45, 0, 0]);
-      rig.legL.rotation.x = cyc * 0.72;
-      rig.legR.rotation.x = -cyc * 0.72;
+      rig.torso.rotation.x = 0.22;
+      rig.torso.rotation.y = -cyc * 0.14;
+      setArmPose(rig.armL, [-1.1 + cyc * 0.58, 0, -0.24], [-0.48, 0, 0]);
+      setArmPose(rig.armR, [-1.1 - cyc * 0.58, 0, 0.24], [-0.48, 0, 0]);
+      rig.legL.rotation.x = cyc * 0.74;
+      rig.legR.rotation.x = -cyc * 0.74;
+      rig.neck.rotation.y = cyc * 0.08;
       break;
     }
     default:
@@ -1983,62 +2725,134 @@ function applyActorPose(rig, poseName, t, capeBoost = 1.0) {
       setArmPose(rig.armR, [0, 0, 0.10 + breathe], [0, 0, 0]);
   }
 
-  // Animated cape billow
+  // Multi-harmonic traveling-wave cape cloth physics + secondary collar wing sway
   if (rig.cape) {
-    rig.cape.pivot.rotation.x = 0.10 + capeBoost * 0.10 + Math.sin(t * 4.0) * 0.045 * capeBoost;
+    const dynBoost = capeBoost + impactPulse * 0.45;
+    rig.cape.pivot.rotation.x = 0.10 + dynBoost * 0.105 + Math.sin(t * 4.2) * 0.048 * dynBoost;
+    rig.cape.pivot.rotation.z = Math.sin(t * 2.4) * 0.025 * dynBoost;
+    if (rig.cape.wingL && rig.cape.wingR) {
+      const wFlutter = Math.sin(t * 6.5) * 0.025 * dynBoost;
+      rig.cape.wingL.rotation.z = -0.44 - wFlutter;
+      rig.cape.wingR.rotation.z = 0.44 + wFlutter;
+    }
     const pos = rig.cape.mesh.geometry.attributes.position;
     const base = rig.cape.baseGeoPos;
     for (let i = 0; i < pos.count; i++) {
       const bx = base[i * 3];
       const by = base[i * 3 + 1];
       const bz = base[i * 3 + 2];
-      const factor = Math.max(0, (1.525 - by) / 3.05);
-      pos.setZ(i, bz + Math.sin(t * 4.8 + bx * 2.2 + by * 1.4) * 0.11 * factor * capeBoost);
+      if (Anim) {
+        const wv = Anim.computeCapeWave(bx, by, t, dynBoost);
+        pos.setX(i, bx + wv.dx);
+        pos.setZ(i, bz + wv.dz);
+      } else {
+        const factor = Math.max(0, (1.525 - by) / 3.05);
+        pos.setZ(i, bz + Math.sin(t * 4.8 + bx * 2.2 + by * 1.4) * 0.11 * factor * dynBoost);
+      }
     }
     pos.needsUpdate = true;
   }
 }
 
 /* ============================================================================
- * REAL-TIME ROBLOX BLOOM GLOW + BOLD CAPTAIN INSTANT CAPTION + TRACED POSTERIZER
+ * REAL-TIME ROBLOX 3-TIER BLOOM + CINEMATIC COLOR GRADING + CAPTION + POSTERIZER
  * ============================================================================ */
-function applyRobloxBloom(e, bloomStrength = 0.44) {
+function applyRobloxPostFX(e, activeSetId) {
+  const PostFX = window.CIPostFX;
+  const preset = PostFX ? PostFX.getGradePreset(activeSetId) : {
+    bloomThreshold: 172, bloomKnee: 66, bloomStrength: 0.48
+  };
+
+  // 1. Extract bright emissive & high-saturation highlights into bloom buffer
   const bw = e.bloomBuf.width, bh = e.bloomBuf.height;
   const bCtx = e.bloomCtx;
   bCtx.clearRect(0, 0, bw, bh);
   bCtx.drawImage(e.refBuf, 0, 0, bw, bh);
+  const bImg = bCtx.getImageData(0, 0, bw, bh);
 
-  // Extract bright emissive & high-saturation highlights (yellow capes, golden car, neon cyan hair, streetlamp pools, white sconce, red hair glow!)
-  const img = bCtx.getImageData(0, 0, bw, bh);
-  const d = img.data;
-  for (let i = 0; i < d.length; i += 4) {
-    const r = d[i], g = d[i + 1], b = d[i + 2];
-    const maxC = r > g ? (r > b ? r : b) : (g > b ? g : b);
-    const luma = 0.299 * r + 0.587 * g + 0.114 * b;
-    const excess = Math.max(0, maxC - 188) + Math.max(0, luma - 178) * 0.8;
-    if (excess > 0) {
-      const k = Math.min(1.0, excess / 72);
+  if (PostFX) {
+    PostFX.extractBloomHighlights(bImg.data, bImg.data, preset.bloomThreshold, preset.bloomKnee);
+  } else {
+    const d = bImg.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const r = d[i], g = d[i + 1], b = d[i + 2];
+      const maxC = r > g ? (r > b ? r : b) : (g > b ? g : b);
+      const luma = 0.299 * r + 0.587 * g + 0.114 * b;
+      const excess = Math.max(0, maxC - 178) + Math.max(0, luma - 172) * 0.6;
+      const k = excess > 0 ? Math.min(1.0, excess / 68) : 0;
       d[i] = Math.round(r * k);
       d[i + 1] = Math.round(g * k);
       d[i + 2] = Math.round(b * k);
       d[i + 3] = 255;
-    } else {
-      d[i] = 0; d[i + 1] = 0; d[i + 2] = 0; d[i + 3] = 255;
     }
   }
-  bCtx.putImageData(img, 0, 0);
+  bCtx.putImageData(bImg, 0, 0);
 
-  // Composite tight + wide soft Roblox Future Lighting Bloom onto refBuf
+  // 2. Per-set Roblox Future Lighting LUT Color Grading & subtle edge vignette
   const rCtx = e.refCtx;
+  if (PostFX) {
+    const frameImg = rCtx.getImageData(0, 0, RENDER_W, RENDER_H);
+    PostFX.applyColorGradeAndVignette(frameImg.data, RENDER_W, RENDER_H, preset);
+    rCtx.putImageData(frameImg, 0, 0);
+  }
+
+  // 3. 3-tier selective highlight bloom (tight crisp core + medium halo + wide atmospheric glow!)
+  const s = preset.bloomStrength != null ? preset.bloomStrength : 0.48;
   rCtx.save();
   rCtx.globalCompositeOperation = 'screen';
-  rCtx.filter = 'blur(7px)';
-  rCtx.globalAlpha = bloomStrength;
+  rCtx.filter = 'blur(4px)';
+  rCtx.globalAlpha = Math.min(0.85, s * 0.72);
   rCtx.drawImage(e.bloomBuf, 0, 0, RENDER_W, RENDER_H);
-  rCtx.filter = 'blur(16px)';
-  rCtx.globalAlpha = bloomStrength * 0.65;
+  rCtx.filter = 'blur(11px)';
+  rCtx.globalAlpha = Math.min(0.85, s * 0.62);
+  rCtx.drawImage(e.bloomBuf, 0, 0, RENDER_W, RENDER_H);
+  rCtx.filter = 'blur(24px)';
+  rCtx.globalAlpha = Math.min(0.75, s * 0.42);
   rCtx.drawImage(e.bloomBuf, 0, 0, RENDER_W, RENDER_H);
   rCtx.restore();
+}
+
+/* Cinema radial action speed lines & hit-stop impact flash overlay (launches, whip-pans, punch impacts!) */
+function drawSpeedLinesOverlay(ctx, w, h, intensity, frameIdx, impactPulse) {
+  const amt = Math.min(1, intensity || 0);
+  const pulse = Math.min(1, impactPulse || 0);
+  if (amt < 0.04 && pulse < 0.04) return;
+
+  ctx.save();
+  const cx = w * 0.5;
+  const cy = h * 0.45;
+  const maxR = Math.hypot(w, h) * 0.62;
+
+  if (amt >= 0.04) {
+    const rays = 44;
+    ctx.globalCompositeOperation = 'screen';
+    for (let i = 0; i < rays; i++) {
+      const ang = (i / rays) * Math.PI * 2 + Math.sin(i * 17.3 + frameIdx * 0.7) * 0.06;
+      const innerFrac = 0.44 + ((i * 31 + frameIdx * 7) % 19) * 0.014 - amt * 0.10;
+      const r0 = maxR * Math.max(0.28, innerFrac);
+      const r1 = maxR * 1.05;
+      const width = 1.6 + ((i * 13) % 5) * 0.85 * amt;
+      const alpha = (0.14 + ((i * 23 + frameIdx * 3) % 10) * 0.025) * amt;
+      ctx.strokeStyle = i % 4 === 0 ? `rgba(255,222,120,${alpha.toFixed(3)})` : `rgba(255,255,255,${alpha.toFixed(3)})`;
+      ctx.lineWidth = width;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(ang) * r0, cy + Math.sin(ang) * r0);
+      ctx.lineTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1);
+      ctx.stroke();
+    }
+  }
+
+  // Crisp comic/anime hit-stop radial impact flash on freeze-frame peaks
+  if (pulse >= 0.08) {
+    const fg = ctx.createRadialGradient(cx, cy, 12, cx, cy, maxR * 0.92);
+    fg.addColorStop(0, `rgba(255,248,210,${(pulse * 0.24).toFixed(3)})`);
+    fg.addColorStop(0.55, `rgba(255,190,60,${(pulse * 0.10).toFixed(3)})`);
+    fg.addColorStop(1, 'rgba(255,160,40,0)');
+    ctx.globalCompositeOperation = 'screen';
+    ctx.fillStyle = fg;
+    ctx.fillRect(0, 0, w, h);
+  }
+  ctx.restore();
 }
 
 function drawCaptainCaption(ctx, w, h, text) {
@@ -2140,26 +2954,40 @@ function ensureEngine() {
   renderer.setSize(RENDER_W, RENDER_H, false);
   renderer.setPixelRatio(1);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  // Crisp Roblox saturation & deep pure blacks (no ACES pastel desaturation!)
+  // Crisp Roblox saturation & deep pure blacks + real PCFSoftShadowMap on GPU!
   renderer.toneMapping = THREE.NoToneMapping;
-  renderer.shadowMap.enabled = false;
+  renderer.shadowMap.enabled = !isSoftwareGl;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  if ('environmentIntensity' in scene) scene.environmentIntensity = 0.24;
+  if ('environmentIntensity' in scene) scene.environmentIntensity = 0.20;
   pmrem.dispose();
 
   const camera = new THREE.PerspectiveCamera(45, RENDER_W / RENDER_H, 0.1, 300);
 
-  // Shared 3-point + accent point lighting rig re-themed per set
-  const hemiLight = new THREE.HemisphereLight(0x7e92cc, 0x3b2d18, 0.48);
-  const keyLight = new THREE.DirectionalLight(0xffe4b8, 1.35);
+  // Shared 4-point cinema lighting rig (hemi + shadow-casting key + soft fill + colored rim + local accent point)
+  const hemiLight = new THREE.HemisphereLight(0x768bc8, 0x2a1f12, 0.42);
+  const keyLight = new THREE.DirectionalLight(0xffe0ac, 1.48);
   keyLight.position.set(12, 22, 18);
-  const rimLight = new THREE.DirectionalLight(0x4c7eff, 0.65);
+  keyLight.castShadow = !isSoftwareGl;
+  keyLight.shadow.mapSize.set(1024, 1024);
+  keyLight.shadow.camera.near = 1;
+  keyLight.shadow.camera.far = 85;
+  keyLight.shadow.camera.left = -22;
+  keyLight.shadow.camera.right = 22;
+  keyLight.shadow.camera.top = 22;
+  keyLight.shadow.camera.bottom = -22;
+  keyLight.shadow.bias = -0.0005;
+  keyLight.shadow.normalBias = 0.03;
+  keyLight.shadow.radius = 3;
+  const fillLight = new THREE.DirectionalLight(0x7088c8, 0.24);
+  fillLight.position.set(-12, 8, 14);
+  const rimLight = new THREE.DirectionalLight(0x588cff, 0.88);
   rimLight.position.set(-14, 14, -18);
-  const accentPoint = new THREE.PointLight(0xffe048, 2.6, 44, 1.4);
-  scene.add(hemiLight, keyLight, rimLight, accentPoint);
+  const accentPoint = new THREE.PointLight(0xffe048, 2.9, 44, 1.35);
+  scene.add(hemiLight, keyLight, keyLight.target, fillLight, rimLight, accentPoint);
 
   const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   const texLib = createTextureLibrary(maxAniso);
@@ -2176,54 +3004,60 @@ function ensureEngine() {
   const actors = {
     captain: createRobloxHeroRig(texLib, headGeo, {
       torsoTex: texLib.captainSuit,
-      suitColor: 0x050507,
+      pitchBlackSuit: true,
+      suitColor: 0x010102,
       trimTex: texLib.orangeArmor,
-      trimColor: 0xe87800,
-      trimEmissive: 0x522000,
-      trimEmissiveInt: 0.28,
-      hairColor: 0xff0c00,
-      hairEmissive: 0x620000,
-      hairEmissiveInt: 0.36,
+      trimColor: 0xee7c00,
+      trimEmissive: 0x5c2400,
+      trimEmissiveInt: 0.30,
+      hairColor: 0xf40800,
+      hairEmissive: 0x5c0000,
+      hairEmissiveInt: 0.34,
+      hairSpecular: 0xff3c18,
       hairStyle: 'spiky',
       emblem: 'orange_orb',
       hasGauntlets: true,
-      capeColor: 0xff9a00,
-      capeEmissive: 0x703400,
-      capeEmissiveInt: 0.38
+      capeColor: 0xffaa00,
+      capeEmissive: 0x8a4200,
+      capeEmissiveInt: 0.44
     }),
     volt: createRobloxHeroRig(texLib, headGeo, {
-      suitColor: 0x16224a,
-      trimColor: 0xffe000,
-      trimEmissive: 0x886000,
-      trimEmissiveInt: 0.32,
-      hairColor: 0x00baff,
-      hairEmissive: 0x00a2ff,
-      hairEmissiveInt: 1.05,
+      suitColor: 0x101c42,
+      pitchBlackSuit: false,
+      trimColor: 0xffe400,
+      trimEmissive: 0x996c00,
+      trimEmissiveInt: 0.36,
+      hairColor: 0x0088ff,
+      hairEmissive: 0x0074ff,
+      hairEmissiveInt: 0.94,
+      hairSpecular: 0x66ccff,
       hairStyle: 'spiky',
       emblem: 'volt_stripes',
       hasGauntlets: true,
-      capeColor: 0xffee14,
+      capeColor: 0xffee18,
       capeEmissive: 0xffb800,
-      capeEmissiveInt: 1.25
+      capeEmissiveInt: 1.32
     }),
     emerald: createRobloxHeroRig(texLib, headGeo, {
-      suitColor: 0x06882e,
-      trimColor: 0xf4f6f8,
-      hairColor: 0xf8c644,
-      hairEmissive: 0x382400,
+      suitColor: 0x048e2c,
+      trimColor: 0xf6f8fa,
+      hairColor: 0xf6be38,
+      hairEmissive: 0x422800,
       hairEmissiveInt: 0.18,
+      hairSpecular: 0xffe896,
       hairStyle: 'long_blonde',
       emblem: 'emerald_ring',
       hasGauntlets: true,
-      capeColor: 0xf6f6f0
+      capeColor: 0xf8f8f2
     }),
     fan: createRobloxHeroRig(texLib, headGeo, {
       torsoTex: texLib.stripedShirt,
       suitColor: 0xffffff,
-      trimColor: 0x161820,
-      hairColor: 0xff8210,
-      hairEmissive: 0x481a00,
+      trimColor: 0x101218,
+      hairColor: 0xff7e0c,
+      hairEmissive: 0x4e1c00,
       hairEmissiveInt: 0.20,
+      hairSpecular: 0xffb85c,
       hairStyle: 'spiky',
       emblem: null,
       hasGauntlets: false,
@@ -2233,6 +3067,7 @@ function ensureEngine() {
     mech: createGiantMechRig(texLib, headGeo)
   };
   for (const k of Object.keys(actors)) {
+    configureShadows(actors[k].root, true, true);
     actors[k].root.visible = false;
     scene.add(actors[k].root);
   }
@@ -2242,12 +3077,12 @@ function ensureEngine() {
   crowd.group.visible = false;
   scene.add(crowd.group);
 
-  // Reusable scene props
+  // Reusable scene props (with grounded soft AO & shadow casting)
   const props = {
-    gold_car: createGoldenCar(),
+    gold_car: createGoldenCar(texLib),
     merch_table: createMerchTable(texLib),
     ash_pile: createAshPile(texLib),
-    office_chair: createOfficeChair(),
+    office_chair: createOfficeChair(texLib),
     energy_cube: createEnergyCube(texLib),
     shockwave: createShockwaveProp()
   };
@@ -2260,9 +3095,15 @@ function ensureEngine() {
   props.energy_cube.position.set(0.42, 2.86, 1.05);
   props.shockwave.position.set(-0.6, 4.4, -1.6);
   for (const k of Object.keys(props)) {
+    configureShadows(props[k], k !== 'shockwave', true);
     props[k].visible = false;
     scene.add(props[k]);
   }
+
+  // Deterministic multi-layered 3D particle VFX pool
+  const particles = createCinemaParticles(texLib, 48);
+  particles.group.visible = false;
+  scene.add(particles.group);
 
   // Internal 2D pixel buffers for fast Ref + Bloom + Traced Final + Diff x3
   const refBuf = document.createElement('canvas'); refBuf.width = RENDER_W; refBuf.height = RENDER_H;
@@ -2285,12 +3126,14 @@ function ensureEngine() {
     camera,
     hemiLight,
     keyLight,
+    fillLight,
     rimLight,
     accentPoint,
     sets,
     actors,
     crowd,
     props,
+    particles,
     refBuf,
     refCtx,
     bloomBuf,
@@ -2317,8 +3160,17 @@ function renderRefToBuffer(compiledEp, frameIdx) {
 
   const shot = window.CIEpisodes.shotAtFrame(compiledEp, frameIdx);
   const cap = window.CIEpisodes.captionAtFrame(compiledEp, frameIdx);
-  const localT = (frameIdx - shot.f0) / compiledEp.fps;
-  const u = shot.nframes > 1 ? (frameIdx - shot.f0) / (shot.nframes - 1) : 0;
+  const Anim = window.CIAnim;
+  const uRaw = shot.nframes > 1 ? (frameIdx - shot.f0) / (shot.nframes - 1) : 0;
+  const cam = shot.cam || { pos: [0, 3.2, 7.6], target: [0, 2.7, 0], fov: 45 };
+
+  // Deterministic hit-stop impact freeze-frame remapping (100% scrub-safe!)
+  const freezeInfo = Anim
+    ? Anim.applyImpactFreeze(uRaw, cam.freezeAt, cam.freezeDur)
+    : { uEff: uRaw, frozen: false, impactPulse: 0 };
+  const u = freezeInfo.uEff;
+  const impactPulse = freezeInfo.impactPulse;
+  const localT = u * ((shot.nframes - 1) / compiledEp.fps);
 
   // Toggle active set & apply set lighting
   const activeSetId = e.sets[shot.set] ? shot.set : 'plaza_dusk';
@@ -2333,6 +3185,11 @@ function renderRefToBuffer(compiledEp, frameIdx) {
   e.keyLight.color.setHex(sCfg.key[0]);
   e.keyLight.intensity = sCfg.key[1];
   e.keyLight.position.set(...sCfg.key[2]);
+  if (sCfg.fill) {
+    e.fillLight.color.setHex(sCfg.fill[0]);
+    e.fillLight.intensity = sCfg.fill[1];
+    e.fillLight.position.set(...sCfg.fill[2]);
+  }
   e.rimLight.color.setHex(sCfg.rim[0]);
   e.rimLight.intensity = sCfg.rim[1];
   e.rimLight.position.set(...sCfg.rim[2]);
@@ -2344,62 +3201,135 @@ function renderRefToBuffer(compiledEp, frameIdx) {
   e.crowd.group.visible = Boolean(shot.crowd);
   if (shot.crowd) {
     e.crowd.group.position.set(0, 0, activeSetId === 'plaza_dusk' ? -2.8 : 0);
-    e.crowd.updateCrowd(frameIdx / compiledEp.fps, shot.motion > 20 ? 0.8 : 0.25);
+    e.crowd.updateCrowd((shot.f0 / compiledEp.fps) + localT, shot.motion > 20 ? 0.8 : 0.25);
   }
 
-  // Toggle & animate props
+  // Toggle & animate props with smooth easing
   const propList = shot.props || [];
   for (const k of Object.keys(e.props)) {
     e.props[k].visible = propList.includes(k);
   }
+  const uEase = Anim ? Anim.easeInOutCubic(u) : u;
   if (e.props.gold_car.visible) {
-    e.props.gold_car.position.z = -10.5 + u * 5.2;
+    e.props.gold_car.position.z = -10.5 + uEase * 5.2;
   }
   if (e.props.energy_cube.visible) {
-    e.props.energy_cube.children[0].rotation.set(0.32 + localT * 0.6, 0.55 + localT * 0.9, -0.18);
-    e.accentPoint.color.setHex(0x00ffe0);
-    e.accentPoint.intensity = 3.6;
-    e.accentPoint.position.set(0.45, 3.4, 1.6);
+    // Angle glowing cyan top face (+Y) gently toward camera while hovering subtly
+    e.props.energy_cube.children[0].rotation.set(0.56 + Math.sin(localT * 1.4) * 0.08, 0.42 + Math.sin(localT * 1.1) * 0.22, -0.18);
+    e.accentPoint.color.setHex(0x00ffe4);
+    e.accentPoint.intensity = 1.45;
+    e.accentPoint.position.set(0.55, 2.85, 1.35);
+    e.rimLight.color.setHex(0x00e8d8);
+    e.rimLight.intensity = 0.68;
+    e.rimLight.position.set(4.5, 4.5, -4.5);
   }
   if (e.props.shockwave.visible) {
-    const sc = 0.65 + u * 2.1;
+    const swEase = Anim ? Anim.easeOutExpo(u) : u;
+    const sc = 0.55 + swEase * 2.35 + impactPulse * 0.28;
     e.props.shockwave.scale.setScalar(sc);
-    e.props.shockwave.rotation.z = localT * 3.5;
+    e.props.shockwave.rotation.z = localT * 3.8;
   }
 
-  // Position & animate actors
+  // Compute directional ground shadow vector opposite active keyLight XZ
+  const klx = e.keyLight.position.x, klz = e.keyLight.position.z;
+  const kLen = Math.hypot(klx, klz) || 1;
+  const shDirX = -klx / kLen;
+  const shDirZ = -klz / kLen;
+  const shWorldAngle = Math.atan2(shDirX, shDirZ);
+
+  // Position & animate actors with anticipation, easing, squash-stretch & directional cast shadows
   for (const k of Object.keys(e.actors)) e.actors[k].root.visible = false;
+  let hasLaunchPose = false;
+  let hasImpactPose = false;
+  let launchOrigin = [0, 2.0, 0];
+
   for (const a of shot.actors || []) {
     const rig = e.actors[a.id];
     if (!rig) continue;
     rig.root.visible = true;
-    const riseY = a.riseY ? u * u * a.riseY : 0;
-    rig.root.position.set(a.pos[0], a.pos[1] + riseY, a.pos[2]);
-    rig.root.rotation.set(0, a.rotY || 0, 0);
+    const riseProgress = Anim ? Anim.easeOutExpo(Math.max(0, (u - 0.16) / 0.84)) : (u * u);
+    const riseY = a.riseY ? riseProgress * a.riseY : 0;
+    const actorY = a.pos[1] + riseY;
+    const rotY = a.rotY || 0;
+    rig.root.position.set(a.pos[0], actorY, a.pos[2]);
+    rig.root.rotation.set(0, rotY, 0);
     rig.setFace(a.face || (a.id === 'emerald' ? 'smile_girl' : 'smile'));
-    applyActorPose(rig, a.pose || 'hero_hips', localT + shot.i * 0.7, a.cape !== undefined ? a.cape : 1.0);
+    const poseName = a.pose || 'hero_hips';
+    if (poseName === 'sky_launch') { hasLaunchPose = true; launchOrigin = [a.pos[0], actorY, a.pos[2]]; }
+    if (poseName === 'punch_impact') hasImpactPose = true;
+    applyActorPose(rig, poseName, localT + shot.i * 0.7, a.cape !== undefined ? a.cape : 1.0, u, impactPulse);
+
+    // Keep contact AO & directional cast shadow grounded at y=0 and faded smoothly when flying/hovering
+    const groundFade = Math.max(0, 1 - Math.max(0, actorY) / 7.0);
+    if (rig.contactShadow) {
+      rig.contactShadow.visible = groundFade > 0.04;
+      rig.contactShadow.position.y = -actorY + 0.025;
+      rig.contactShadow.material.opacity = 0.74 * groundFade;
+    }
+    if (rig.castShadowMesh) {
+      rig.castShadowMesh.visible = groundFade > 0.04;
+      const sc = rig.shadowScale || 1.0;
+      const cosR = Math.cos(-rotY), sinR = Math.sin(-rotY);
+      const localDirX = shDirX * cosR - shDirZ * sinR;
+      const localDirZ = shDirX * sinR + shDirZ * cosR;
+      const offsetDist = 1.45 * sc + Math.max(0, actorY) * 0.35;
+      rig.castShadowMesh.position.set(localDirX * offsetDist, -actorY + 0.022, localDirZ * offsetDist);
+      rig.castShadowMesh.rotation.set(-Math.PI / 2, 0, -(shWorldAngle - rotY));
+      rig.castShadowMesh.material.opacity = 0.56 * groundFade;
+    }
   }
 
-  // Camera framing + smooth motion push/pan/shake
-  const cam = shot.cam || { pos: [0, 3.2, 7.6], target: [0, 2.7, 0], fov: 45 };
-  e.camera.fov = cam.fov || 45;
+  // Update deterministic 3D multi-layered particle VFX automatically per shot context
+  let pMode = 'ambient';
+  let pOrigin = [0, 1.5, 0];
+  if (e.props.shockwave.visible) {
+    pMode = 'shockwave';
+    pOrigin = [e.props.shockwave.position.x, e.props.shockwave.position.y, e.props.shockwave.position.z];
+  } else if (hasLaunchPose) {
+    pMode = 'launch';
+    pOrigin = launchOrigin;
+  } else if (e.props.energy_cube.visible) {
+    pMode = 'energy_cube';
+    pOrigin = [e.props.energy_cube.position.x, e.props.energy_cube.position.y, e.props.energy_cube.position.z];
+  } else if (e.props.ash_pile.visible) {
+    pMode = 'ash_motes';
+    pOrigin = [e.props.ash_pile.position.x, 0.5, e.props.ash_pile.position.z];
+  } else if (activeSetId === 'rooftop_sunset') {
+    pMode = 'sunset_embers';
+    pOrigin = [0, 0.4, 0];
+  } else if (activeSetId === 'league_stage' || activeSetId === 'avenue_crowd') {
+    pMode = 'none';
+  }
+  e.particles.updateParticles(localT + shot.i * 1.1, u, pMode, pOrigin, impactPulse);
+
+  // Dynamic cinematography camera evaluation (easing, orbital arcs, whip-pans, Dutch roll, FOV punch, trauma shake!)
+  const camEval = Anim
+    ? Anim.evaluateCameraRig(cam, uRaw, frameIdx, impactPulse)
+    : {
+        pos: [cam.pos[0] + (cam.panX || 0) * uRaw, cam.pos[1] + (cam.panY || 0) * uRaw, cam.pos[2] + (cam.pushZ || 0) * uRaw],
+        target: cam.target,
+        fov: cam.fov || 45,
+        roll: 0,
+        whipVelocity: 0
+      };
+  e.camera.fov = camEval.fov;
   e.camera.updateProjectionMatrix();
-  const shakeX = cam.shake ? Math.sin(frameIdx * 2.7) * cam.shake : 0;
-  const shakeY = cam.shake ? Math.cos(frameIdx * 3.3) * cam.shake : 0;
-  e.camera.position.set(
-    cam.pos[0] + (cam.panX || 0) * u + shakeX,
-    cam.pos[1] + (cam.panY || 0) * u + shakeY,
-    cam.pos[2] + (cam.pushZ || 0) * u
-  );
-  e.camera.lookAt(cam.target[0] + shakeX * 0.5, cam.target[1] + shakeY * 0.5, cam.target[2]);
+  e.camera.position.set(camEval.pos[0], camEval.pos[1], camEval.pos[2]);
+  e.camera.lookAt(camEval.target[0], camEval.target[1], camEval.target[2]);
+  if (Math.abs(camEval.roll) > 0.0005) {
+    e.camera.rotateZ(camEval.roll);
+  }
 
   // Render crisp 3D Reference frame
   e.renderer.render(e.scene, e.camera);
 
-  // Blit WebGL -> 2D Reference buffer + apply real Roblox Bloom Glow + crisp Captain Instant caption
+  // Blit WebGL -> 2D Reference buffer + PostFX (LUT Grade + 3-Tier Bloom) + Action Speed Lines + crisp white Caption
   e.refCtx.drawImage(e.renderer.domElement, 0, 0, RENDER_W, RENDER_H);
-  const bloomAmt = (activeSetId === 'intersection_golden' || activeSetId === 'hq_interior' || activeSetId === 'rooftop_sunset') ? 0.54 : 0.40;
-  applyRobloxBloom(e, bloomAmt);
+  applyRobloxPostFX(e, activeSetId);
+  const autoSpeed = (cam.speedLines || 0) + camEval.whipVelocity * 0.85 + impactPulse * 0.65 + (hasLaunchPose ? 0.35 : 0) + (hasImpactPose ? 0.25 : 0);
+  if (autoSpeed > 0.04 || impactPulse > 0.04) {
+    drawSpeedLinesOverlay(e.refCtx, RENDER_W, RENDER_H, autoSpeed, frameIdx, impactPulse);
+  }
   drawCaptainCaption(e.refCtx, RENDER_W, RENDER_H, cap.text);
 
   e.cacheKey = key;

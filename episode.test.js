@@ -128,3 +128,123 @@ test('Generated 3D Episode 1, Episode 2 & 1:1 Parity JSON and JPEG assets exist 
     }
   }
 });
+
+test('CIMetrics computes accurate MAE, histogram match, Sobel edge alignment, and composite score', () => {
+  const CIMetrics = require('./studio/ci-metrics.js');
+  const w = 16, h = 16;
+  const imgA = new Uint8ClampedArray(w * h * 4);
+  const imgB = new Uint8ClampedArray(w * h * 4);
+  const imgInv = new Uint8ClampedArray(w * h * 4);
+
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const idx = (y * w + x) * 4;
+      const on = x >= 4 && x < 12 && y >= 4 && y < 12;
+      const r = on ? 240 : 20;
+      const g = on ? 140 : 30;
+      const b = on ? 20 : 50;
+      imgA[idx] = r; imgA[idx + 1] = g; imgA[idx + 2] = b; imgA[idx + 3] = 255;
+      imgB[idx] = r; imgB[idx + 1] = g; imgB[idx + 2] = b; imgB[idx + 3] = 255;
+      imgInv[idx] = 255 - r; imgInv[idx + 1] = 255 - g; imgInv[idx + 2] = 255 - b; imgInv[idx + 3] = 255;
+    }
+  }
+
+  const same = CIMetrics.compareFrames(imgA, imgB, w, h);
+  assert.equal(same.mae, 0);
+  assert.equal(same.histMatch, 100);
+  assert.equal(same.edgeAlign, 100);
+  assert.equal(same.score, 100);
+
+  const inv = CIMetrics.compareFrames(imgA, imgInv, w, h);
+  assert.ok(inv.mae > 100, `expected large MAE for inverted image, got ${inv.mae}`);
+  assert.equal(inv.histMatch, 0);
+  assert.ok(inv.score < same.score);
+});
+
+test('CIPostFX extracts selective bloom highlights and applies monotonic LUT color grading + vignette', () => {
+  const CIPostFX = require('./studio/ci-postfx.js');
+
+  // Verify all 6 set presets exist
+  for (const setId of ['plaza_dusk', 'avenue_crowd', 'intersection_golden', 'league_stage', 'rooftop_sunset', 'hq_interior']) {
+    const p = CIPostFX.getGradePreset(setId);
+    assert.ok(p && typeof p.bloomStrength === 'number' && typeof p.contrast === 'number');
+  }
+
+  // LUT monotonicity check
+  const lut = CIPostFX.buildChannelLUT(-4, 0.96, 1.06, 1.12);
+  assert.equal(lut.length, 256);
+  for (let i = 1; i < 256; i++) {
+    assert.ok(lut[i] >= lut[i - 1], `LUT not monotonic at ${i}: ${lut[i]} < ${lut[i - 1]}`);
+  }
+
+  // Selective bloom zeros dark pixels and preserves bright saturated emissives
+  const src = new Uint8ClampedArray([
+    12, 14, 18, 255,     // dark asphalt -> zero bloom
+    255, 224, 24, 255    // blazing golden cape -> strong bloom
+  ]);
+  const dst = new Uint8ClampedArray(src.length);
+  CIPostFX.extractBloomHighlights(src, dst, 170, 65);
+  assert.equal(dst[0], 0);
+  assert.equal(dst[1], 0);
+  assert.equal(dst[2], 0);
+  assert.ok(dst[4] > 200 && dst[5] > 170, `expected strong golden bloom, got (${dst[4]},${dst[5]},${dst[6]})`);
+
+  // Golden hour grading warms midtones (R > B) and vignette gently darkens corners vs center
+  const w = 16, h = 16;
+  const buf = new Uint8ClampedArray(w * h * 4);
+  for (let i = 0; i < buf.length; i += 4) {
+    buf[i] = 140; buf[i + 1] = 140; buf[i + 2] = 140; buf[i + 3] = 255;
+  }
+  CIPostFX.applyColorGradeAndVignette(buf, w, h, CIPostFX.GRADE_PRESETS.intersection_golden);
+  const centerIdx = (8 * w + 8) * 4;
+  const cornerIdx = 0;
+  assert.ok(buf[centerIdx] > buf[centerIdx + 2], `golden grade should warm center R(${buf[centerIdx]}) > B(${buf[centerIdx + 2]})`);
+  assert.ok(buf[cornerIdx] < buf[centerIdx], `vignette should darken corner(${buf[cornerIdx]}) < center(${buf[centerIdx]})`);
+});
+
+test('CIAnim provides deterministic easing, hit-stop freeze-frames, volume-preserving squash/stretch, camera arcs, and cape waves', () => {
+  const CIAnim = require('./studio/ci-anim.js');
+
+  // Easing endpoint invariants
+  for (const name of ['linear', 'inOutCubic', 'outCubic', 'outExpo', 'inOutQuint', 'outBack']) {
+    assert.ok(Math.abs(CIAnim.easeByName(name, 0)) < 1e-6, `${name}(0) !== 0`);
+    assert.ok(Math.abs(CIAnim.easeByName(name, 1) - 1) < 1e-6, `${name}(1) !== 1`);
+  }
+
+  // Impact freeze-frame holds uEff constant during freeze window and fires impactPulse
+  const pre = CIAnim.applyImpactFreeze(0.20, 0.35, 0.14);
+  const mid = CIAnim.applyImpactFreeze(0.42, 0.35, 0.14);
+  const post = CIAnim.applyImpactFreeze(0.80, 0.35, 0.14);
+  assert.equal(pre.frozen, false);
+  assert.equal(mid.frozen, true);
+  assert.equal(mid.uEff, 0.35);
+  assert.ok(mid.impactPulse >= 0.45, `expected strong impactPulse during freeze, got ${mid.impactPulse}`);
+  assert.equal(post.frozen, false);
+  assert.ok(post.uEff > 0.35 && post.uEff < 1.0);
+
+  // Volume-preserving squash & stretch (sx * sy * sz === 1.0)
+  for (const pose of ['sky_launch', 'punch_impact', 'mech_hit', 'run_flee', 'hero_hips']) {
+    const s = CIAnim.computeSquashStretch(pose, 0.12, 0.8, 0.6);
+    const vol = s.sx * s.sy * s.sz;
+    assert.ok(Math.abs(vol - 1.0) < 1e-6, `${pose} volume not preserved: ${vol}`);
+  }
+
+  // Camera orbital arc preserves XZ distance to target & whip-pan peaks at mid-shot
+  const camCfg = { pos: [0, 3, 10], target: [0, 3, 0], fov: 50, arcDeg: 30, whipPan: 4.0 };
+  const c0 = CIAnim.evaluateCameraRig(camCfg, 0.0, 0, 0);
+  const cMid = CIAnim.evaluateCameraRig(camCfg, 0.5, 27, 0.8);
+  const r0 = Math.hypot(c0.pos[0] - 0, c0.pos[2] - 0);
+  assert.ok(Math.abs(r0 - 10) < 1e-4, `orbital arc should preserve radius 10, got ${r0}`);
+  assert.ok(cMid.whipVelocity > 0.4, `whipPan should peak at mid-shot, got ${cMid.whipVelocity}`);
+  assert.ok(cMid.fov < 50, `impactPulse should punch FOV tighter, got ${cMid.fov}`);
+
+  // Cape wave anchors at top shoulder (by=1.525 -> zero displacement) and billows at hem
+  const topW = CIAnim.computeCapeWave(0.2, 1.525, 1.2, 1.5);
+  const hemW = CIAnim.computeCapeWave(0.2, -1.525, 1.2, 1.5);
+  assert.equal(topW.dx, 0);
+  assert.equal(topW.dz, 0);
+  assert.ok(Math.hypot(hemW.dx, hemW.dz) > 0.02, 'cape hem should wave organically');
+});
+
+
+

@@ -467,7 +467,8 @@
           -0.6
         ],
         "fov": 48,
-        "panX": 1.4
+        "arcDeg": 20,
+        "panX": 0.8
       },
       "actors": [
         {
@@ -527,7 +528,11 @@
           -0.5
         ],
         "fov": 50,
-        "shake": 0.24
+        "shake": 0.24,
+        "roll": -0.035,
+        "freezeAt": 0.36,
+        "freezeDur": 0.14,
+        "speedLines": 0.72
       },
       "props": [
         "shockwave"

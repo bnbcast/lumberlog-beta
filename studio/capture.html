@@ -15,6 +15,9 @@
 <body style="background:#000;color:#fff;font-family:monospace;">
 <div id="status">Loading 3D engine…</div>
 <script src="ci-episode-schema.js"></script>
+<script src="ci-metrics.js"></script>
+<script src="ci-postfx.js"></script>
+<script src="ci-anim.js"></script>
 <script type="module" src="ci-world-3d.js"></script>
 <script>
 window.addEventListener('ci-world-3d-ready', () => {
@@ -43,14 +46,77 @@ window.captureWorstJpeg = function(epId, rankIdx) {
   return c.toDataURL('image/jpeg', 0.88);
 };
 
-window.captureParitySheet = async function(startIdx, count) {
+function loadImageAsync(src) {
+  return new Promise((res, rej) => {
+    const im = new Image();
+    im.onload = () => res(im);
+    im.onerror = rej;
+    im.src = src;
+  });
+}
+
+window.measureParityMetrics = async function() {
+  const bp = window.CIEpisodes.getBlueprint('captain-instant-parity');
+  const compiled = window.CIEpisodes.normalizeBlueprint(bp);
+  const W = 180, H = 320;
+  const refCanvas = document.createElement('canvas');
+  refCanvas.width = W; refCanvas.height = H;
+  const refCtx = refCanvas.getContext('2d', { willReadFrequently: true });
+
+  const renCanvas = document.createElement('canvas');
+  renCanvas.width = W; renCanvas.height = H;
+  const renCtx = renCanvas.getContext('2d', { willReadFrequently: true });
+
+  const shots = [];
+  let sumMae = 0, sumHist = 0, sumEdge = 0, sumScore = 0;
+
+  for (let i = 0; i < compiled.shots.length; i++) {
+    const s = compiled.shots[i];
+    const im = await loadImageAsync(s.refThumb);
+    refCtx.clearRect(0, 0, W, H);
+    refCtx.drawImage(im, 0, 0, W, H);
+    const refData = refCtx.getImageData(0, 0, W, H).data;
+
+    const midF = Math.floor((s.f0 + s.f1) / 2);
+    window.CIWorld3D.renderFrame(renCanvas, compiled, midF, 'ref');
+    const renData = renCtx.getImageData(0, 0, W, H).data;
+
+    const m = window.CIMetrics.compareFrames(refData, renData, W, H);
+    shots.push({
+      i,
+      label: s.label,
+      refThumb: s.refThumb,
+      mae: m.mae,
+      histMatch: m.histMatch,
+      edgeAlign: m.edgeAlign,
+      score: m.score
+    });
+    sumMae += m.mae;
+    sumHist += m.histMatch;
+    sumEdge += m.edgeAlign;
+    sumScore += m.score;
+  }
+
+  const n = shots.length || 1;
+  return {
+    shots,
+    avg: {
+      mae: Math.round((sumMae / n) * 100) / 100,
+      histMatch: Math.round((sumHist / n) * 10) / 10,
+      edgeAlign: Math.round((sumEdge / n) * 10) / 10,
+      score: Math.round((sumScore / n) * 10) / 10
+    }
+  };
+};
+
+window.captureParitySheet = async function(startIdx, count, metricsByIdx) {
   const bp = window.CIEpisodes.getBlueprint('captain-instant-parity');
   const compiled = window.CIEpisodes.normalizeBlueprint(bp);
   const slice = compiled.shots.slice(startIdx, startIdx + count);
   const cols = 3;
   const rows = Math.ceil(slice.length / cols);
   const pw = 225, ph = 400; // each half-card (9:16)
-  const gapX = 18, gapY = 38, pad = 20, headerH = 26;
+  const gapX = 18, gapY = 42, pad = 20, headerH = 30;
   const pairW = pw * 2 + 4;
   const canvas = document.createElement('canvas');
   canvas.width = pad * 2 + cols * pairW + (cols - 1) * gapX;
@@ -59,31 +125,27 @@ window.captureParitySheet = async function(startIdx, count) {
   ctx.fillStyle = '#0c0d12';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  const loadImg = src => new Promise((res, rej) => {
-    const im = new Image();
-    im.onload = () => res(im);
-    im.onerror = rej;
-    im.src = src;
-  });
-
   const tmp3d = document.createElement('canvas');
   tmp3d.width = pw * 2;
   tmp3d.height = ph * 2;
 
   for (let k = 0; k < slice.length; k++) {
     const s = slice[k];
+    const shotIdx = startIdx + k;
     const col = k % cols;
     const row = Math.floor(k / cols);
     const x0 = pad + col * (pairW + gapX);
     const y0 = pad + row * (ph + headerH + gapY);
 
     ctx.fillStyle = '#e8ecf4';
-    ctx.font = '700 13px system-ui, sans-serif';
-    ctx.fillText(s.label + '  (REF | 3D)', x0, y0 + 16);
+    ctx.font = '700 11.5px system-ui, sans-serif';
+    const m = metricsByIdx && metricsByIdx[shotIdx];
+    const scoreTag = m ? ` · ${m.score} (MAE ${m.mae}, H ${m.histMatch}%, E ${m.edgeAlign}%)` : ' (REF | 3D)';
+    ctx.fillText(s.label + scoreTag, x0, y0 + 18);
 
     const imgY = y0 + headerH;
     // Left: actual original reference frame
-    const im = await loadImg(s.refThumb);
+    const im = await loadImageAsync(s.refThumb);
     ctx.drawImage(im, x0, imgY, pw, ph);
     // Right: live 3D engine frame
     const midF = Math.floor((s.f0 + s.f1) / 2);
